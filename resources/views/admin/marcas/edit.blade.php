@@ -1,65 +1,72 @@
-@if (session('error'))
-        <div style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-            {{ session('error') }}
-        </div>
-    @endif
-
-    @if (session('success'))
-        <div style="color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-            {{ session('success') }}
-        </div>
-    @endif
 @extends('layouts.app')
+
+@push('css')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
+@endpush
 
 @section('content')
 
-<div class="admin-marcas">
+<div class="admin-layout">
 
-    <h1>Editar Marca</h1>
+    @include('components.admin.sidebar')
 
-    <form
-        action="{{ route(
-            'admin.marcas.update',
-            $marca->getKey()
-        ) }}"
-        method="POST"
-    >
+    <div class="admin-main">
 
-        @csrf
+        @include('components.admin.navbar')
 
-        @method('PUT')
+        <main class="adm-pagina">
 
+            <div class="adm-cabecalho">
+                <span class="breadcrumb-admin">Painel > Produtos > <strong>Editar marca</strong></span>
+                <h1>Editar marca</h1>
+                <p>Altere o nome desta marca.</p>
+            </div>
 
-        <div>
+            @if (session('error'))
+                <div class="adm-alerta adm-alerta-erro">{{ session('error') }}</div>
+            @endif
 
-            <label for="nome">
-                Nome
-            </label>
+            @if (session('success'))
+                <div class="adm-alerta adm-alerta-ok">{{ session('success') }}</div>
+            @endif
 
-            <input
-                type="text"
-                name="nome"
-                id="nome"
-                value="{{ old(
-                    'nome',
-                    $marca->nome
-                ) }}"
-                required
-            >
+            @if($errors->any())
+                <div class="adm-alerta adm-alerta-erro">
+                    @foreach($errors->all() as $erro)
+                        <p>{{ $erro }}</p>
+                    @endforeach
+                </div>
+            @endif
 
-        </div>
+            <section class="adm-card">
 
-        <button type="submit">
-            Salvar Alterações
-        </button>
+                <h2>Dados da marca</h2>
+                <p class="adm-card-sub">O novo nome aparece em todos os produtos desta marca.</p>
 
-    </form>
+                <form action="{{ route('admin.marcas.update', $marca->getKey()) }}" method="POST">
+                    @csrf
+                    @method('PUT')
 
+                    <div class="adm-campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" name="nome" id="nome" value="{{ old('nome', $marca->nome) }}" required>
+                    </div>
 
-    <a href="{{ route('admin.produtos.index') }}">
-        Voltar
-    </a>
+                    <div class="adm-acoes">
+                        <button type="submit" class="adm-btn">Salvar alterações</button>
+                        <a href="{{ route('admin.produtos.index') }}" class="adm-btn-claro">Voltar</a>
+                    </div>
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
 
 </div>
 
 @endsection
+

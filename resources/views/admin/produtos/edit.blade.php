@@ -3,7 +3,7 @@
 @push('css')
 <link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
 <link rel="stylesheet" href="{{ asset('css/admin/produtos-edit.css') }}">
-<link rel="stylesheet" href="{{ asset('css/admin/select-custom.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
 @endpush
 
 @section('content')

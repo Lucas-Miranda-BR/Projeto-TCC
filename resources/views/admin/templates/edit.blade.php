@@ -1,47 +1,81 @@
 @extends('layouts.app')
 
+@push('css')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
+@endpush
+
 @section('content')
-    <div>
-        <h1>Editar Template: {{ $template->tipo }}</h1>
-        
-        <p>
-            <strong>Atenção:</strong> Não altere as palavras entre chaves (como {data}, {hora}, {nome}), pois elas são substituídas automaticamente pelo sistema.
-        </p>
 
-        @if(session('success'))
-            <div>
-                {{ session('success') }}
-            </div>
-        @endif
+<div class="admin-layout">
 
-        @if($errors->any())
-            <div>
-                @foreach($errors->all() as $erro)
-                    <p>{{ $erro }}</p>
-                @endforeach
-            </div>
-        @endif
+    @include('components.admin.sidebar')
 
-        <form action="{{ route('admin.templates.update', $template->template_notificacao_id) }}" method="POST">
-            @csrf
-            @method('PUT')
+    <div class="admin-main">
 
-            <div>
-                <label for="titulo"><strong>Título da Notificação:</strong></label>
-                <br>
-                <input type="text" name="titulo" id="titulo" value="{{ old('titulo', $template->titulo) }}" required>
+        @include('components.admin.navbar')
+
+        <main class="adm-pagina">
+
+            <div class="adm-cabecalho">
+                <span class="breadcrumb-admin">Painel > Notificações > Templates > <strong>Editar</strong></span>
+                <h1>Editar template</h1>
+                <p>Mensagem enviada automaticamente quando ocorre: <strong>{{ $template->tipo }}</strong></p>
             </div>
 
-            <div>
-                <label for="conteudo"><strong>Conteúdo da Mensagem:</strong></label>
-                <br>
-                <textarea name="conteudo" id="conteudo" rows="6" required>{{ old('conteudo', $template->conteudo) }}</textarea>
-            </div>
+            @if (session('error'))
+                <div class="adm-alerta adm-alerta-erro">{{ session('error') }}</div>
+            @endif
 
-            <div>
-                <button type="submit">Salvar Alterações</button>
-                <a href="{{ route('admin.templates.index') }}">Voltar</a>
-            </div>
-        </form>
+            @if (session('success'))
+                <div class="adm-alerta adm-alerta-ok">{{ session('success') }}</div>
+            @endif
+
+            @if($errors->any())
+                <div class="adm-alerta adm-alerta-erro">
+                    @foreach($errors->all() as $erro)
+                        <p>{{ $erro }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            <section class="adm-card">
+
+                <h2>Texto da notificação</h2>
+                <p class="adm-card-sub">Esse texto é enviado ao cliente sem nenhuma alteração além dos dados entre chaves.</p>
+
+                <div class="adm-aviso">
+                    <span><strong>Atenção:</strong> não altere as palavras entre chaves, como <code>{data}</code>, <code>{hora}</code> e <code>{nome}</code>. O sistema as substitui automaticamente.</span>
+                </div>
+
+                <form action="{{ route('admin.templates.update', $template->template_notificacao_id) }}" method="POST">
+                    @csrf
+                    @method('PUT')
+
+                    <div class="adm-campo">
+                        <label for="titulo">Título da notificação</label>
+                        <input type="text" name="titulo" id="titulo" value="{{ old('titulo', $template->titulo) }}" required>
+                    </div>
+
+                    <div class="adm-campo">
+                        <label for="conteudo">Conteúdo da mensagem</label>
+                        <textarea name="conteudo" id="conteudo" rows="6" required>{{ old('conteudo', $template->conteudo) }}</textarea>
+                    </div>
+
+                    <div class="adm-acoes">
+                        <button type="submit" class="adm-btn">Salvar alterações</button>
+                        <a href="{{ route('admin.templates.index') }}" class="adm-btn-claro">Voltar</a>
+                    </div>
+                </form>
+
+            </section>
+
+        </main>
+
     </div>
+
+</div>
+
 @endsection
+

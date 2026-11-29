@@ -12,6 +12,7 @@
     href="{{ asset('css/admin/descontos.css') }}"
 >
 
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
 @endpush
 
 
@@ -585,3 +586,7 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/admin/lista-selecao.js') }}"></script>
+@endpush

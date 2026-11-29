@@ -3,47 +3,66 @@
    ========================================================= */
 document.addEventListener('DOMContentLoaded', function () {
 
-    /* ---------- carrossel (coverflow) ---------- */
+    /* ---------- carrossel: páginas de 3 cards (2 no tablet, 1 no celular) ---------- */
     const palco = document.getElementById('sv-trilho');
-    if (palco) {
-        const cards = Array.from(palco.querySelectorAll('.sv-card'));
+    const faixa = document.getElementById('sv-faixa');
+    if (palco && faixa) {
+        const cards = Array.from(faixa.querySelectorAll('.sv-card'));
         const btnAnt = document.getElementById('sv-anterior');
         const btnProx = document.getElementById('sv-proximo');
         const pontos = document.getElementById('sv-pontos');
-        let atual = 0;
+        let pagina = 0;
+        let inicios = [0];
 
-        cards.forEach(function (_, i) {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'sv-ponto';
-            b.setAttribute('aria-label', 'Ir para o serviço ' + (i + 1));
-            b.addEventListener('click', function () { ir(i); });
-            pontos.appendChild(b);
-        });
+        const porPagina = function () {
+            return Math.max(1, parseInt(getComputedStyle(palco).getPropertyValue('--por'), 10) || 1);
+        };
 
-        function ir(i) {
-            atual = Math.max(0, Math.min(cards.length - 1, i));
-            cards.forEach(function (c, n) {
-                const pos = n - atual;
-                if (Math.abs(pos) <= 2) c.setAttribute('data-pos', pos);
-                else c.removeAttribute('data-pos');
-                c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
-                c.querySelectorAll('a').forEach(function (a) { a.tabIndex = pos === 0 ? 0 : -1; });
+        /* início de cada página: 0, 3, 6… (a última recua para mostrar sempre 3 cards cheios) */
+        function calcularPaginas() {
+            const por = porPagina();
+            const ultimo = Math.max(0, cards.length - por);
+            inicios = [];
+            for (let i = 0; i < cards.length; i += por) inicios.push(Math.min(i, ultimo));
+            inicios = inicios.filter(function (v, i) { return inicios.indexOf(v) === i; });
+
+            pontos.innerHTML = '';
+            inicios.forEach(function (_, i) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'sv-ponto';
+                b.setAttribute('aria-label', 'Ir para a página ' + (i + 1));
+                b.addEventListener('click', function () { ir(i); });
+                pontos.appendChild(b);
             });
-            pontos.querySelectorAll('.sv-ponto').forEach(function (p, n) { p.classList.toggle('ativo', n === atual); });
-            if (btnAnt) btnAnt.disabled = atual === 0;
-            if (btnProx) btnProx.disabled = atual === cards.length - 1;
         }
 
-        if (btnAnt) btnAnt.addEventListener('click', function () { ir(atual - 1); });
-        if (btnProx) btnProx.addEventListener('click', function () { ir(atual + 1); });
+        function ir(i) {
+            pagina = Math.max(0, Math.min(inicios.length - 1, i));
+            const alvo = cards[inicios[pagina]];
+            faixa.style.transform = 'translateX(' + (-alvo.offsetLeft) + 'px)';
+
+            const porta = inicios[pagina], por = porPagina();
+            cards.forEach(function (c, n) {
+                const visivel = n >= porta && n < porta + por;
+                c.setAttribute('aria-hidden', visivel ? 'false' : 'true');
+                c.querySelectorAll('a').forEach(function (a) { a.tabIndex = visivel ? 0 : -1; });
+            });
+
+            pontos.querySelectorAll('.sv-ponto').forEach(function (p, n) { p.classList.toggle('ativo', n === pagina); });
+            if (btnAnt) btnAnt.disabled = pagina === 0;
+            if (btnProx) btnProx.disabled = pagina === inicios.length - 1;
+        }
+
+        if (btnAnt) btnAnt.addEventListener('click', function () { ir(pagina - 1); });
+        if (btnProx) btnProx.addEventListener('click', function () { ir(pagina + 1); });
 
         palco.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowRight') { e.preventDefault(); ir(atual + 1); }
-            if (e.key === 'ArrowLeft')  { e.preventDefault(); ir(atual - 1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); ir(pagina + 1); }
+            if (e.key === 'ArrowLeft')  { e.preventDefault(); ir(pagina - 1); }
         });
 
-        /* deslizar (dedo ou mouse) e clicar nos cards de trás */
+        /* deslizar com o dedo ou o mouse */
         let apertado = false, inicioX = 0, moveu = false;
 
         palco.addEventListener('pointerdown', function (e) {
@@ -54,26 +73,27 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!apertado) return;
             if (Math.abs(e.clientX - inicioX) > 8) { moveu = true; palco.classList.add('arrastando'); }
         });
-        function soltar(e) {
+        window.addEventListener('pointerup', function (e) {
             if (!apertado) return;
             apertado = false;
             palco.classList.remove('arrastando');
             const dx = e.clientX - inicioX;
-            if (moveu && Math.abs(dx) > 40) ir(atual + (dx < 0 ? 1 : -1));
-        }
-        window.addEventListener('pointerup', soltar);
+            if (moveu && Math.abs(dx) > 40) ir(pagina + (dx < 0 ? 1 : -1));
+        });
         window.addEventListener('pointercancel', function () { apertado = false; palco.classList.remove('arrastando'); });
 
         palco.addEventListener('click', function (e) {
-            if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; return; }
-            const card = e.target.closest('.sv-card');
-            if (card && card.getAttribute('data-pos') !== '0') {
-                e.preventDefault();
-                ir(parseInt(card.dataset.indice, 10));
-            }
+            if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; }
         }, true);
 
+        let temporizador;
+        window.addEventListener('resize', function () {
+            clearTimeout(temporizador);
+            temporizador = setTimeout(function () { calcularPaginas(); ir(Math.min(pagina, inicios.length - 1)); }, 120);
+        });
+
         palco.querySelectorAll('img').forEach(function (img) { img.draggable = false; });
+        calcularPaginas();
         ir(0);
     }
 

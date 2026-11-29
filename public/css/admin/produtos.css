@@ -1,18 +1,7 @@
 .produtos-content {
-    width: 100%;
     max-width: 1180px;
 
     margin: 0 auto;
-
-    padding: 48px 48px 60px;
-
-    box-sizing: border-box;
-
-    background: #ffffff;
-
-    color: #3d3535;
-
-    font-family: 'Poppins', sans-serif;
 }
 
 
@@ -23,79 +12,11 @@
 
 .produtos-content .produtos-header {
     margin-bottom: 46px;
-}
-
-
-.produtos-content .breadcrumb-produtos {
-    display: block;
-
-    margin-bottom: 18px;
-
-    color: #968d8d;
-
-    font-size: 12px !important;
-    font-weight: 400;
-}
-
-
-.produtos-content .produtos-header h1 {
-    margin: 0;
-
-    color: #292222;
-
-    font-family: 'Playfair Display', serif;
-
-    font-size: 31px !important;
-    font-weight: 500;
-
-    line-height: 1.2;
-}
-
-
-.produtos-content .produto-alert {
-    width: 100%;
-
-    margin-bottom: 22px;
-
-    padding: 14px 17px;
-
-    display: flex;
-    align-items: flex-start;
-
-    gap: 10px;
-
-    border-radius: 9px;
-
-    font-size: 13px !important;
-}
-
-
-.produtos-content .produto-alert p {
+}.produtos-content .produto-alert p {
     margin: 0;
 
     font-size: 13px !important;
-}
-
-
-.produtos-content .produto-alert-success {
-    background: #ecfaf1;
-
-    border: 1px solid #a8dfba;
-
-    color: #208544;
-}
-
-
-.produtos-content .produto-alert-error {
-    background: #fff1f2;
-
-    border: 1px solid #edb8c0;
-
-    color: #a7102d;
-}
-
-
-.produtos-content .estoque-resumo {
+}.produtos-content .estoque-resumo {
     width: 100%;
 
     margin-bottom: 29px;
@@ -230,8 +151,6 @@
 
     color: #332c2c;
 
-    font-family: 'Playfair Display', serif;
-
     font-size: 22px !important;
     font-weight: 600;
 }
@@ -340,8 +259,6 @@
 
     color: #332b2b;
 
-    font-family: 'Playfair Display', serif;
-
     font-size: 20px !important;
 }
 
@@ -403,8 +320,6 @@
 
     color: #453d3d;
 
-    font-family: 'Poppins', sans-serif;
-
     font-size: 13px !important;
 }
 
@@ -442,8 +357,6 @@
     border-radius: 9px;
 
     color: #ffffff;
-
-    font-family: 'Poppins', sans-serif;
 
     font-size: 13px !important;
     font-weight: 600;
@@ -500,8 +413,6 @@
     background: transparent;
 
     color: #4d4545;
-
-    font-family: 'Poppins', sans-serif;
 
     font-size: 12px !important;
 }
@@ -839,8 +750,6 @@
 
     color: #625a5a;
 
-    font-family: 'Poppins', sans-serif;
-
     font-size: 13px !important;
     font-weight: 500;
 
@@ -888,8 +797,6 @@
     border-radius: 9px;
 
     color: #625a5a;
-
-    font-family: 'Poppins', sans-serif;
 
     font-size: 13px !important;
     font-weight: 500;
@@ -968,8 +875,6 @@
     margin: 0;
 
     color: #383131;
-
-    font-family: 'Playfair Display', serif;
 
     font-size: 20px !important;
     font-weight: 600;
@@ -1064,8 +969,6 @@ summary::-webkit-details-marker {
 
     border-radius: 7px;
 
-    font-family: 'Poppins', sans-serif;
-
     font-size: 12px !important;
 }
 
@@ -1088,8 +991,6 @@ summary::-webkit-details-marker {
     border-radius: 7px;
 
     color: #ffffff;
-
-    font-family: 'Poppins', sans-serif;
 
     font-size: 12px !important;
     font-weight: 500;
@@ -1212,14 +1113,7 @@ span:last-child {
 }
 
 
-@media(max-width: 1150px) {
-
-    .produtos-content {
-        padding: 38px 28px 50px;
-    }
-
-
-    .produtos-content
+@media(max-width: 1150px) {.produtos-content
     .produtos-area {
         grid-template-columns:
             minmax(0, 1fr)
@@ -1271,26 +1165,10 @@ span:last-child {
 }
 
 
-@media(max-width: 700px) {
-
-    .produtos-content {
-        padding: 28px 16px 40px;
-    }
-
-
-    .produtos-content
+@media(max-width: 700px) {.produtos-content
     .produtos-header {
         margin-bottom: 30px;
-    }
-
-
-    .produtos-content
-    .produtos-header h1 {
-        font-size: 27px !important;
-    }
-
-
-    .produtos-content
+    }.produtos-content
     .estoque-resumo {
         grid-template-columns: 1fr;
     }
@@ -1512,8 +1390,6 @@ span:last-child {
 
     color: #332b2b;
 
-    font-family: 'Playfair Display', serif;
-
     font-size: 19px;
 
     font-weight: 600;
@@ -1572,8 +1448,6 @@ span:last-child {
     background: #9d1228;
 
     color: #ffffff;
-
-    font-family: 'Poppins', sans-serif;
 
     font-size: 11px;
 
@@ -1874,8 +1748,6 @@ span:last-child {
     border-radius: 8px;
 
     color: #453d3d;
-
-    font-family: 'Poppins', sans-serif;
     font-size: 13px !important;
     line-height: 1.5;
 }
@@ -1925,8 +1797,6 @@ span:last-child {
     color: #514747;
 
     cursor: pointer;
-
-    font-family: 'Poppins', sans-serif;
     font-size: 12px;
     font-weight: 500;
 }
@@ -2023,8 +1893,6 @@ span:last-child {
 
     cursor: pointer;
     text-decoration: none;
-
-    font-family: 'Poppins', sans-serif;
     font-size: 12px !important;
     font-weight: 500;
 }
@@ -2096,8 +1964,6 @@ span:last-child {
     color: #514747;
 
     cursor: pointer;
-
-    font-family: 'Poppins', sans-serif;
     font-size: 12px !important;
     font-weight: 500;
     line-height: 1;
@@ -2273,8 +2139,6 @@ span:last-child {
     cursor: pointer;
     outline: none;
     text-align: left;
-
-    font-family: 'Poppins', sans-serif;
     font-size: 13px;
     font-weight: 400;
 
@@ -2399,8 +2263,6 @@ span:last-child {
     color: #514747;
 
     cursor: pointer;
-
-    font-family: 'Poppins', sans-serif;
     font-size: 13px;
     font-weight: 400;
     line-height: 1.3;

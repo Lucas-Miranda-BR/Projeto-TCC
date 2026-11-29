@@ -9,5 +9,82 @@
 
 -- FRONTEND --
 
-- Estilização de paginas de admin
-- Retoques em paginas anteriores (Juntar um unico estilo do site)
+- Estilização de paginas de admin -> já tem, só precisa arrumar
+- Retoques em paginas anteriores (Juntar um unico estilo do site) -> o mesmo do anterior
+
+-- Na página pública (coisas a se corrigir): --
+
+-- Geral das páginas:
+
+-- 1 -> Arrumar a estilização e deixar uniforme as páginas
+
+-- 2 -> Arrumar o tamanho das divs no geral, algumas tem divs que estão grandes demais
+-- e geralmente nos sites (pelomenos pra desktop pra cima) as coisas são mais pequenas,
+-- só pra celular que realmente é maior, então, diminuir de tamanho as divs necesárias. 
+-- Isso vale pra diminuir só um pouco, quase nada do tamanho da navbar no público e no admin, 
+-- mas essa é a menor das modificações.
+
+
+
+-- Nas páginas em específico:
+
+-- 1 -> Página do sobre mim:
+-- Arrumar a estilização dela (alinhamento das divs tbm) para ficar condizente com o resto do site, arrumar as fontes,
+-- mudar a foto de Sandra pra uma que não tenha tanta cara de IA e colocar certificados verdadeiros e 
+-- os anos e informações dela sejam verdadeiros.
+
+-- 2 -> Página de serviços:
+-- Deixar com que as seeds que eu coloquei na parte do carrossel exibível já vem juntas algumas imagens. 
+
+-- 3 -> Página de produtos:
+-- A depender da imagem escolhida lá no admin, na parte de exibir geralmente
+-- fica sem imagem e fica só o svg de produtos (que é pra somente caso a imagem não seja escolhida ou carregada).
+
+-- 4 -> Página de IA:
+-- Arrumar a estilização dela, alinhamento e tamanho das divs e as fontes para não serem
+-- excessivamentes em serifa.
+
+-----------------------------------------------------------
+
+-- Na página de admin (coisas a se corrigir): --
+
+-- Geral das páginas:
+
+-- 1 -> Arrumar o tamanho das divs no geral, tem coisas que já estão pequeno o suficiente,
+-- mas já outras como a página de dashboard estão grandes demais e geralmente nos sites
+-- (pelomenos pra desktop pra cima) as coisas são mais pequenas, só pra celular que realmente
+-- é maior, então, diminuir de tamanho as divs necesárias. Isso vale pra diminuir só um pouco,
+-- quase nada do tamanho da navbar no público e no admin, mas essa é a menor das modificações.
+
+-- 2 -> Deixar com que todas as páginas puxem a estilização geral de "admin-base.css",
+-- que as páginas que tiver a estilização geral do admin não tenha outra estilização do mesmo nos css individuais das páginas,
+-- por exemplo: o que já tem no geral é o fundo branco, mas digamos que numa página tem o fundo rosa. 
+-- Daí nesses casos tira a parte conveniente do css individual e deixe o que já está definido e acrescentado a mais no geral, 
+-- o  que for específico de estilização só para aquela página vai ficar nela.
+
+-- 3 -> Tem svgs de lixeira e de lapis (para o editar) em que não são os mesmos,
+-- exemplo da página de produtos em que no catálogo de produtos está uns tipos de svg,
+-- enquanto que na parte de categoria e marca estão outro estilo de svg
+
+-- Nas páginas em específico:
+
+- 1 -> Página de agendamento: 
+- Deixar o botão de gerenciar procedimentos do da largura
+- (e deixar o tamanho organizado) de uma das divs de total agendamentos, hoje etc. e deixar alinhado com a parte de concluídos.
+
+- 2 -> Página de procedimentos: 
+- Arrumar a div de novo procedimento, 
+- pois ela tá estranha porque para deixar alinhada ela simplesmente está esticada e com a parte de descrição também.
+- Fora que em gerenciar tipos o dropdown de permitir coloração quando se clica as opções estão sem estilização, 
+- e o gerenciar cores na parte do nova cor estão com os inputs muito largos e o botão quebrou a linha e ficou embaixo
+- ao invés de ficar do lado. Além de que nas duas páginas de gerenciamento que tem o botão de voltar,
+- ele acabou ficando em cima da parte do "painel/..." ao invés de ficar na mesma linha do "Gerenciar ..." do lado direito.
+- Na página de procedimentos na parte de procedimentos cadastrados tem duas linhas ao invés de uma entre o 5º procedimento
+- da tabela e a parte do texto "Exibindo ...", fora que a limitação de caracteres, os "..." estão aparecendo do lado da
+- lixeira de "excluir" ao invés de aparecer se caso o texto exceder essa limitação.
+
+- 3 -> Página de produtos e estoque:
+- Exibir uma janela estilizada de erro caso o usuário crie uma marca e categoria de mesmo nome e tenta editar a categoria
+
+- 4 -> Página de clientes:
+- Na paginação colocar setas no texto dos botões.

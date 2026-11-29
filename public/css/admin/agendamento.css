@@ -1,18 +1,3 @@
-/* =========================================================
-   SALÃO SEMPRE DIVA
-   ADMINISTRATIVO - AGENDAMENTOS (calendário / agenda)
-   ========================================================= */
-
-.agendamentos-content {
-    width: 100%;
-    min-height: calc(100vh - 70px);
-    padding: 32px 38px 55px;
-    box-sizing: border-box;
-    background: #f8eeee;
-    font-family: 'Poppins', sans-serif;
-    color: #2f2929;
-}
-
 .agendamentos-content *,
 .agendamentos-content *::before,
 .agendamentos-content *::after { box-sizing: border-box; }
@@ -23,28 +8,7 @@
     justify-content: space-between;
     gap: 20px;
     margin-bottom: 24px;
-}
-
-.agendamentos-header .breadcrumb-admin {
-    display: block;
-    margin-bottom: 8px;
-    color: #958687;
-    font-size: 12px;
-}
-
-.agendamentos-header .breadcrumb-admin strong { color: #9d1228; font-weight: 600; }
-
-.agendamentos-header h1 {
-    margin: 0;
-    font-family: 'Playfair Display', serif;
-    font-size: 34px;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-.agendamentos-header p { margin: 7px 0 0; color: #817575; font-size: 13px; }
-
-.btn-procedimentos {
+}.btn-procedimentos {
     min-height: 42px;
     padding: 0 18px;
     display: inline-flex;
@@ -60,22 +24,7 @@
     transition: background .2s, transform .15s;
 }
 
-.btn-procedimentos:hover { background: #801020; color: #fff; transform: translateY(-1px); }
-
-/* alerta */
-.ag-alerta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-    padding: 14px 18px;
-    border-radius: 12px;
-    font-size: 13px;
-}
-
-.ag-alerta-sucesso { background: #edf8f0; border: 1px solid #cbe9d1; color: #347445; }
-
-/* resumo */
+.btn-procedimentos:hover { background: #801020; color: #fff; transform: translateY(-1px); }/* resumo */
 .ag-resumo {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -94,7 +43,6 @@
 .ag-resumo-card span { display: block; margin-bottom: 4px; color: #857778; font-size: 13px; }
 
 .ag-resumo-card strong {
-    font-family: 'Playfair Display', serif;
     font-size: 28px;
     font-weight: 600;
     color: #342c2c;
@@ -136,7 +84,6 @@
 
 .ag-cal-topo h2 {
     margin: 0;
-    font-family: 'Playfair Display', serif;
     font-size: 24px;
     font-weight: 600;
 }
@@ -150,7 +97,6 @@
     border: 1px solid #e3d3d5;
     border-radius: 9px;
     color: #6f6162;
-    font-family: 'Poppins', sans-serif;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -191,7 +137,6 @@
     background: #fdf9f9;
     border: 1px solid #f1e5e6;
     border-radius: 10px;
-    font-family: 'Poppins', sans-serif;
     cursor: pointer;
     overflow: hidden;
     transition: border-color .2s, background .2s, box-shadow .2s;
@@ -286,7 +231,6 @@
 
 .ag-dia-topo h2 {
     margin: 4px 0 2px;
-    font-family: 'Playfair Display', serif;
     font-size: 26px;
     font-weight: 600;
 }
@@ -351,7 +295,6 @@
     border: 1px solid #e3d3d5;
     border-radius: 8px;
     color: #6f6162;
-    font-family: 'Poppins', sans-serif;
     font-size: 12px;
     font-weight: 500;
     text-decoration: none;
@@ -403,11 +346,7 @@
     .ag-resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 700px) {
-    .agendamentos-content { padding: 24px 14px 45px; }
-    .agendamentos-topo { flex-direction: column; align-items: stretch; }
-    .agendamentos-header h1 { font-size: 28px; }
-    .btn-procedimentos { justify-content: center; }
+@media (max-width: 700px) {.agendamentos-topo { flex-direction: column; align-items: stretch; }.btn-procedimentos { justify-content: center; }
     .ag-calendario { padding: 14px; }
     .ag-cal-grade { gap: 3px; }
     .ag-dia-cel { min-height: 56px; padding: 5px; }

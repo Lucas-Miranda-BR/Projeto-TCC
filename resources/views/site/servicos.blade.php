@@ -13,56 +13,35 @@
 
     @php
         /*
-         * Categorias do carrossel.
-         * "fotos": lista de imagens candidatas (a primeira que existir em /public/images é usada).
-         * Para trocar a foto de uma categoria basta colocar o arquivo em public/images/servicos/<slug>.jpg
-         * Sem foto, o card mostra um fundo degradê com o ícone da categoria.
+         * Categorias do carrossel: tudo vem do banco (tabelas `tipo` e `procedimento`).
+         * Os dados iniciais ficam nos seeders TipoSeeder e ProcedimentoSeeder.
+         * A consulta é feita na view para não alterar o SiteController.
          */
-        $categorias = [
-            ['slug' => 'cabelo',    'nome' => 'Cabelo',          'icone' => 'bi-scissors',   'tom' => 'vinho',
-             'desc' => 'Do corte à coloração, com cuidado em cada fio.',
-             'itens' => ['Corte', 'Coloração', 'Botox capilar', 'Escova'],
-             'preco' => 'A partir de R$150', 'tempo' => '60 min',
-             'fotos' => ['mulher-cortando-o-cabelo-no-salao-de-beleza_23-2149167396.jpg']],
+        try {
+            $tiposBanco = \App\Models\TipoModel::with('procedimentos')->orderBy('tipo_id')->get();
+        } catch (\Throwable $e) {
+            $tiposBanco = collect();
+        }
 
-            ['slug' => 'manicure',  'nome' => 'Manicure',        'icone' => 'bi-gem',        'tom' => 'rose',
-             'desc' => 'Cutilagem cuidadosa e esmaltação tradicional ou em gel.',
-             'itens' => ['Cutilagem', 'Esmaltação', 'Gel'],
-             'preco' => 'A partir de R$45', 'tempo' => '45 min',
-             'fotos' => ['manicure.png']],
+        $tomsCards = ['vinho', 'rose', 'areia'];
+        $categorias = [];
 
-            ['slug' => 'pedicure',  'nome' => 'Pedicure',        'icone' => 'bi-flower1',    'tom' => 'areia',
-             'desc' => 'Pés macios, unhas alinhadas e esmaltação perfeita.',
-             'itens' => ['Cutilagem', 'Esfoliação', 'Esmaltação'],
-             'preco' => null, 'tempo' => null, 'fotos' => []],
+        foreach ($tiposBanco as $i => $tipo) {
+            $procs = $tipo->procedimentos;
+            $menor = $procs->filter(fn ($p) => (float) $p->preco > 0)->min('preco');
+            $nomes = $procs->pluck('nome')->filter()->values();
+            $arquivo = optional($procs->first(fn ($p) => !empty($p->imagem)))->imagem;
 
-            ['slug' => 'massagem',  'nome' => 'Massagem',        'icone' => 'bi-peace',      'tom' => 'vinho',
-             'desc' => 'Um momento para desacelerar e relaxar o corpo.',
-             'itens' => ['Relaxante', 'Modeladora'],
-             'preco' => null, 'tempo' => null, 'fotos' => []],
-
-            ['slug' => 'limpeza-de-pele', 'nome' => 'Limpeza de pele', 'icone' => 'bi-droplet', 'tom' => 'rose',
-             'desc' => 'Pele renovada, hidratada e com viço de verdade.',
-             'itens' => ['Higienização', 'Extração', 'Hidratação'],
-             'preco' => null, 'tempo' => null, 'fotos' => []],
-
-            ['slug' => 'maquiagem', 'nome' => 'Maquiagem',       'icone' => 'bi-brush',      'tom' => 'areia',
-             'desc' => 'Produção para o dia a dia, festas e grandes ocasiões.',
-             'itens' => ['Social', 'Festa', 'Noivas'],
-             'preco' => null, 'tempo' => null, 'fotos' => []],
-
-            ['slug' => 'depilacao', 'nome' => 'Depilação',       'icone' => 'bi-stars',      'tom' => 'vinho',
-             'desc' => 'Depilação com cera quente para pele lisa e duradoura.',
-             'itens' => ['Cera quente', 'Corpo todo'],
-             'preco' => 'A partir de R$20', 'tempo' => '40 min',
-             'fotos' => ['depilacao.png']],
-        ];
-
-        foreach ($categorias as $i => $c) {
-            $categorias[$i]['foto'] = null;
-            foreach (array_merge(['servicos/'.$c['slug'].'.jpg'], $c['fotos']) as $f) {
-                if (file_exists(public_path('images/'.$f))) { $categorias[$i]['foto'] = $f; break; }
-            }
+            $categorias[] = [
+                'nome'  => $tipo->nome,
+                'icone' => 'bi-stars',
+                'tom'   => $tomsCards[$i % 3],
+                'desc'  => optional($procs->first())->descricao,
+                'itens' => $nomes->take(3)->all(),
+                'mais'  => max(0, $nomes->count() - 3),
+                'preco' => $menor !== null ? 'R$ '.number_format((float) $menor, 2, ',', '.') : null,
+                'foto'  => ($arquivo && file_exists(public_path('images/'.$arquivo))) ? $arquivo : null,
+            ];
         }
 
         /* paleta de tons (nível de cor / nome / arquivo em public/images/mechas/tom-<arquivo>.jpg) */
@@ -87,11 +66,6 @@
             <div class="sv-miolo sv-banner-grade">
 
                 <div class="sv-banner-texto">
-                    <nav class="sv-trilha" aria-label="Você está em">
-                        <a href="{{ route('home') }}">Início</a>
-                        <span aria-hidden="true">/</span>
-                        <span>Serviços</span>
-                    </nav>
 
                     <h1>Nossos serviços</h1>
 
@@ -125,12 +99,13 @@
             </div>
 
             <div class="sv-carrossel" id="sv-carrossel">
-                <button type="button" class="sv-seta" id="sv-anterior" aria-label="Anterior"><i class="bi bi-arrow-left"></i></button>
-                <button type="button" class="sv-seta" id="sv-proximo" aria-label="Próximo"><i class="bi bi-arrow-right"></i></button>
-                <div class="sv-trilho" id="sv-trilho" tabindex="0" aria-label="Categorias de serviços (arraste para o lado)">
+                @if(count($categorias))
+                <button type="button" class="sv-seta" id="sv-anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <div class="sv-palco" id="sv-trilho" tabindex="0" aria-roledescription="carrossel" aria-label="Categorias de serviços (arraste ou use as setas)">
+                    <div class="sv-faixa" id="sv-faixa">
 
                     @foreach($categorias as $i => $c)
-                        <article class="sv-card sv-tom-{{ $c['tom'] }}">
+                        <article class="sv-card sv-tom-{{ $c['tom'] }}" data-indice="{{ $i }}">
 
                             <div class="sv-card-midia">
                                 @if($c['foto'])
@@ -138,33 +113,36 @@
                                 @else
                                     <div class="sv-card-icone"><i class="bi {{ $c['icone'] }}"></i></div>
                                 @endif
-
-                                <span class="sv-card-numero">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                             </div>
 
-                            <div class="sv-card-corpo">
-                                <h3>{{ $c['nome'] }}</h3>
-                                <p>{{ $c['desc'] }}</p>
+                            <span class="sv-card-numero">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
 
-                                <ul class="sv-chips">
-                                    @foreach($c['itens'] as $item)
-                                        <li>{{ $item }}</li>
-                                    @endforeach
-                                </ul>
+                            <div class="sv-card-info">
+                                <h3>{{ $c['nome'] }}</h3>
+                                @if($c['desc'])<p>{{ $c['desc'] }}</p>@endif
+
+                                @if(count($c['itens']))
+                                    <ul class="sv-chips">
+                                        @foreach($c['itens'] as $item)
+                                            <li>{{ $item }}</li>
+                                        @endforeach
+                                        @if($c['mais'] > 0)<li>+{{ $c['mais'] }}</li>@endif
+                                    </ul>
+                                @endif
 
                                 <div class="sv-card-rodape">
                                     <div class="sv-card-preco">
                                         @if($c['preco'])
+                                            <small>A partir de</small>
                                             <strong>{{ $c['preco'] }}</strong>
-                                            <small>{{ $c['tempo'] }}</small>
                                         @else
-                                            <strong>Consulte valores</strong>
-                                            <small>No agendamento</small>
+                                            <small>Valores</small>
+                                            <strong class="sv-sem-preco">Consulte no agendamento</strong>
                                         @endif
                                     </div>
 
-                                    <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir" aria-label="Agendar {{ $c['nome'] }}">
-                                        <i class="bi bi-arrow-right"></i>
+                                    <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir">
+                                        Agendar <i class="bi bi-arrow-right"></i>
                                     </a>
                                 </div>
                             </div>
@@ -172,11 +150,14 @@
                         </article>
                     @endforeach
 
+                    </div>
                 </div>
-            </div>
+                <button type="button" class="sv-seta" id="sv-proximo" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 
-            <div class="sv-miolo">
-                <div class="sv-pontos" id="sv-pontos" role="tablist" aria-label="Posição no carrossel"></div>
+                <div class="sv-controles">
+                    <div class="sv-pontos" id="sv-pontos" role="tablist" aria-label="Posição no carrossel"></div>
+                </div>
+                @endif
             </div>
         </section>
 

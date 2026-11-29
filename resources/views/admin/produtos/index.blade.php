@@ -3,7 +3,7 @@
 @push('css')
 <link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
 <link rel="stylesheet" href="{{ asset('css/admin/produtos.css') }}">
-<link rel="stylesheet" href="{{ asset('css/admin/select-custom.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
 @endpush
 
 @section('content')
@@ -64,18 +64,36 @@
 
             <section class="estoque-resumo">
                 <div class="estoque-card estoque-bastante">
-                    <span class="estoque-titulo">BASTANTE</span>
-                    <strong>{{ $produtosBastante }} <span>produtos</span></strong>
+                    <div class="estoque-topo">
+                        <span class="estoque-icone"><i class="bi bi-box-seam"></i></span>
+                        <span class="estoque-titulo">Bastante</span>
+                    </div>
+
+                    <strong>{{ $produtosBastante }} <span>{{ $produtosBastante === 1 ? 'produto' : 'produtos' }}</span></strong>
+
+                    <small class="estoque-legenda">Mais de 5 unidades em estoque</small>
                 </div>
 
                 <div class="estoque-card estoque-atencao">
-                    <span class="estoque-titulo">ATENÇÃO</span>
-                    <strong>{{ $produtosAtencao }} <span>produtos</span></strong>
+                    <div class="estoque-topo">
+                        <span class="estoque-icone"><i class="bi bi-exclamation-triangle"></i></span>
+                        <span class="estoque-titulo">Atenção</span>
+                    </div>
+
+                    <strong>{{ $produtosAtencao }} <span>{{ $produtosAtencao === 1 ? 'produto' : 'produtos' }}</span></strong>
+
+                    <small class="estoque-legenda">De 1 a 5 unidades, repor em breve</small>
                 </div>
 
                 <div class="estoque-card estoque-esgotado">
-                    <span class="estoque-titulo">ESGOTADOS</span>
-                    <strong>{{ $produtosEsgotados }} <span>produtos</span></strong>
+                    <div class="estoque-topo">
+                        <span class="estoque-icone"><i class="bi bi-x-circle"></i></span>
+                        <span class="estoque-titulo">Esgotados</span>
+                    </div>
+
+                    <strong>{{ $produtosEsgotados }} <span>{{ $produtosEsgotados === 1 ? 'produto' : 'produtos' }}</span></strong>
+
+                    <small class="estoque-legenda">Sem unidades disponíveis</small>
                 </div>
             </section>
 
@@ -296,7 +314,7 @@
                                         {{ $produtos->where('categoria_id', $categoria->categoria_id)->count() }} itens
                                     </span>
                                     <div class="lateral-acoes">
-                                        <a href="{{ route('admin.categorias.edit', $categoria->categoria_id) }}">Editar</a>
+                                        <a href="{{ route('admin.categorias.edit', $categoria->categoria_id) }}"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Editar</a>
                                         <form action="{{ route('admin.categorias.destroy', $categoria->categoria_id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
@@ -339,7 +357,7 @@
                                         {{ $produtos->where('marca_id', $marca->marca_id)->count() }} itens
                                     </span>
                                     <div class="lateral-acoes">
-                                        <a href="{{ route('admin.marcas.edit', $marca->marca_id) }}">Editar</a>
+                                        <a href="{{ route('admin.marcas.edit', $marca->marca_id) }}"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Editar</a>
                                         <form action="{{ route('admin.marcas.destroy', $marca->marca_id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')

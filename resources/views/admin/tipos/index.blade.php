@@ -2,11 +2,10 @@
 
 @push('css')
 
-<link
-    rel="stylesheet"
-    href="{{ asset('css/admin/tipos.css') }}"
->
+<link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/tipos.css') }}">
 
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
 @endpush
 
 
@@ -23,6 +22,11 @@
         <main class="tipos-content">
 
             <div class="tipos-header">
+                <a href="{{ route('admin.procedimentos.index') }}" class="adm-voltar">
+                    <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    Voltar
+                </a>
+                
 
                 <span class="breadcrumb-admin">
                     Painel >
@@ -107,19 +111,17 @@
                             required
                         >
 
-                        <label for="is_colorivel">
+                        <label for="colorivel">
                             Permite coloração
                         </label>
 
                         <select
-                            name="is_colorivel"
-                            id="is_colorivel"
-                            value="{{ old('is_colorivel') }}"
-                            placeholder="Ex: Corte"
+                            name="colorivel"
+                            id="colorivel"
                             required
                         >
-                            <option value="0">Não</option>
-                            <option value="1">Sim</option>
+                            <option value="0" {{ old('colorivel') == '0' ? 'selected' : '' }}>Não</option>
+                            <option value="1" {{ old('colorivel') == '1' ? 'selected' : '' }}>Sim</option>
                         </select>
 
                     </div>
@@ -164,7 +166,8 @@
 
                                 <tr>
                                     <th>Tipo</th>
-                                    <th>is_Colorivel</th>
+                                    <th>Permite coloração</th>
+                                    <th>Ações</th>
                                 </tr>
 
                             </thead>
@@ -180,16 +183,13 @@
                                             {{ $tipo->nome}}
                                         </td>
 
-                                        @if ($tipo->is_colorivel == 1)     
                                         <td>
-                                            Sim
+                                            @if ($tipo->colorivel == 1)
+                                                <span class="tipo-badge sim">Sim</span>
+                                            @else
+                                                <span class="tipo-badge nao">Não</span>
+                                            @endif
                                         </td>
-
-                                        @else
-                                        <td>
-                                            Não
-                                        </td>
-                                        @endif
 
                                         <td>
 
@@ -203,7 +203,7 @@
                                                     class="btn-editar"
                                                 >
 
-                                                    Editar
+                                                    <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Editar
 
                                                 </a>
 
@@ -227,7 +227,7 @@
                                                         onclick="return confirm('Deseja realmente excluir este tipo?')"
                                                     >
 
-                                                        Excluir
+                                                        <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Excluir
 
                                                     </button>
 
@@ -269,5 +269,3 @@
 
 @endsection
 
-@push('scripts')
-@endpush

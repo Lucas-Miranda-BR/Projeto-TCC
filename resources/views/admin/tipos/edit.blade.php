@@ -1,101 +1,86 @@
 @extends('layouts.app')
 
+@push('css')
+<link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/tipos.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
+@endpush
+
 @section('content')
 
-@php
-    $valorColorivel = (int) old(
-        'is_colorivel',
-        $tipo->is_colorivel ?? 0
-    );
-@endphp
+<div class="admin-layout">
 
-<div class="admin-tipos">
+    @include('components.admin.sidebar')
 
-    <h1>Editar Tipo</h1>
+    <div class="admin-main">
 
-    @if (session('error'))
-        <div style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-            {{ session('error') }}
-        </div>
-    @endif
+        @include('components.admin.navbar')
 
-    @if (session('success'))
-        <div style="color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-            {{ session('success') }}
-        </div>
-    @endif
+        <main class="tipos-content">
 
-    @if ($errors->any())
-        <div style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+            <div class="tipos-header">
+                <span class="breadcrumb-admin">
+                    Painel > Tipos >
+                    <strong>Editar</strong>
+                </span>
 
-    <form
-        action="{{ route(
-            'admin.tipos.update',
-            $tipo->getKey()
-        ) }}"
-        method="POST"
-    >
+                <h1>Editar tipo</h1>
 
-        @csrf
+                <p>Altere o nome ou a permissão de coloração deste tipo.</p>
+            </div>
 
-        @method('PUT')
+            @if (session('error'))
+                <div class="alert-errors">{{ session('error') }}</div>
+            @endif
 
-        <div>
+            @if (session('success'))
+                <div class="alert-success">{{ session('success') }}</div>
+            @endif
 
-            <label for="nome">
-                Nome
-            </label>
+            @if($errors->any())
+                <div class="alert-errors">
+                    <ul>
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
-            <input
-                type="text"
-                name="nome"
-                id="nome"
-                value="{{ old(
-                    'nome',
-                    $tipo->nome
-                ) }}"
-                required
-            >
+            <section class="tipo-edit-card">
 
-        </div>
+                <h2>Dados do tipo</h2>
 
-        <div>
+                <form action="{{ route('admin.tipos.update', $tipo->getKey()) }}" method="POST">
 
-            <label for="is_colorivel">
-                Permite coloração
-            </label>
+                    @csrf
+                    @method('PUT')
 
-            <select
-                name="is_colorivel"
-                id="is_colorivel"
-                required
-            >
-                <option value="0" {{ $valorColorivel === 0 ? 'selected' : '' }}>
-                    Não
-                </option>
-                <option value="1" {{ $valorColorivel === 1 ? 'selected' : '' }}>
-                    Sim
-                </option>
-            </select>
+                    <div class="tipo-campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" name="nome" id="nome" value="{{ old('nome', $tipo->nome) }}" required>
+                    </div>
 
-        </div>
+                    <div class="tipo-campo">
+                        <label for="colorivel">Permite coloração</label>
+                        <select name="colorivel" id="colorivel" required>
+                            <option value="0" {{ old('colorivel', $tipo->colorivel) == 0 ? 'selected' : '' }}>Não</option>
+                            <option value="1" {{ old('colorivel', $tipo->colorivel) == 1 ? 'selected' : '' }}>Sim</option>
+                        </select>
+                    </div>
 
-        <button type="submit">
-            Salvar Alterações
-        </button>
+                    <div class="tipo-edit-acoes">
+                        <button type="submit" class="btn-salvar">Salvar alterações</button>
+                        <a href="{{ route('admin.tipos.index') }}" class="btn-voltar-tipos">Voltar</a>
+                    </div>
 
-    </form>
+                </form>
 
-    <a href="{{ route('admin.tipos.index') }}">
-        Voltar
-    </a>
+            </section>
+
+        </main>
+
+    </div>
 
 </div>
 

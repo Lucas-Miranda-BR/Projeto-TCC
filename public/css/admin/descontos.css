@@ -9,13 +9,8 @@
    ========================================================= */
 
    .descontos-content {
-    width: 100%;
     max-width: 1180px;
     margin: 0 auto;
-    padding: 42px 48px 60px;
-    box-sizing: border-box;
-    color: #3d3535;
-    font-family: 'Poppins', sans-serif;
 }
 
 .descontos-content *,
@@ -26,16 +21,7 @@
 
 .descontos-content a {
     text-decoration: none;
-}
-
-.descontos-content button,
-.descontos-content input,
-.descontos-content select {
-    font-family: 'Poppins', sans-serif;
-}
-
-
-/* =========================================================
+}/* =========================================================
    CABEÇALHO
    ========================================================= */
 
@@ -50,40 +36,7 @@
 
 .descontos-header > div {
     min-width: 0;
-}
-
-.breadcrumb-admin {
-    display: block;
-    margin-bottom: 12px;
-    color: #887d7d;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.5;
-}
-
-.breadcrumb-admin strong {
-    color: #9d1228;
-    font-weight: 600;
-}
-
-.descontos-header h1 {
-    margin: 0;
-    color: #2f2525;
-    font-family: 'Playfair Display', serif;
-    font-size: 34px;
-    font-weight: 600;
-    line-height: 1.15;
-}
-
-.descontos-header p {
-    margin: 8px 0 0;
-    color: #817575;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-
-/* =========================================================
+}/* =========================================================
    BOTÃO NOVO DESCONTO
    ========================================================= */
 
@@ -154,35 +107,7 @@
     border-color: #cdaab0;
     background: #fcf6f7;
     color: #9d1228;
-}
-
-
-/* =========================================================
-   ALERTAS
-   ========================================================= */
-
-.desconto-alert {
-    width: 100%;
-    margin-bottom: 24px;
-    padding: 14px 17px;
-    border-radius: 12px;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.desconto-alert-success {
-    border: 1px solid #cfe4d4;
-    background: #f3faf4;
-    color: #3e6848;
-}
-
-.desconto-alert-error {
-    border: 1px solid #e8c7cd;
-    background: #fff5f6;
-    color: #8f1f32;
-}
-
-.desconto-alert-title {
+}.desconto-alert-title {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -249,7 +174,6 @@
 .desconto-resumo-card strong {
     display: block;
     color: #342929;
-    font-family: 'Playfair Display', serif;
     font-size: 28px;
     font-weight: 600;
     line-height: 1;
@@ -281,7 +205,6 @@
 .descontos-lista-header h2 {
     margin: 0;
     color: #382d2d;
-    font-family: 'Playfair Display', serif;
     font-size: 22px;
     font-weight: 600;
 }
@@ -569,7 +492,6 @@
 .desconto-form-card-header h2 {
     margin: 0;
     color: #382d2d;
-    font-family: 'Playfair Display', serif;
     font-size: 21px;
     font-weight: 600;
     line-height: 1.2;
@@ -708,38 +630,6 @@
     line-height: 1.5;
 }
 
-.desconto-selecao select {
-    width: 100%;
-    min-height: 145px;
-    padding: 7px;
-    border: 1px solid #ded5d5;
-    border-radius: 11px;
-    outline: none;
-    background: #ffffff;
-    color: #4a4040;
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    cursor: pointer;
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.desconto-selecao select:focus {
-    border-color: #9d1228;
-    box-shadow: 0 0 0 3px rgba(157, 18, 40, 0.08);
-}
-
-.desconto-selecao select option {
-    padding: 8px;
-    border-radius: 5px;
-}
-
-.desconto-selecao select option:checked {
-    background: #f8e8e8 linear-gradient(#f8e8e8, #f8e8e8);
-    color: #8d172b;
-}
-
 
 /* =========================================================
    CARD DE EXCEÇÕES
@@ -750,11 +640,7 @@
     background: #fffdfd;
 }
 
-.desconto-excecoes-card .desconto-selecao select {
-    min-height: 125px;
-}
-
-
+.desconto-excecoes-card 
 /* =========================================================
    ALERTA DE TIPO DO DESCONTO
    ========================================================= */
@@ -926,7 +812,6 @@
     border-radius: 9px;
     background: #ffffff;
     color: #625858;
-    font-family: 'Poppins', sans-serif;
     font-size: 12px;
     font-weight: 500;
     text-decoration: none;
@@ -995,34 +880,18 @@
         font-size: 11px;
     }
 
-}
-
-/* =========================================================
-   EDITAR DESCONTO
-   ========================================================= */
-
-   .admin-main > div > div > h1,
-   .admin-main > div > h1 {
-       font-family: 'Playfair Display', serif;
-       font-size: 32px;
-       font-weight: 700;
-       color: #9d1228;
-       margin: 0 0 8px;
-   }
-   
-   .admin-main > div > div > a,
+}.admin-main > div > div > a,
    .admin-main > div > a {
        display: inline-flex;
        align-items: center;
        gap: 8px;
        color: #9d1228;
        text-decoration: none;
-       font-family: 'Poppins', sans-serif;
        font-size: 14px;
        font-weight: 500;
        margin-bottom: 28px;
        transition: 0.2s ease;
-   }
+}
    
    .admin-main > div > div > a:hover,
    .admin-main > div > a:hover {
@@ -1041,8 +910,7 @@
        border-radius: 16px;
        padding: 32px;
        box-shadow: 0 5px 20px rgba(80, 20, 30, 0.06);
-       font-family: 'Poppins', sans-serif;
-   }
+}
    
    
    /* Labels */
@@ -1070,12 +938,11 @@
        background: #ffffff;
        padding: 0 14px;
        color: #333333;
-       font-family: 'Poppins', sans-serif;
        font-size: 14px;
        outline: none;
        transition: 0.2s ease;
        margin-bottom: 22px;
-   }
+}
    
    .admin-main form input[type="text"]:focus,
    .admin-main form input[type="number"]:focus,
@@ -1106,11 +973,10 @@
    /* Títulos das seções */
    
    .admin-main form h3 {
-       font-family: 'Playfair Display', serif;
        color: #9d1228;
        font-size: 21px;
        margin: 0 0 18px;
-   }
+}
    
    
    /* Selects */
@@ -1125,12 +991,11 @@
        background: #ffffff;
        padding: 8px;
        color: #333333;
-       font-family: 'Poppins', sans-serif;
        font-size: 14px;
        outline: none;
        margin-bottom: 22px;
        transition: 0.2s ease;
-   }
+}
    
    .admin-main form select:focus {
        border-color: #9d1228;
@@ -1146,10 +1011,9 @@
    
    .admin-main form p {
        color: #777777;
-       font-family: 'Poppins', sans-serif;
        font-size: 13px;
        margin: 5px 0 18px;
-   }
+}
    
    
    /* Exceções */
@@ -1172,13 +1036,12 @@
        border-radius: 9px;
        background: #9d1228;
        color: #ffffff;
-       font-family: 'Poppins', sans-serif;
        font-size: 14px;
        font-weight: 600;
        cursor: pointer;
        transition: 0.2s ease;
        margin-top: 8px;
-   }
+}
    
    .admin-main form button[type="submit"]:hover {
        background: #7d0e20;
@@ -1188,17 +1051,7 @@
    
    .admin-main form button[type="submit"]:active {
        transform: translateY(0);
-   }
-   
-   
-   /* Mensagens de erro */
-   
-   .admin-main form + * {
-       font-family: 'Poppins', sans-serif;
-   }
-   
-   
-   /* =========================================================
+   }/* =========================================================
       RESPONSIVO
       ========================================================= */
    
@@ -1211,14 +1064,7 @@
    }
    
    
-   @media (max-width: 600px) {
-   
-       .admin-main > div > div > h1,
-       .admin-main > div > h1 {
-           font-size: 26px;
-       }
-   
-       .admin-main form {
+   @media (max-width: 600px) {.admin-main form {
            padding: 20px;
            border-radius: 12px;
        }
@@ -1243,14 +1089,7 @@
    RESPONSIVIDADE
    ========================================================= */
 
-@media (max-width: 1100px) {
-
-    .descontos-content {
-        padding-left: 32px;
-        padding-right: 32px;
-    }
-
-    .desconto-selecao-grid {
+@media (max-width: 1100px) {.desconto-selecao-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1280,17 +1119,7 @@
 }
 
 
-@media (max-width: 760px) {
-
-    .descontos-content {
-        padding: 30px 22px 45px;
-    }
-
-    .descontos-header h1 {
-        font-size: 30px;
-    }
-
-    .descontos-resumo {
+@media (max-width: 760px) {.descontos-resumo {
         grid-template-columns: 1fr;
     }
 
@@ -1332,21 +1161,7 @@
 }
 
 
-@media (max-width: 520px) {
-
-    .descontos-content {
-        padding: 25px 16px 40px;
-    }
-
-    .descontos-header h1 {
-        font-size: 27px;
-    }
-
-    .descontos-header p {
-        font-size: 13px;
-    }
-
-    .btn-novo-desconto,
+@media (max-width: 520px) {.btn-novo-desconto,
     .btn-voltar-descontos {
         width: 100%;
     }
@@ -1438,48 +1253,16 @@
         animation-iteration-count: 1 !important;
     }
 
-}
-
-
-/* =========================================================
-   AJUSTE DE FONTES (padronização tipográfica)
-   Escala: 12 (apoio) / 13 (corpo) / 14 (destaque) / Playfair (títulos)
-   ========================================================= */
-
-.descontos-content,
-.descontos-content input,
-.descontos-content select,
-.descontos-content textarea,
-.descontos-content button,
-.descontos-content a {
-    font-family: 'Poppins', sans-serif;
-}
-
-.descontos-content {
+}.descontos-content {
     font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-}
-
-/* títulos */
-.descontos-header h1 {
-    font-size: 34px;
-    line-height: 1.2;
-    letter-spacing: -0.2px;
-}
-
-.descontos-header p,
+}.descontos-header p,
 .descontos-lista-header p,
 .desconto-form-card-header p {
     font-size: 13px;
     line-height: 1.5;
-}
-
-.breadcrumb-admin {
-    font-size: 12px;
-}
-
-.descontos-lista-header h2,
+}.descontos-lista-header h2,
 .desconto-form-card-header h2 {
     font-size: 22px;
     line-height: 1.25;
@@ -1573,8 +1356,42 @@
     font-size: 12px;
 }
 
-@media (max-width: 700px) {
-    .descontos-header h1 { font-size: 28px; }
-    .descontos-tabela td { font-size: 13px; }
+@media (max-width: 700px) {.descontos-tabela td { font-size: 13px; }
     .descontos-paginacao a { font-size: 12px; }
 }
+
+
+/* =========================================================
+   CAIXA DE ITENS SELECIONÁVEIS (busca + paginação)
+   Montada por js/admin/lista-selecao.js a partir dos <select multiple>
+   ========================================================= */
+.desconto-selecao-grid { align-items: start; }
+.desconto-selecao > label { margin-bottom: 4px; }
+.desconto-excecoes-card .desconto-ajuda { min-height: 0; margin-bottom: 12px; }
+
+.sel-box { display: flex; flex-direction: column; width: 100%; background: #fff; border: 1px solid #e3d3d5; border-radius: 12px; overflow: hidden; }
+.sel-topo { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #f1e6e8; background: #fdf9f9; }
+.sel-busca { flex: 1; min-width: 0; height: 34px; padding: 0 12px; border: 1px solid #e3d3d5; border-radius: 8px; background: #fff; font-size: 13px; outline: none; }
+.sel-busca:focus { border-color: #9d1228; box-shadow: 0 0 0 3px rgba(157, 18, 40, .1); }
+.sel-contador { flex: none; padding: 4px 10px; border-radius: 999px; background: #f4eeee; color: #7a6f70; font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.sel-contador.ativo { background: #f8e7ea; color: #9d1228; }
+
+.sel-lista { display: flex; flex-direction: column; height: 216px; padding: 6px; box-sizing: border-box; overflow: hidden; }
+.sel-larga .sel-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 40px; align-content: start; gap: 0 8px; height: 140px; }
+
+body .admin-main .sel-item { flex: none; height: 40px; padding: 0 10px; border-radius: 8px; transition: background .15s; }
+body .admin-main .sel-item:hover { background: #fbf3f4; }
+body .admin-main .sel-item:has(input:checked) { background: #f8e7ea; }
+body .admin-main .sel-texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; color: #3d3434; }
+.sel-vazio { margin: auto; padding: 20px; color: #958687; font-size: 13px; text-align: center; }
+
+.sel-rodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 46px; padding: 0 12px; border-top: 1px solid #f1e6e8; background: #fdf9f9; }
+.sel-info { font-size: 12px; color: #7a6f70; }
+.sel-pg { height: 30px; padding: 0 12px; border: 1px solid #e3d3d5; border-radius: 8px; background: #fff; color: #5c4f52; font-size: 12px; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.sel-pg:hover:not(:disabled) { border-color: #9d1228; color: #9d1228; background: #fbf1f3; }
+.sel-pg:disabled { opacity: .45; cursor: default; }
+
+@media (max-width: 900px) { .sel-larga .sel-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 180px; } }
+@media (max-width: 600px) { .sel-larga .sel-lista { grid-template-columns: 1fr; height: 216px; } }
+body .admin-main .sel-pg, body .admin-main .sel-busca { font-size: 12.5px; }
+body .admin-main .desconto-selecao .sel-item { margin: 0; }

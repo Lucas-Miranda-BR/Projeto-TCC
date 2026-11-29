@@ -17,6 +17,7 @@
     href="{{ asset('css/admin/notificacoes.css') }}"
 >
 
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
 @endpush
 
 

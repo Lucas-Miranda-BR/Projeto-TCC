@@ -12,8 +12,8 @@
     href="{{ asset('css/admin/descontos.css') }}"
 >
 
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
 @endpush
-
 @section('content')
 
 <div class="admin-layout">
@@ -204,12 +204,12 @@
                                 type="date"
                                 name="quando_terminar"
                                 id="quando_terminar"
-                                min="{{ \Carbon\Carbon::today()->toDateString() }}"
-                                value="{{ old('quando_terminar', '') }}"
+                                min="{{ \Carbon\Carbon::today()->format('Y-m-d') }}"
+                                value="{{ old('quando_terminar') }}"
                             >
 
                             <small>
-                                Deixe em branco se o desconto for permanente (sem data de expiração).
+                                Deixe em branco se o desconto for permanente.
                             </small>
 
                         </div>
@@ -253,7 +253,7 @@
                             </label>
 
                             <span class="desconto-ajuda">
-                                Segure CTRL para selecionar vários.
+                                Marque os itens desejados.
                             </span>
 
                             <select
@@ -437,3 +437,7 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/admin/lista-selecao.js') }}"></script>
+@endpush

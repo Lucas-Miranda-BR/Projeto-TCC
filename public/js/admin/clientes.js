@@ -405,6 +405,76 @@ document.addEventListener('DOMContentLoaded', function () {
     );
 
 
+    const POR_PAGINA = 6;
+    const paginacao = document.getElementById('clientes-paginacao');
+    let paginaAtual = 1;
+    let filtradas = Array.from(linhas);
+
+
+    function renderizarPaginacao(totalPaginas) {
+
+        if (!paginacao) {
+            return;
+        }
+
+        paginacao.innerHTML = '';
+        paginacao.style.display = totalPaginas > 1 ? 'flex' : 'none';
+
+        function botao(texto, pagina, extra, desativado) {
+
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = texto;
+            b.className = 'pg-btn' + (extra ? ' ' + extra : '');
+            b.disabled = !!desativado;
+            b.addEventListener('click', function () {
+                paginaAtual = pagina;
+                mostrarPagina();
+            });
+            paginacao.appendChild(b);
+
+        }
+
+        botao('Anterior', paginaAtual - 1, 'pg-nav', paginaAtual === 1);
+
+        for (let i = 1; i <= totalPaginas; i++) {
+            botao(String(i), i, i === paginaAtual ? 'ativo' : '', false);
+        }
+
+        botao('Próxima', paginaAtual + 1, 'pg-nav', paginaAtual === totalPaginas);
+
+    }
+
+
+    function mostrarPagina() {
+
+        const totalPaginas = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
+
+        if (paginaAtual > totalPaginas) {
+            paginaAtual = totalPaginas;
+        }
+
+        const inicio = (paginaAtual - 1) * POR_PAGINA;
+        const fim = inicio + POR_PAGINA;
+
+        linhas.forEach(function (linha) {
+            linha.style.display = 'none';
+        });
+
+        filtradas.slice(inicio, fim).forEach(function (linha) {
+            linha.style.display = '';
+        });
+
+        if (nenhumResultado) {
+            nenhumResultado.style.display =
+                filtradas.length === 0 ? 'flex' : 'none';
+        }
+
+        renderizarPaginacao(totalPaginas);
+
+    }
+
+
     if (pesquisa) {
 
         pesquisa.addEventListener(
@@ -412,60 +482,25 @@ document.addEventListener('DOMContentLoaded', function () {
             function () {
 
                 const termo =
-                    removerAcentos(
-                        this.value
-                    )
-                    .toLowerCase()
-                    .trim();
+                    removerAcentos(this.value).toLowerCase().trim();
 
+                filtradas = Array.from(linhas).filter(function (linha) {
+                    return removerAcentos(linha.dataset.busca || '')
+                        .toLowerCase()
+                        .includes(termo);
+                });
 
-                let encontrados = 0;
-
-
-                linhas.forEach(
-                    function (linha) {
-
-                        const busca =
-                            removerAcentos(
-                                linha.dataset.busca || ''
-                            )
-                            .toLowerCase();
-
-
-                        const mostrar =
-                            busca.includes(
-                                termo
-                            );
-
-
-                        linha.style.display =
-                            mostrar
-                                ? ''
-                                : 'none';
-
-
-                        if (mostrar) {
-
-                            encontrados++;
-
-                        }
-
-                    }
-                );
-
-
-                if (nenhumResultado) {
-
-                    nenhumResultado.style.display =
-                        encontrados === 0
-                            ? 'flex'
-                            : 'none';
-
-                }
+                paginaAtual = 1;
+                mostrarPagina();
 
             }
         );
 
+    }
+
+
+    if (linhas.length) {
+        mostrarPagina();
     }
 
 

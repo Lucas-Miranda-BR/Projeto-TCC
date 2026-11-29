@@ -120,3 +120,7 @@
 .nw-form-card { padding: 26px 28px 28px; }
 .nw-form-card .dash-card-cabecalho { margin-bottom: 20px; }
 .nw-formularios { margin-top: 4px; }
+
+/* valores coloridos */
+.nw-page .text-ganho { color: #1f9d55; }
+.nw-page .text-custo { color: #9d1228; }

@@ -18,6 +18,7 @@
     href="{{ asset('css/admin/clientes.css') }}"
 >
 
+<link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
 @endpush
 
 
@@ -514,6 +515,9 @@
 
 
                     </div>
+
+
+                    <nav class="clientes-paginacao" id="clientes-paginacao" aria-label="Paginação de clientes"></nav>
 
 
 

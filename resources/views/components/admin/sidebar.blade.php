@@ -3,6 +3,12 @@
     href="{{ asset('css/admin/dashboard.css') }}"
 >
 
+{{-- ajustes comuns a todo o painel (fundo, títulos, fontes, navbar, botões) --}}
+<link
+    rel="stylesheet"
+    href="{{ asset('css/admin/admin-base.css') }}"
+>
+
 <aside class="admin-sidebar">
 
     <div class="sidebar-header">
@@ -155,3 +161,5 @@
     </nav>
 
 </aside>
+{{-- JS comum do painel (preço compacto, tooltips) --}}
+<script src="{{ asset('js/admin/admin-base.js') }}" defer></script>
