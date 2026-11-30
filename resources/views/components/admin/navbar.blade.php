@@ -23,15 +23,6 @@
                 </svg>
             </span>
         </a>
-
-        <a href="{{ route('admin.notificacoes') }}">
-            Notificações
-
-            <span class="nav-icon">
-                <i class="bi bi-bell"></i>
-            </span>
-        </a>
-
     </nav>
 
     <div class="client-user-area">

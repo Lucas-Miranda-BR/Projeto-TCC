@@ -13,12 +13,12 @@ var btnAnexar     = document.getElementById('btnAnexarAgendamento');
 var btnGerar      = document.getElementById('btnGerar');
 
 var dropdown = document.getElementById('dropdownProcedimento');
-var gatilho  = dropdown.querySelector('.dropdown-trigger');
-var opcoes   = dropdown.querySelectorAll('.dropdown-option');
+var gatilho  = dropdown ? dropdown.querySelector('.dropdown-trigger') : null;
+var opcoes   = dropdown ? dropdown.querySelectorAll('.dropdown-option') : [];
 
-var grupoCor  = document.getElementById('grupo-cor');
+var grupoCor   = document.getElementById('grupo-cor');
 var listaCores = document.getElementById('listaCores');
-var selectCor = document.getElementById('cor_id');
+var selectCor  = document.getElementById('cor_id');
 
 var imagemGeradaIdAtual = null;
 
@@ -46,10 +46,17 @@ function esconderCores() {
 function mostrarCores() {
     if (grupoCor) {
         grupoCor.hidden = false;
-        grupoCor.style.display = '';   // volta a herdar do CSS
+        grupoCor.style.display = '';
     }
     if (selectCor) {
+        selectCor.value = '';
         selectCor.disabled = false;
+    }
+    if (listaCores) {
+        listaCores.querySelectorAll('.option-color').forEach(function (c) {
+            c.classList.remove('selected');
+            c.setAttribute('aria-selected', 'false');
+        });
     }
 }
 
@@ -85,51 +92,62 @@ function resetarPreviewDepois() {
 /* --------------------------------------------------------
    Upload da foto
    -------------------------------------------------------- */
-inputFoto.addEventListener('change', function () {
-    var arquivo = inputFoto.files[0];
-    if (!arquivo) return;
+if (inputFoto) {
+    inputFoto.addEventListener('change', function () {
+        var arquivo = inputFoto.files[0];
+        if (!arquivo) return;
 
-    previewImg.src = URL.createObjectURL(arquivo);
-    previewBox.classList.add('active');
-    areaUpload.style.display = 'none';
-    resetarPreviewDepois();
-});
+        previewImg.src = URL.createObjectURL(arquivo);
+        previewBox.classList.add('active');
+        areaUpload.style.display = 'none';
+        resetarPreviewDepois();
+    });
+}
 
-document.getElementById('removerImagem').addEventListener('click', function () {
-    inputFoto.value = '';
-    previewImg.src = '';
-    previewBox.classList.remove('active');
-    areaUpload.style.display = '';
+var btnRemover = document.getElementById('removerImagem');
+if (btnRemover) {
+    btnRemover.addEventListener('click', function () {
+        inputFoto.value = '';
+        previewImg.src = '';
+        previewBox.classList.remove('active');
+        areaUpload.style.display = '';
 
-    resultado.classList.remove('active');
-    if (iaPage) iaPage.classList.remove('has-result');
-    resetarPreviewDepois();
-});
+        resultado.classList.remove('active');
+        if (iaPage) iaPage.classList.remove('has-result');
+        resetarPreviewDepois();
+    });
+}
 
 /* --------------------------------------------------------
    Dropdown do procedimento
    -------------------------------------------------------- */
 function fecharDropdown() {
+    if (!dropdown || !gatilho) return;
     dropdown.classList.remove('open');
     gatilho.setAttribute('aria-expanded', 'false');
 }
 
-gatilho.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var aberto = dropdown.classList.toggle('open');
-    gatilho.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-});
+if (dropdown && gatilho) {
+    gatilho.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var aberto = dropdown.classList.toggle('open');
+        gatilho.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
 
-document.addEventListener('click', function (e) {
-    if (!dropdown.contains(e.target)) fecharDropdown();
-});
+    document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) fecharDropdown();
+    });
 
-document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') fecharDropdown();
-});
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') fecharDropdown();
+    });
+}
 
 opcoes.forEach(function (opcao) {
-    opcao.addEventListener('click', function () {
+    opcao.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
 
         opcoes.forEach(function (o) {
             o.classList.remove('selected');
@@ -143,10 +161,8 @@ opcoes.forEach(function (opcao) {
         document.getElementById('procedimentoSelecionado').textContent = opcao.textContent.trim();
         gatilho.classList.add('selected');
 
-        /* Limpa cor anterior antes de decidir mostrar/esconder */
         esconderCores();
 
-        /* Condição: só mostra cores se o tipo do procedimento for colorível */
         var usaCor = opcao.dataset.usaCor === '1';
         if (usaCor) mostrarCores();
 
@@ -156,12 +172,11 @@ opcoes.forEach(function (opcao) {
 });
 
 /* --------------------------------------------------------
-   Seleção da cor (aqui estava o bug principal)
+   Seleção do visual / cor
    -------------------------------------------------------- */
 if (listaCores) {
     listaCores.querySelectorAll('.option-color').forEach(function (cor) {
         cor.addEventListener('click', function () {
-
             listaCores.querySelectorAll('.option-color').forEach(function (c) {
                 c.classList.remove('selected');
                 c.setAttribute('aria-selected', 'false');
@@ -170,7 +185,7 @@ if (listaCores) {
             cor.classList.add('selected');
             cor.setAttribute('aria-selected', 'true');
 
-            if (selectCor) selectCor.value = cor.dataset.value;
+            if (selectCor) selectCor.value = cor.dataset.value || '';
         });
     });
 }
@@ -178,75 +193,79 @@ if (listaCores) {
 /* --------------------------------------------------------
    Submit → envia ao backend e mostra o resultado
    -------------------------------------------------------- */
-document.querySelector('.ia-form').addEventListener('submit', async function (evento) {
-    evento.preventDefault();
+var formIa = document.querySelector('.ia-form');
+if (formIa) {
+    formIa.addEventListener('submit', async function (evento) {
+        evento.preventDefault();
 
-    if (!inputFoto.files[0]) {
-        inputFoto.click();
-        return;
-    }
-
-    /* Valida cor somente quando o grupo está visível */
-    if (grupoCor && grupoCor.style.display !== 'none') {
-        var corSelecionada = listaCores
-            ? listaCores.querySelector('.option-color.selected')
-            : null;
-
-        if (!corSelecionada) {
-            alert('Por favor, selecione um visual antes de simular.');
-            return;
-        }
-    }
-
-    var form     = this;
-    var formData = new FormData(form);
-    if (btnGerar) btnGerar.disabled = true;
-
-    try {
-        var response = await fetch(form.action, {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'Accept': 'application/json'
-            },
-            body: formData
-        });
-
-        var data = await response.json();
-
-        if (!response.ok || !data.success) {
-            var msg = data.errors
-                ? Object.values(data.errors).flat().join('\n')
-                : (data.message || 'Erro ao processar a simulação.');
-            alert(msg);
+        if (!inputFoto.files[0]) {
+            inputFoto.click();
             return;
         }
 
-        imagemGeradaIdAtual = data.imagem_gerada_id;
-        atualizarLinkAgendamento();
+        if (grupoCor && grupoCor.style.display !== 'none') {
+            var corSelecionada = listaCores
+                ? listaCores.querySelector('.option-color.selected')
+                : null;
 
-        document.getElementById('imagemAntes').src = previewImg.src;
-
-        if (imagemDepois && data.imagem_gerada_url) {
-            imagemDepois.src = data.imagem_gerada_url;
-            imagemDepois.style.display = 'block';
-            if (placeholderIa) placeholderIa.style.display = 'none';
+            if (!corSelecionada) {
+                alert('Por favor, selecione um visual antes de simular.');
+                return;
+            }
         }
 
-        resultado.classList.add('active');
-        if (iaPage) iaPage.classList.add('has-result');
-    } catch (err) {
-        alert('Falha na comunicação com o servidor.');
-    } finally {
-        if (btnGerar) btnGerar.disabled = false;
-    }
-});
+        var formData = new FormData(formIa);
+        if (btnGerar) btnGerar.disabled = true;
+
+        try {
+            var response = await fetch(formIa.action, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                body: formData
+            });
+
+            var data = await response.json();
+
+            if (!response.ok || !data.success) {
+                var msg = data.errors
+                    ? Object.values(data.errors).flat().join('\n')
+                    : (data.message || 'Erro ao processar a simulação.');
+                alert(msg);
+                return;
+            }
+
+            imagemGeradaIdAtual = data.imagem_gerada_id;
+            atualizarLinkAgendamento();
+
+            document.getElementById('imagemAntes').src = previewImg.src;
+
+            if (imagemDepois && data.imagem_gerada_url) {
+                imagemDepois.src = data.imagem_gerada_url;
+                imagemDepois.style.display = 'block';
+                if (placeholderIa) placeholderIa.style.display = 'none';
+            }
+
+            resultado.classList.add('active');
+            if (iaPage) iaPage.classList.add('has-result');
+        } catch (err) {
+            alert('Falha na comunicação com o servidor.');
+        } finally {
+            if (btnGerar) btnGerar.disabled = false;
+        }
+    });
+}
 
 /* --------------------------------------------------------
    Nova simulação
    -------------------------------------------------------- */
-document.getElementById('btnNova').addEventListener('click', function () {
-    resultado.classList.remove('active');
-    if (iaPage) iaPage.classList.remove('has-result');
-    resetarPreviewDepois();
-});
+var btnNova = document.getElementById('btnNova');
+if (btnNova) {
+    btnNova.addEventListener('click', function () {
+        resultado.classList.remove('active');
+        if (iaPage) iaPage.classList.remove('has-result');
+        resetarPreviewDepois();
+    });
+}

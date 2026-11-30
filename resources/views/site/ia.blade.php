@@ -182,39 +182,27 @@
 
                         <span class="option-label">Selecione o visual</span>
 
-                        <div class="option-list" id="listaCores">
+                        <div class="option-list" id="listaCores" role="listbox" aria-label="Selecione o visual">
 
-                        <button type="button" class="option-row option-color" data-value="" data-usa-cor="1">
-                            <span class="option-name">Não altere</span>
-                            <i class="bi bi-chevron-right"></i>
-                        </button>
+                            <button
+                                type="button"
+                                class="option-row option-color"
+                                role="option"
+                                aria-selected="false"
+                                data-value=""
+                            >
+                                <span class="option-name">Não altere</span>
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
 
                             @foreach ($cores as $cor)
-                                @php
-                                    /* A tabela cor não tem código de cor: a bolinha é deduzida pelo nome. */
-                                    $hex = null;
-                                    $mapaCores = [
-                                        'vinho' => '#5e0f1e', 'bord' => '#5e0f1e', 'vermelh' => '#a81c2e',
-                                        'nude' => '#d4a5a0', 'rosa' => '#e8a0b4', 'pink' => '#e0508a',
-                                        'francesinha' => '#f3e2e2', 'branc' => '#f4f1f1', 'off' => '#f1ece6',
-                                        'azul' => '#1f5078', 'verde' => '#3f7a4f', 'roxo' => '#6b3f86',
-                                        'lil' => '#a98bc7', 'laranja' => '#e0772b', 'amarel' => '#e6c229',
-                                        'dourad' => '#c9a227', 'prat' => '#b8bcc2', 'cinza' => '#8a8a8a',
-                                        'marrom' => '#6b4a3a', 'castanh' => '#3b2418', 'ruiv' => '#b85c3c',
-                                        'cobre' => '#b8693d', 'loir' => '#d8b48a', 'mel' => '#d8b48a',
-                                        'platinad' => '#e0dbd0', 'pret' => '#1c1c1c',
-                                    ];
-                                    $nomeCor = \Illuminate\Support\Str::ascii(mb_strtolower($cor->nome));
-                                    foreach ($mapaCores as $trecho => $codigo) {
-                                        if (str_contains($nomeCor, $trecho)) { $hex = $codigo; break; }
-                                    }
-                                @endphp
-
-                                <button type="button" class="option-row option-color" data-value="{{ $cor->cor_id }}">
-                                    <span
-                                        class="option-dot"
-                                        @if($hex) style="background: {{ $hex }};" @endif
-                                    ></span>
+                                <button
+                                    type="button"
+                                    class="option-row option-color"
+                                    role="option"
+                                    aria-selected="false"
+                                    data-value="{{ $cor->cor_id }}"
+                                >
                                     <span class="option-name">{{ $cor->nome }}</span>
                                     <i class="bi bi-chevron-right"></i>
                                 </button>
@@ -293,24 +281,26 @@
 
 
             <div class="result-image">
-        <span>Depois</span>
 
-        <div class="image-box generated">
+                <span>Depois</span>
 
-            <img
-                id="imagemDepois"
-                src=""
-                alt="Imagem depois da transformação"
-                style="display: none;"
-            >
+                <div class="image-box generated">
 
-            <div class="placeholder-ia" id="placeholderIa">
-                <i class="bi bi-stars"></i>
-                <p>Clique em "Simular meu visual" para ver o resultado.</p>
+                    <img
+                        id="imagemDepois"
+                        src=""
+                        alt="Imagem depois da transformação"
+                        style="display: none;"
+                    >
+
+                    <div class="placeholder-ia" id="placeholderIa">
+                        <i class="bi bi-stars"></i>
+                        <p>Clique em "Simular meu visual" para ver o resultado.</p>
+                    </div>
+
+                </div>
+
             </div>
-
-        </div>
-</div>
 
         </div>
 
@@ -332,8 +322,8 @@
                     class="btn-agendar"
                     id="btnAnexarAgendamento"
                     data-base-url="{{ route('agendamento.agendar') }}"
-                    >
-                        Agendar meu horário
+                >
+                    Agendar meu horário
                 </a>
 
             </div>

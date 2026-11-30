@@ -12,9 +12,6 @@
         >
     </a>
 
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
-    <label for="nav-toggle" class="nav-burger" aria-label="Abrir menu"><span></span></label>
-
     <nav class="client-top-menu">
 
         <a href="{{ route('home') }}">Início</a>
