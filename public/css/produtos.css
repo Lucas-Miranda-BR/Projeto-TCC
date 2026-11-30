@@ -435,7 +435,7 @@
 }
 .produto-imagem img {
     position: absolute; inset: 0; z-index: 1;
-    width: 100%; height: 100%; object-fit: cover; padding: 0;
+    width: 100%; height: 100%; max-width: none; object-fit: cover; padding: 0;
     opacity: 1;
     mix-blend-mode: normal;
     filter: none;
