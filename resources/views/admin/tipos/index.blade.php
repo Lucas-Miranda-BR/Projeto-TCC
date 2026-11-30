@@ -110,17 +110,17 @@
                             required
                         >
 
-                        <label for="colorivel">
+                        <label for="is_colorivel">
                             Permite coloração
                         </label>
 
                         <select
-                            name="colorivel"
-                            id="colorivel"
+                            name="is_colorivel"
+                            id="is_colorivel"
                             required
                         >
-                            <option value="0" {{ old('colorivel') == '0' ? 'selected' : '' }}>Não</option>
-                            <option value="1" {{ old('colorivel') == '1' ? 'selected' : '' }}>Sim</option>
+                            <option value="0" {{ old('is_colorivel') == '0' ? 'selected' : '' }}>Não</option>
+                            <option value="1" {{ old('is_colorivel') == '1' ? 'selected' : '' }}>Sim</option>
                         </select>
 
                     </div>
@@ -183,7 +183,7 @@
                                         </td>
 
                                         <td>
-                                            @if ($tipo->colorivel == 1)
+                                            @if ($tipo->is_colorivel == 1)
                                                 <span class="tipo-badge sim">Sim</span>
                                             @else
                                                 <span class="tipo-badge nao">Não</span>

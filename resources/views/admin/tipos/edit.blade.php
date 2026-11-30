@@ -62,10 +62,10 @@
                     </div>
 
                     <div class="tipo-campo">
-                        <label for="colorivel">Permite coloração</label>
-                        <select name="colorivel" id="colorivel" required>
-                            <option value="0" {{ old('colorivel', $tipo->colorivel) == 0 ? 'selected' : '' }}>Não</option>
-                            <option value="1" {{ old('colorivel', $tipo->colorivel) == 1 ? 'selected' : '' }}>Sim</option>
+                        <label for="is_colorivel">Permite coloração</label>
+                        <select name="is_colorivel" id="is_colorivel" required>
+                            <option value="0" {{ old('is_colorivel', $tipo->is_colorivel) == 0 ? 'selected' : '' }}>Não</option>
+                            <option value="1" {{ old('is_colorivel', $tipo->is_colorivel) == 1 ? 'selected' : '' }}>Sim</option>
                         </select>
                     </div>
 
