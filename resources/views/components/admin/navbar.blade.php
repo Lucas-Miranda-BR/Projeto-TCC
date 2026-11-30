@@ -11,6 +11,23 @@
         <a href="{{ route('site.servicos') }}">Serviços</a>
         <a href="{{ route('site.produtos') }}">Produtos</a>
 
+        <a href="{{ route('cliente.carrinho') }}">
+            Carrinho
+
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                    <path d="M3 6h18"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+
+                @if($quantidadeCarrinho > 0)
+                    <span class="nav-badge">{{ $quantidadeCarrinho }}</span>
+                @endif
+            </span>
+        </a>
+
         <a href="{{ route('site.ia') }}">
             IA
 
@@ -24,6 +41,22 @@
             </span>
         </a>
     </nav>
+
+    <a href="{{ route('agendamento.agendar') }}">Agendamentos</a>
+
+                <a href="{{ route('cliente.notificacoes') }}">
+                    Notificações
+
+                    <span class="nav-icon">
+                        <i class="bi bi-bell"></i>
+
+                        @if(($quantidadeNotificacoes ?? 0) > 0)
+                            <span class="nav-badge">
+                                {{ $quantidadeNotificacoes > 9 ? '9+' : $quantidadeNotificacoes }}
+                            </span>
+                        @endif
+                    </span>
+                </a>
 
     <div class="client-user-area">
 

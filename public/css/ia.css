@@ -858,3 +858,8 @@ body {
     .ia-header, .ia-form { padding-left: 0; padding-right: 0; }
     .ia-result { padding: 20px 16px; }
 }
+
+.select-cor {
+    cursor: pointer;
+    background-color: #fff;
+}

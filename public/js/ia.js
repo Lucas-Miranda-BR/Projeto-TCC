@@ -16,9 +16,8 @@ var dropdown = document.getElementById('dropdownProcedimento');
 var gatilho  = dropdown ? dropdown.querySelector('.dropdown-trigger') : null;
 var opcoes   = dropdown ? dropdown.querySelectorAll('.dropdown-option') : [];
 
-var grupoCor   = document.getElementById('grupo-cor');
-var listaCores = document.getElementById('listaCores');
-var selectCor  = document.getElementById('cor_id');
+var grupoCor  = document.getElementById('grupo-cor');
+var selectCor = document.getElementById('cor_id');
 
 var imagemGeradaIdAtual = null;
 
@@ -35,12 +34,6 @@ function esconderCores() {
         selectCor.value = '';
         selectCor.disabled = true;
     }
-    if (listaCores) {
-        listaCores.querySelectorAll('.option-color').forEach(function (c) {
-            c.classList.remove('selected');
-            c.setAttribute('aria-selected', 'false');
-        });
-    }
 }
 
 function mostrarCores() {
@@ -51,12 +44,6 @@ function mostrarCores() {
     if (selectCor) {
         selectCor.value = '';
         selectCor.disabled = false;
-    }
-    if (listaCores) {
-        listaCores.querySelectorAll('.option-color').forEach(function (c) {
-            c.classList.remove('selected');
-            c.setAttribute('aria-selected', 'false');
-        });
     }
 }
 
@@ -172,33 +159,6 @@ opcoes.forEach(function (opcao) {
 });
 
 /* --------------------------------------------------------
-   Seleção opcional do visual / cor
-   (clicar na opção já selecionada desmarca e deixa em branco)
-   -------------------------------------------------------- */
-if (listaCores) {
-    listaCores.querySelectorAll('.option-color').forEach(function (cor) {
-        cor.addEventListener('click', function () {
-            var jaSelecionada = cor.classList.contains('selected');
-
-            listaCores.querySelectorAll('.option-color').forEach(function (c) {
-                c.classList.remove('selected');
-                c.setAttribute('aria-selected', 'false');
-            });
-
-            if (jaSelecionada) {
-                if (selectCor) selectCor.value = '';
-                return;
-            }
-
-            cor.classList.add('selected');
-            cor.setAttribute('aria-selected', 'true');
-
-            if (selectCor) selectCor.value = cor.dataset.value || '';
-        });
-    });
-}
-
-/* --------------------------------------------------------
    Submit → envia ao backend e mostra o resultado
    -------------------------------------------------------- */
 var formIa = document.querySelector('.ia-form');
@@ -211,10 +171,7 @@ if (formIa) {
             return;
         }
 
-        if (grupoCor && grupoCor.style.display !== 'none' && listaCores && selectCor) {
-            var corSelecionada = listaCores.querySelector('.option-color.selected');
-            selectCor.value = corSelecionada ? (corSelecionada.dataset.value || '') : '';
-        } else if (selectCor) {
+        if (selectCor && (grupoCor && grupoCor.style.display === 'none')) {
             selectCor.value = '';
         }
 

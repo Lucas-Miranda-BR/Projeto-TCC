@@ -113,7 +113,6 @@
                         <span class="option-label">Procedimento</span>
 
                         <input type="hidden" name="procedimento_id" id="procedimento_id">
-                        <input type="hidden" name="cor_id" id="cor_id">
 
                         <div class="dropdown" id="dropdownProcedimento">
 
@@ -180,25 +179,14 @@
                     <!-- COR (aparece só nos procedimentos que permitem cor) -->
                     <div class="option-group" id="grupo-cor" hidden>
 
-                        <span class="option-label">Selecione o visual</span>
+                        <label for="cor_id" class="option-label">Selecione o visual</label>
 
-                        <div class="option-list" id="listaCores" role="listbox" aria-label="Selecione o visual">
-
+                        <select name="cor_id" id="cor_id" class="option-row select-cor" disabled>
+                            <option value="" selected>Não altere</option>
                             @foreach ($cores as $cor)
-                                <button
-                                    type="button"
-                                    class="option-row option-color"
-                                    role="option"
-                                    aria-selected="false"
-                                    data-value="{{ $cor->cor_id }}"
-                                    title="Opcional: clique novamente para desmarcar"
-                                >
-                                    <span class="option-name">{{ $cor->nome }}</span>
-                                    <i class="bi bi-chevron-right"></i>
-                                </button>
+                                <option value="{{ $cor->cor_id }}">{{ $cor->nome }}</option>
                             @endforeach
-
-                        </div>
+                        </select>
 
                     </div>
 

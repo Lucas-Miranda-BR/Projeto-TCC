@@ -49,9 +49,6 @@
             </span>
         </a>
 
-        @auth
-            @if(!auth()->user()->is_admin)
-
                 <a href="{{ route('agendamento.agendar') }}">Agendamentos</a>
 
                 <a href="{{ route('cliente.notificacoes') }}">
@@ -67,9 +64,6 @@
                         @endif
                     </span>
                 </a>
-
-            @endif
-        @endauth
 
     </nav>
 
