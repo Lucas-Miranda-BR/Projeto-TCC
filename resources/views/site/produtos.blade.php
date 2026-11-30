@@ -173,7 +173,7 @@
                         <a href="{{ route('site.produto.detalhe', $produto->item_id) }}" class="produto-imagem-link" tabindex="-1" aria-hidden="true">
                             <div class="produto-imagem">
                                 @if (!empty($produto->foto))
-                                    <img src="{{ asset('images/produtos/' . $produto->foto) }}" alt="" onerror="this.remove()">
+                                    <img src="{{ asset('images/produtos/' . $produto->foto) }}">
                                 @endif
 
                                 @if ($produto->desconto_ativo)
