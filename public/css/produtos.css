@@ -431,14 +431,14 @@
 .produto-imagem-link { display: block; text-decoration: none; }
 .produto-imagem {
     position: relative; aspect-ratio: 1 / .76; overflow: hidden; border-radius: 13px;
-    display: grid; place-items: center; background: var(--sd-rosa-1);
+    background: var(--sd-fundo-2);
 }
 .produto-imagem img {
     position: absolute; inset: 0; z-index: 1;
-    width: 100%; height: 100%; object-fit: contain; padding: 6% 14%;
+    width: 100%; height: 100%; object-fit: cover; padding: 0;
     opacity: 1;
-    mix-blend-mode: multiply;               /* fundo branco da foto some sobre o rosa */
-    filter: drop-shadow(0 12px 10px rgba(70,25,35,.2));
+    mix-blend-mode: normal;
+    filter: none;
     transition: opacity .3s, transform .5s;
 }
 .produto-card:hover .produto-imagem img { transform: scale(1.04); }
