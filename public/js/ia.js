@@ -1,4 +1,4 @@
-// Integração de interface e simulação local (sem chamar API externa).
+// Integração de interface e simulação local.
 
 var inputFoto   = document.getElementById('imagem_prompt');
 var areaUpload  = document.getElementById('uploadArea');
@@ -7,26 +7,66 @@ var previewImg  = document.getElementById('previewImagem');
 var resultado   = document.getElementById('resultado');
 var iaPage      = document.querySelector('.ia-page');
 
-var imagemDepois   = document.getElementById('imagemDepois');
-var placeholderIa  = document.getElementById('placeholderIa');
-var btnAnexar      = document.getElementById('btnAnexarAgendamento');
-var btnGerar       = document.getElementById('btnGerar');
+var imagemDepois  = document.getElementById('imagemDepois');
+var placeholderIa = document.getElementById('placeholderIa');
+var btnAnexar     = document.getElementById('btnAnexarAgendamento');
+var btnGerar      = document.getElementById('btnGerar');
+
+var dropdown = document.getElementById('dropdownProcedimento');
+var gatilho  = dropdown.querySelector('.dropdown-trigger');
+var opcoes   = dropdown.querySelectorAll('.dropdown-option');
+
+var grupoCor  = document.getElementById('grupo-cor');
+var listaCores = document.getElementById('listaCores');
+var selectCor = document.getElementById('cor_id');
 
 var imagemGeradaIdAtual = null;
 
+/* --------------------------------------------------------
+   Estado inicial: grupo de cores SEMPRE escondido até o
+   usuário escolher um procedimento colorível.
+   -------------------------------------------------------- */
+function esconderCores() {
+    if (grupoCor) {
+        grupoCor.hidden = true;
+        grupoCor.style.display = 'none';
+    }
+    if (selectCor) {
+        selectCor.value = '';
+        selectCor.disabled = true;
+    }
+    if (listaCores) {
+        listaCores.querySelectorAll('.option-color').forEach(function (c) {
+            c.classList.remove('selected');
+            c.setAttribute('aria-selected', 'false');
+        });
+    }
+}
+
+function mostrarCores() {
+    if (grupoCor) {
+        grupoCor.hidden = false;
+        grupoCor.style.display = '';   // volta a herdar do CSS
+    }
+    if (selectCor) {
+        selectCor.disabled = false;
+    }
+}
+
+esconderCores();
+
+/* --------------------------------------------------------
+   Link do agendamento
+   -------------------------------------------------------- */
 function atualizarLinkAgendamento() {
     if (!btnAnexar) return;
 
     var baseUrl = btnAnexar.dataset.baseUrl || btnAnexar.href.split('?')[0];
-    var params = new URLSearchParams();
-    var procId = document.getElementById('procedimento_id').value;
+    var params  = new URLSearchParams();
+    var procId  = document.getElementById('procedimento_id').value;
 
-    if (imagemGeradaIdAtual) {
-        params.set('imagem_gerada_id', imagemGeradaIdAtual);
-    }
-    if (procId) {
-        params.set('procedimento_id', procId);
-    }
+    if (imagemGeradaIdAtual) params.set('imagem_gerada_id', imagemGeradaIdAtual);
+    if (procId)              params.set('procedimento_id', procId);
 
     var query = params.toString();
     btnAnexar.href = query ? baseUrl + '?' + query : baseUrl;
@@ -38,15 +78,15 @@ function resetarPreviewDepois() {
         imagemDepois.src = '';
         imagemDepois.style.display = 'none';
     }
-    if (placeholderIa) {
-        placeholderIa.style.display = '';
-    }
+    if (placeholderIa) placeholderIa.style.display = '';
     atualizarLinkAgendamento();
 }
 
+/* --------------------------------------------------------
+   Upload da foto
+   -------------------------------------------------------- */
 inputFoto.addEventListener('change', function () {
     var arquivo = inputFoto.files[0];
-
     if (!arquivo) return;
 
     previewImg.src = URL.createObjectURL(arquivo);
@@ -58,7 +98,6 @@ inputFoto.addEventListener('change', function () {
 document.getElementById('removerImagem').addEventListener('click', function () {
     inputFoto.value = '';
     previewImg.src = '';
-
     previewBox.classList.remove('active');
     areaUpload.style.display = '';
 
@@ -67,45 +106,27 @@ document.getElementById('removerImagem').addEventListener('click', function () {
     resetarPreviewDepois();
 });
 
-
-/* ==========================================================
-   PROCEDIMENTO: DROPDOWN
-   ========================================================== */
-
-var dropdown = document.getElementById('dropdownProcedimento');
-var gatilho = dropdown.querySelector('.dropdown-trigger');
-var opcoes = dropdown.querySelectorAll('.dropdown-option');
-
-var grupoCor = document.getElementById('grupo-cor');
-var selectCor = document.getElementById('cor_id');
-
+/* --------------------------------------------------------
+   Dropdown do procedimento
+   -------------------------------------------------------- */
 function fecharDropdown() {
     dropdown.classList.remove('open');
     gatilho.setAttribute('aria-expanded', 'false');
 }
 
-gatilho.addEventListener('click', function () {
+gatilho.addEventListener('click', function (e) {
+    e.stopPropagation();
     var aberto = dropdown.classList.toggle('open');
-
     gatilho.setAttribute('aria-expanded', aberto ? 'true' : 'false');
 });
 
 document.addEventListener('click', function (e) {
-    if (!dropdown.contains(e.target)) {
-        fecharDropdown();
-    }
+    if (!dropdown.contains(e.target)) fecharDropdown();
 });
 
 document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-        fecharDropdown();
-    }
+    if (e.key === 'Escape') fecharDropdown();
 });
-
-
-/* ==========================================================
-   SELEÇÃO DO PROCEDIMENTO E EXIBIÇÃO DAS CORES
-   ========================================================== */
 
 opcoes.forEach(function (opcao) {
     opcao.addEventListener('click', function () {
@@ -119,34 +140,44 @@ opcoes.forEach(function (opcao) {
         opcao.setAttribute('aria-selected', 'true');
 
         document.getElementById('procedimento_id').value = opcao.dataset.value;
-
-        document.getElementById('procedimentoSelecionado').textContent =
-            opcao.textContent.trim();
-
+        document.getElementById('procedimentoSelecionado').textContent = opcao.textContent.trim();
         gatilho.classList.add('selected');
 
-        // Limpa a cor selecionada ao trocar de procedimento.
-        selectCor.value = '';
+        /* Limpa cor anterior antes de decidir mostrar/esconder */
+        esconderCores();
 
-        // Verifica se o procedimento permite escolher uma cor.
+        /* Condição: só mostra cores se o tipo do procedimento for colorível */
         var usaCor = opcao.dataset.usaCor === '1';
-
-        grupoCor.hidden = !usaCor;
-
-        // Ativa e exige a seleção de cor somente quando necessário.
-        selectCor.disabled = !usaCor;
-        selectCor.required = usaCor;
+        if (usaCor) mostrarCores();
 
         atualizarLinkAgendamento();
         fecharDropdown();
     });
 });
 
+/* --------------------------------------------------------
+   Seleção da cor (aqui estava o bug principal)
+   -------------------------------------------------------- */
+if (listaCores) {
+    listaCores.querySelectorAll('.option-color').forEach(function (cor) {
+        cor.addEventListener('click', function () {
 
-/* ==========================================================
-   BOTÃO: ENVIA PROMPT, APAGA ORIGINAL TEMPORÁRIA E MOSTRA RESULTADO
-   ========================================================== */
+            listaCores.querySelectorAll('.option-color').forEach(function (c) {
+                c.classList.remove('selected');
+                c.setAttribute('aria-selected', 'false');
+            });
 
+            cor.classList.add('selected');
+            cor.setAttribute('aria-selected', 'true');
+
+            if (selectCor) selectCor.value = cor.dataset.value;
+        });
+    });
+}
+
+/* --------------------------------------------------------
+   Submit → envia ao backend e mostra o resultado
+   -------------------------------------------------------- */
 document.querySelector('.ia-form').addEventListener('submit', async function (evento) {
     evento.preventDefault();
 
@@ -155,7 +186,19 @@ document.querySelector('.ia-form').addEventListener('submit', async function (ev
         return;
     }
 
-    var form = this;
+    /* Valida cor somente quando o grupo está visível */
+    if (grupoCor && grupoCor.style.display !== 'none') {
+        var corSelecionada = listaCores
+            ? listaCores.querySelector('.option-color.selected')
+            : null;
+
+        if (!corSelecionada) {
+            alert('Por favor, selecione um visual antes de simular.');
+            return;
+        }
+    }
+
+    var form     = this;
     var formData = new FormData(form);
     if (btnGerar) btnGerar.disabled = true;
 
@@ -199,11 +242,9 @@ document.querySelector('.ia-form').addEventListener('submit', async function (ev
     }
 });
 
-
-/* ==========================================================
-   NOVA SIMULAÇÃO
-   ========================================================== */
-
+/* --------------------------------------------------------
+   Nova simulação
+   -------------------------------------------------------- */
 document.getElementById('btnNova').addEventListener('click', function () {
     resultado.classList.remove('active');
     if (iaPage) iaPage.classList.remove('has-result');

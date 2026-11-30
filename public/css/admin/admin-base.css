@@ -1,19 +1,9 @@
 /* =========================================================
    ADMIN — AJUSTES COMUNS A TODAS AS PÁGINAS
-   Carregado pelo components/admin/sidebar (depois do dashboard.css),
-   então vale para todo o painel.
-
-   1. Fundo branco
-   2. Navbar do admin = navbar do site (mesmo tamanho e estilo)
-   3. Um único tamanho de título de página
-   4. Fontes: serifada só no título da página e na marca; o resto em Poppins
-   5. Componentes das páginas de edição (card, campos, botões, tabela)
-   6. Botões de editar / excluir com ícone SVG
-   7-8. Procedimentos e Clientes (alinhamento, tabela sem rolagem, paginação)
-   9. Dropdowns   10. Checkbox/radio   11. Botão voltar   12. Blindagem do grid de procedimentos
+   (mantido integralmente — ver arquivo original)
    ========================================================= */
 
-:root {
+   :root {
     --adm-vinho: #9d1228;
     --adm-vinho-escuro: #7f0e20;
     --adm-borda: #eadfe1;
@@ -22,7 +12,7 @@
     --adm-rosa: #fbeef0;
 }
 
-/* ---------- 1. fundo branco em todas as páginas ---------- */
+/* ---------- 1. fundo branco ---------- */
 html, body,
 .admin-layout,
 .admin-main,
@@ -40,7 +30,7 @@ html, body,
 }
 .admin-navbar .client-top-menu { margin-left: auto; }
 
-/* ---------- 3. título de página único ---------- */
+/* ---------- 3. título ---------- */
 body .admin-main h1 {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: 0;
@@ -53,7 +43,7 @@ body .admin-main [class$="-topo"] > p {
     font-size: 14px; color: var(--adm-suave); line-height: 1.5;
 }
 
-/* ---------- 4. fontes: serifada só em partes importantes ---------- */
+/* ---------- 4. fontes ---------- */
 .admin-main *:not(h1):not(i):not(.bi):not([class^="bi-"]):not([class*=" bi-"]):not(svg):not(path),
 .admin-main input, .admin-main select, .admin-main textarea, .admin-main button {
     font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -61,7 +51,7 @@ body .admin-main [class$="-topo"] > p {
 .admin-main { font-variant-numeric: lining-nums; }
 
 /* =========================================================
-   5. PÁGINAS DE EDIÇÃO / FORMULÁRIOS SIMPLES
+   5. PÁGINAS DE EDIÇÃO
    ========================================================= */
 .adm-pagina { padding: 28px 40px 56px; max-width: 1100px; }
 .adm-pagina .breadcrumb-admin { font-size: 12px; color: var(--adm-suave); }
@@ -115,7 +105,6 @@ body .admin-main [class$="-topo"] > p {
 .adm-btn-claro { background: #fff; color: var(--adm-vinho); border: 1px solid #e3c8cd; }
 .adm-btn-claro:hover { background: var(--adm-rosa); border-color: var(--adm-vinho); }
 
-/* tabela simples (templates de notificação) */
 .adm-tabela-wrap { border: 1px solid var(--adm-borda); border-radius: 18px; overflow: hidden; box-shadow: 0 4px 18px rgba(80, 20, 30, .06); }
 .adm-tabela { width: 100%; border-collapse: collapse; background: #fff; }
 .adm-tabela th {
@@ -132,9 +121,7 @@ body .admin-main [class$="-topo"] > p {
 }
 .adm-vazio { text-align: center; color: var(--adm-suave); padding: 28px 20px !important; }
 
-/* =========================================================
-   6. BOTÕES EDITAR / EXCLUIR COM ÍCONE SVG
-   ========================================================= */
+/* ---------- 6. botões editar/excluir ---------- */
 .ico-svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .btn-editar, .btn-excluir, .btn-acao-editar, .btn-acao-excluir, .lateral-acoes > a {
@@ -151,9 +138,7 @@ body .admin-main [class$="-topo"] > p {
 
 .adm-pagina-larga { max-width: 100%; }
 
-/* =========================================================
-   7. PROCEDIMENTOS – alinhamento e tamanhos
-   ========================================================= */
+/* ---------- 7. procedimentos ---------- */
 body .procedimentos-content .form-group label { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
 body .procedimentos-content .form-group input,
 body .procedimentos-content .form-group select,
@@ -162,9 +147,7 @@ body .procedimentos-content .cadastro-lateral-header h2,
 body .procedimentos-content .novo-procedimento h2,
 body .procedimentos-content .procedimentos-lista-header h2 { font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; font-weight: 600; }
 
-/* =========================================================
-   8. CLIENTES – tabela sem rolagem + paginação
-   ========================================================= */
+/* ---------- 8. clientes ---------- */
 body .clientes-content { min-height: 0; padding: 32px 40px 48px; }
 body .clientes-table-container { overflow: visible; }
 body .clientes-table { table-layout: fixed; width: 100%; min-width: 0; }
@@ -225,12 +208,7 @@ body .clientes-table .cliente-tipo i { font-size: 12px; }
 body .clientes-table th, body .clientes-table td { vertical-align: middle; }
 body .clientes-table .sem-acao { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 
-/* =========================================================
-   9. DROPDOWNS (select) – visual único para o painel
-   Especificidade zero no corpo (:where): quem já tem um select
-   estilizado na própria página mantém o dele; os que não tinham
-   passam a ter este. A seta é aplicada sempre.
-   ========================================================= */
+/* ---------- 9. dropdowns ---------- */
 :where(.admin-main select:not(.select-custom__native):not([multiple]):not([size])) {
     height: 44px; padding: 0 14px; background-color: #fff; color: #2f2929;
     border: 1px solid #e3d3d5; border-radius: 10px; font-size: 14px; outline: none;
@@ -247,9 +225,7 @@ body .admin-main select:disabled { opacity: .55; cursor: not-allowed; }
 body .admin-main select option { font-size: 14px; color: #2f2929; background: #fff; }
 body .admin-main #card-periodo-select { height: 38px; font-size: 13px; padding-left: 12px; }
 
-/* =========================================================
-   10. CHECKBOX / RADIO (ex.: “Permite selecionar cor”)
-   ========================================================= */
+/* ---------- 10. checkbox/radio ---------- */
 body .admin-main input[type="checkbox"],
 body .admin-main input[type="radio"] {
     -webkit-appearance: none; appearance: none;
@@ -263,7 +239,6 @@ body .admin-main input[type="checkbox"]:hover, body .admin-main input[type="radi
 body .admin-main input[type="checkbox"]:checked { background: var(--adm-vinho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; border-color: var(--adm-vinho); }
 body .admin-main input[type="radio"]:checked { border-color: var(--adm-vinho); background: radial-gradient(circle, var(--adm-vinho) 0 45%, #fff 50%); }
 body .admin-main input[type="checkbox"]:focus-visible, body .admin-main input[type="radio"]:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(157, 18, 40, .18); }
-/* linha: caixa + texto lado a lado, alinhados à esquerda */
 body .admin-main :is(div, label, p, span):has(> input[type="checkbox"]),
 body .admin-main :is(div, label, p, span):has(> input[type="radio"]) {
     display: flex !important; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px;
@@ -276,9 +251,7 @@ body .admin-main :is(div, label, p, span):has(> input[type="radio"]) > label {
 }
 body .admin-main .form-group:has(> input[type="checkbox"]) { grid-column: 1 / -1; }
 
-/* =========================================================
-   11. BOTÃO VOLTAR (telas “Gerenciar …”)
-   ========================================================= */
+/* ---------- 11. botão voltar ---------- */
 .adm-voltar {
     display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 16px; margin-bottom: 16px;
     border: 1px solid #e3c8cd; border-radius: 999px; background: #fff; color: var(--adm-vinho);
@@ -287,18 +260,13 @@ body .admin-main .form-group:has(> input[type="checkbox"]) { grid-column: 1 / -1
 .adm-voltar:hover { background: var(--adm-rosa); border-color: var(--adm-vinho); transform: translateX(-2px); }
 .adm-voltar .ico-svg { width: 14px; height: 14px; }
 
-/* =========================================================
-   14. ESTRUTURA COMUM DAS PÁGINAS
-   (antes repetida em cada CSS de página)
-   ========================================================= */
-/* área da página */
+/* ---------- 14. estrutura comum ---------- */
 body .admin-main > main:not(.dash-page) {
     width: 100%; box-sizing: border-box; padding: 32px 40px 56px; min-height: calc(100vh - 72px); color: #2f2929;
 }
 @media (max-width: 900px) { body .admin-main > main:not(.dash-page) { padding: 28px 22px 48px; } }
 @media (max-width: 700px) { body .admin-main > main:not(.dash-page) { padding: 22px 16px 40px; } }
 
-/* migalha de pão */
 body .admin-main .breadcrumb-admin,
 body .admin-main .breadcrumb-produtos {
     display: block; margin: 0 0 8px; color: #958687; font-size: 12px !important; font-weight: 400; line-height: 1.4;
@@ -306,13 +274,11 @@ body .admin-main .breadcrumb-produtos {
 body .admin-main .breadcrumb-admin strong,
 body .admin-main .breadcrumb-produtos strong { color: var(--adm-vinho); font-weight: 600; }
 
-/* subtítulo do cabeçalho */
 body .admin-main main > header p,
 body .admin-main [class$="-header"] > p,
 body .admin-main [class*="-header-texto"] > p,
 body .admin-main [class$="-topo"] > p { margin: 7px 0 0; }
 
-/* alertas (mensagens de sucesso / erro) – um só visual */
 body .admin-main :is(.alert-success, .alert-errors, .alert-error, .ag-alerta, .cliente-alert, .desconto-alert,
                      .nw-alerta, .notificacao-alert-success, .produto-alert) {
     display: flex; align-items: flex-start; gap: 10px; width: 100%; box-sizing: border-box;
@@ -328,7 +294,6 @@ body .admin-main :is(.alert-errors, .alert-error, .nw-alerta-erro, .cliente-aler
 }
 body .admin-main :is(.alert-errors, .alert-error) ul { margin: 0; padding-left: 18px; }
 
-/* botões Editar / Excluir das listas */
 body .admin-main .acoes { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 body .admin-main .acoes form { margin: 0; }
 body .admin-main .btn-editar,
@@ -342,10 +307,7 @@ body .admin-main .btn-editar:hover { background: #f8e8e8; }
 body .admin-main .btn-excluir { background: transparent; color: #7a6f70; border: 1px solid #e3d3d5; }
 body .admin-main .btn-excluir:hover { background: #fdecee; color: var(--adm-vinho); border-color: #e1b7bd; }
 
-/* =========================================================
-   15. PROCEDIMENTOS – lista de tamanho fixo
-   ========================================================= */
-/* lista: caixa e linhas com tamanho fixo (5 linhas), fontes harmônicas */
+/* ---------- 15. procedimentos lista ---------- */
 body .procedimentos-content .table-responsive { height: 368px; overflow: hidden; border: 0; margin: 0; }
 body .procedimentos-content .procedimentos-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 body .procedimentos-content .procedimentos-table th {
@@ -379,7 +341,6 @@ body .procedimentos-content .procedimentos-table .btn-editar,
 body .procedimentos-content .procedimentos-table .btn-excluir { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
 body .procedimentos-content .procedimentos-table .acoes { overflow: visible; }
 
-/* cabeçalho e rodapé da caixa, também de tamanho constante */
 body .procedimentos-content .lista-header h2 { font-size: 17px; font-weight: 600; }
 body .procedimentos-content .lista-header p { font-size: 13px; }
 body .procedimentos-content .contador-servicos { font-size: 12px; font-weight: 500; white-space: nowrap; }
@@ -388,7 +349,6 @@ body .procedimentos-content .procedimentos-pagination-info { font-size: 13px; }
 body .procedimentos-content .procedimentos-pagination-btn,
 body .procedimentos-content .procedimentos-pagination-numeros button { height: 34px; min-width: 34px; font-size: 13px; }
 
-/* coluna Ações: nunca corta nem mostra "..." – os botões têm largura própria */
 body .procedimentos-content .procedimentos-table th:nth-child(5) { width: 240px; }
 body .procedimentos-content .procedimentos-table td:last-child { overflow: visible; text-overflow: clip; padding-right: 16px; }
 body .procedimentos-content .procedimentos-table td:last-child .acoes { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
@@ -398,244 +358,59 @@ body .procedimentos-content .procedimentos-table td:last-child .btn-excluir { fl
 body .procedimentos-content .procedimentos-table th:nth-child(1) { width: 124px; }
 body .procedimentos-content .procedimentos-table th:nth-child(4) { width: 124px; }
 
-
-/* =========================================================
-   DROPDOWN (select) ESTILIZADO — todas as páginas do admin
-   O <select> original continua no form (escondido); o visual é
-   montado por js/admin/admin-select.js
-   ========================================================= */
-
-.select-custom {
-    position: relative;
-
-    width: 100%;
-}
-
-/* select de verdade: continua no form, mas invisível */
+/* ---------- dropdown custom ---------- */
+.select-custom { position: relative; width: 100%; }
 .select-custom .select-custom__native {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-
-    margin: 0;
-    padding: 0;
-
-    opacity: 0;
-
-    pointer-events: none;
+    position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0;
+    margin: 0; padding: 0; opacity: 0; pointer-events: none;
 }
-
-
-/* ---------- botão fechado ---------- */
 .select-custom .select-custom__trigger {
-    width: 100%;
-    min-height: 43px;
-
-    padding: 0 12px 0 13px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 10px;
-
-    background: #ffffff;
-
-    border: 1px solid #ddd4d4;
-    border-radius: 8px;
-
-    color: #453d3d;
-
-    cursor: pointer;
-    outline: none;
-    text-align: left;
-    font-size: 13px;
-    font-weight: 400;
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease;
+    width: 100%; min-height: 43px; padding: 0 12px 0 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ffffff; border: 1px solid #ddd4d4; border-radius: 8px;
+    color: #453d3d; cursor: pointer; outline: none; text-align: left;
+    font-size: 13px; font-weight: 400;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-
-.select-custom .select-custom__trigger:hover {
-    border-color: #cdbbbe;
-}
-
+.select-custom .select-custom__trigger:hover { border-color: #cdbbbe; }
 .select-custom .select-custom__trigger:focus-visible,
-.select-custom.is-open .select-custom__trigger {
-    border-color: #a90f2d;
-
-    box-shadow: 0 0 0 3px rgba(169, 15, 45, 0.07);
-}
-
-.select-custom .select-custom__trigger:disabled {
-    opacity: 0.55;
-
-    cursor: not-allowed;
-}
-
-.select-custom__valor {
-    min-width: 0;
-
-    overflow: hidden;
-
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.select-custom.is-placeholder .select-custom__valor {
-    color: #a39a9a;
-}
-
-/* setinha */
+.select-custom.is-open .select-custom__trigger { border-color: #a90f2d; box-shadow: 0 0 0 3px rgba(169, 15, 45, 0.07); }
+.select-custom .select-custom__trigger:disabled { opacity: 0.55; cursor: not-allowed; }
+.select-custom__valor { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-custom.is-placeholder .select-custom__valor { color: #a39a9a; }
 .select-custom__seta {
-    width: 14px;
-    height: 14px;
-
-    flex-shrink: 0;
-
+    width: 14px; height: 14px; flex-shrink: 0;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a90f2d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") center / contain no-repeat;
-
     transition: transform 0.2s ease;
 }
-
-.select-custom.is-open .select-custom__seta {
-    transform: rotate(180deg);
-}
-
-
-/* ---------- lista de opções ---------- */
+.select-custom.is-open .select-custom__seta { transform: rotate(180deg); }
 .select-custom .select-custom__menu {
-    position: absolute;
-    z-index: 80;
-
-    top: calc(100% + 6px);
-    left: 0;
-    right: 0;
-
-    max-height: 232px;
-
-    margin: 0;
-    padding: 6px;
-
-    overflow-y: auto;
-
-    list-style: none;
-
-    background: #ffffff;
-
-    border: 1px solid #e7dddd;
-    border-radius: 12px;
-
+    position: absolute; z-index: 80; top: calc(100% + 6px); left: 0; right: 0;
+    max-height: 232px; margin: 0; padding: 6px; overflow-y: auto; list-style: none;
+    background: #ffffff; border: 1px solid #e7dddd; border-radius: 12px;
     box-shadow: 0 14px 34px rgba(50, 30, 30, 0.15);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-4px);
-
-    transition:
-        opacity 0.16s ease,
-        transform 0.16s ease,
-        visibility 0.16s;
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
 }
-
-.select-custom.is-open .select-custom__menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* abre para cima quando falta espaço embaixo */
-.select-custom.is-drop-up .select-custom__menu {
-    top: auto;
-    bottom: calc(100% + 6px);
-
-    transform: translateY(4px);
-}
-
-.select-custom.is-drop-up.is-open .select-custom__menu {
-    transform: translateY(0);
-}
-
+.select-custom.is-open .select-custom__menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.select-custom.is-drop-up .select-custom__menu { top: auto; bottom: calc(100% + 6px); transform: translateY(4px); }
+.select-custom.is-drop-up.is-open .select-custom__menu { transform: translateY(0); }
 .select-custom .select-custom__option {
-    margin: 0;
-    padding: 9px 11px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 10px;
-
-    border-radius: 8px;
-
-    color: #514747;
-
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.3;
+    margin: 0; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-radius: 8px; color: #514747; cursor: pointer; font-size: 13px; font-weight: 400; line-height: 1.3;
 }
-
-.select-custom__option span {
-    min-width: 0;
-
-    overflow: hidden;
-
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.select-custom .select-custom__option.is-vazio {
-    color: #9a9090;
-}
-
-.select-custom .select-custom__option.is-ativo {
-    background: #fff4f5;
-
-    color: #a90f2d;
-}
-
-.select-custom .select-custom__option.is-selecionado {
-    background: #fbeaed;
-
-    color: #a90f2d;
-
-    font-weight: 500;
-}
-
-/* ✓ na opção escolhida */
+.select-custom__option span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-custom .select-custom__option.is-vazio { color: #9a9090; }
+.select-custom .select-custom__option.is-ativo { background: #fff4f5; color: #a90f2d; }
+.select-custom .select-custom__option.is-selecionado { background: #fbeaed; color: #a90f2d; font-weight: 500; }
 .select-custom .select-custom__option.is-selecionado::after {
-    content: '';
-
-    width: 14px;
-    height: 14px;
-
-    flex-shrink: 0;
-
+    content: ''; width: 14px; height: 14px; flex-shrink: 0;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a90f2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+.select-custom .select-custom__menu::-webkit-scrollbar { width: 6px; }
+.select-custom .select-custom__menu::-webkit-scrollbar-thumb { background: #e4d6d8; border-radius: 999px; }
 
-/* barra de rolagem fina */
-.select-custom .select-custom__menu::-webkit-scrollbar {
-    width: 6px;
-}
-
-.select-custom .select-custom__menu::-webkit-scrollbar-thumb {
-    background: #e4d6d8;
-
-    border-radius: 999px;
-}
-
-
-/* =========================================================
-   16. PROCEDIMENTOS – layout do topo (sem esticar nada)
-   Novo procedimento em largura total; Novo tipo e Nova cor lado a lado
-   ========================================================= */
+/* ---------- 16. procedimentos topo ---------- */
 body .procedimentos-content .procedimentos-topo { display: flex !important; flex-direction: column; gap: 22px; margin-bottom: 26px; }
 body .procedimentos-content .procedimentos-topo > * { width: 100%; min-width: 0; align-self: auto; height: auto; }
 body .procedimentos-content .novo-procedimento { height: auto; }
@@ -654,15 +429,12 @@ body .procedimentos-content .cadastro-lateral-card { height: auto; margin: 0; }
     body .procedimentos-content .novo-procedimento .form-row-descricao { grid-template-columns: 1fr; }
 }
 
-/* ícones SVG dentro de botões/ações: alinhados ao texto */
 .admin-main :is(button, a) > .ico-svg { vertical-align: -2px; }
 .admin-main .btn-excluir-notificacao, .admin-main .btn-acao-editar, .admin-main .btn-acao-excluir,
 .admin-main .btn-editar-produto, .admin-main .btn-excluir-produto,
 .admin-main .btn-excluir-categoria, .admin-main .btn-excluir-marca { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 
-/* =========================================================
-   17. JANELA DE ERRO (components/admin/erro-modal)
-   ========================================================= */
+/* ---------- 17. modal erro ---------- */
 .adm-modal-fundo {
     position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px;
     background: rgba(43, 20, 26, .42); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
@@ -690,17 +462,12 @@ body .procedimentos-content .cadastro-lateral-card { height: auto; margin: 0; }
 body .admin-main .select-custom .select-custom__trigger, body .admin-main .select-custom .select-custom__option { font-size: 14px; }
 .adm-modal .adm-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(157, 18, 40, .25); }
 
-/* Novo tipo / Nova cor: mesma altura e botões alinhados na base */
 body .procedimentos-content .cadastro-lateral-card { display: flex; flex-direction: column; }
 body .procedimentos-content .cadastro-lateral-card > form { flex: 1 1 auto; display: flex; flex-direction: column; }
 body .procedimentos-content .cadastro-lateral-card > form .form-group { margin-bottom: 14px; }
-/* linha da caixinha ocupa a mesma altura do campo "Estoque" */
 body .procedimentos-content .cadastro-lateral-card .form-group:has(> input[type="checkbox"]) { min-height: 66px; margin-bottom: 14px; align-items: center; }
 
-/* =========================================================
-   18. ARRASTAR E SOLTAR IMAGEM (js/admin/drop-imagem.js)
-   Janela "Arraste aqui" estilo WhatsApp Web + campo de foto
-   ========================================================= */
+/* ---------- 18. drop imagem ---------- */
 .drop-janela {
     position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 28px;
     background: rgba(43, 20, 26, .5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
@@ -720,7 +487,6 @@ body .procedimentos-content .cadastro-lateral-card .form-group:has(> input[type=
 .drop-janela.erro .drop-caixa { border-color: #c4203f; }
 .drop-janela.erro .drop-titulo { color: #9d1228; }
 
-/* campo de foto do procedimento (mesmo estilo do de produtos) */
 body .procedimentos-content .form-group input[type="file"] {
     height: auto; min-height: 44px; padding: 7px 10px; color: #706868; background: #fff; cursor: pointer;
 }
@@ -732,12 +498,7 @@ body .procedimentos-content .form-ajuda { display: block; margin-top: 6px; color
 body .procedimentos-content .preview-imagem { max-width: 120px; margin-top: 10px; border-radius: 8px; border: 1px solid #e3d3d5; object-fit: cover; }
 body .procedimentos-content .novo-procedimento .form-row-imagem { grid-template-columns: 1fr; }
 
-
-/* =========================================================
-   19. BOTÕES PEQUENOS (padrão do painel) + campo de imagem
-   Altura única de 36px, texto 13px. Botões que já eram menores
-   (editar/excluir, paginação, notificar, lista lateral) ficam como estavam.
-   ========================================================= */
+/* ---------- 19. botões pequenos ---------- */
 :root { --adm-btn-h: 36px; --adm-btn-px: 18px; --adm-btn-fs: 13px; }
 
 body .admin-main :is(
@@ -761,10 +522,8 @@ body .admin-main form button[type="submit"]:not([class*="btn-editar"]):not([clas
 }
 .adm-modal .adm-btn { min-width: 120px; }
 
-/* paginação: mesma altura dos demais botões */
 body .admin-main :is(.pagination-btn, .procedimentos-pagination-btn, .clientes-paginacao .pg-btn) { height: var(--adm-btn-h); min-height: var(--adm-btn-h); }
 
-/* Novo tipo / Nova cor: Adicionar + Gerenciar lado a lado, alinhados na base do card */
 body .procedimentos-content .cadastro-lateral-botoes {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 4px;
 }
@@ -775,7 +534,6 @@ body .procedimentos-content .cadastro-lateral-botoes > :is(button, a) {
 }
 body .procedimentos-content .cadastro-lateral-botoes i { font-size: 13px; }
 
-/* campo de imagem nas telas de edição */
 .adm-ajuda { font-size: 12px; color: var(--adm-suave); line-height: 1.5; }
 .adm-preview { max-width: 140px; max-height: 140px; margin-top: 4px; border-radius: 10px; border: 1px solid var(--adm-borda); object-fit: cover; }
 .adm-campo input[type="file"] { padding: 8px 10px; font-size: 13px; }
@@ -784,12 +542,7 @@ body .procedimentos-content .cadastro-lateral-botoes i { font-size: 13px; }
     background: #fff; color: var(--adm-vinho); font-size: 12px; font-weight: 500; cursor: pointer;
 }
 
-
-/* =========================================================
-   20. ESCALA COMPACTA DO PAINEL
-   Telas de desktop pedem elementos menores que o celular. Navbar só um pouco menor;
-   o resto (dashboard, cards, espaçamentos) diminui de forma proporcional.
-   ========================================================= */
+/* ---------- 20. escala compacta ---------- */
 .admin-navbar .client-profile { height: 40px; }
 .admin-navbar .client-avatar-initials { width: 30px; height: 30px; font-size: 11px; }
 .admin-navbar .client-icon-btn { width: 34px; height: 34px; font-size: 17px; }
@@ -802,10 +555,66 @@ body .admin-main h1 { font-size: 28px; }
 @media (min-width: 901px) {
     .admin-sidebar { width: 236px; min-width: 236px; }
     .admin-main { margin-left: 236px; }
-    /* o dashboard é a página mais "alta": reduz o conjunto todo */
     .dash-page { zoom: .9; }
 }
-/* telas grandes: volta a crescer devagar, para não ficar minúsculo */
 @media (min-width: 1920px) { .dash-page { zoom: 1; } .admin-main > main { zoom: 1.1; } }
 @media (min-width: 2560px) { .admin-main > main { zoom: 1.35; } }
 @media (min-width: 3200px) { .admin-main > main { zoom: 1.8; } }
+
+
+/* =========================================================
+   ===== NOVO: NAVBAR MOBILE ADMIN (gaveta) =====
+   ========================================================= */
+
+/* proteção extra para SVGs dentro do admin */
+.admin-main svg,
+.admin-navbar svg {
+    flex-shrink: 0;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 850px) {
+    .admin-navbar {
+        height: 60px;
+        min-height: 60px;
+        padding: 0 14px;
+        gap: 8px;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+
+    .admin-navbar .client-brand { flex: 0 1 auto; min-width: 0; }
+    .admin-navbar .client-brand-image { height: 36px; }
+
+    /* hambúrguer visível */
+    .admin-navbar .client-nav-toggle {
+        display: inline-flex;
+        order: 3;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+    .admin-navbar .client-nav-toggle svg { width: 22px; height: 22px; }
+
+    /* menu-admin herda .client-top-menu (já é gaveta pelo global.css)
+       mas garantimos o top da gaveta = 60px (altura do admin-navbar) */
+    .admin-navbar .client-top-menu {
+        top: 60px;
+        position: fixed;
+        left: 0;
+        right: 0;
+    }
+
+    .admin-navbar .client-user-area {
+        margin-left: auto;
+        order: 2;
+        padding-left: 0;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+
+    .admin-navbar .client-profile { padding: 4px; height: 38px; }
+    .admin-navbar .client-profile-info { display: none; }
+    .admin-navbar .client-icon-btn { width: 34px; height: 34px; font-size: 16px; }
+}
