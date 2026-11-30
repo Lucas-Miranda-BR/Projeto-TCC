@@ -7,7 +7,7 @@
      títulos  Cormorant Garamond 500/600/700 (igual à home)
      textos   Open Sans 400/500/600; botões em Montserrat
    ===================================================================== */
-:root {
+   :root {
     /* mesmos valores da home (home.css) */
     --sd-fundo: #faf5ee;
     --sd-fundo-2: #f1e6d8;
@@ -436,17 +436,14 @@
 .produto-imagem img {
     position: absolute; inset: 0; z-index: 1;
     width: 100%; height: 100%; object-fit: contain; padding: 6% 14%;
+    opacity: 1;
     mix-blend-mode: multiply;               /* fundo branco da foto some sobre o rosa */
     filter: drop-shadow(0 12px 10px rgba(70,25,35,.2));
-    transition: transform .5s;
+    transition: opacity .3s, transform .5s;
 }
 .produto-card:hover .produto-imagem img { transform: scale(1.04); }
-.js-remover-fundo .produto-imagem img { opacity: 0; }
+.js-remover-fundo .produto-imagem img { opacity: 1; }
 .js-remover-fundo .produto-imagem img.fundo-ok { opacity: 1; transition: opacity .3s, transform .5s; }
-
-.produto-sem-imagem { position: absolute; inset: 0; display: grid; place-items: center; }
-.produto-sem-imagem svg { width: 34%; height: auto; filter: drop-shadow(0 10px 10px rgba(70,25,35,.2)); }
-.produto-imagem img + .produto-sem-imagem, .produto-imagem:has(img.fundo-ok) .produto-sem-imagem { display: none; }
 
 .produto-selo {
     position: absolute; z-index: 2; top: 10px; left: 10px;

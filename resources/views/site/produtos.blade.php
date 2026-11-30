@@ -56,9 +56,6 @@
 
 <main class="produtos-page sd-pagina">
 
-    {{-- liga o modo "remover fundo": as fotos ficam ocultas até serem processadas (evita piscar o fundo branco) --}}
-    <script>document.querySelector('.produtos-page').classList.add('js-remover-fundo');</script>
-
     <section class="produtos-banner produtos-banner--fundo">
         <div class="sd-miolo produtos-banner-grade">
             <div class="produtos-banner-texto">
@@ -168,12 +165,18 @@
         @if ($produtos->count() > 0)
             <div class="produtos-grid">
                 @foreach ($produtos as $produto)
+                    @php
+                        $arquivoFoto = !empty($produto->foto)
+                            ? preg_replace('#^/?(images/produtos/|produtos/)#', '', trim($produto->foto))
+                            : null;
+                    @endphp
+
                     <article class="produto-card {{ $produto->estoque < 1 ? 'produto-card--esgotado' : '' }}">
 
                         <a href="{{ route('site.produto.detalhe', $produto->item_id) }}" class="produto-imagem-link" tabindex="-1" aria-hidden="true">
                             <div class="produto-imagem">
-                                @if (!empty($produto->foto))
-                                    <img src="{{ asset('images/produtos/' . $produto->foto) }}">
+                                @if (!empty($arquivoFoto))
+                                    <img src="{{ asset('images/produtos/' . $arquivoFoto) }}" alt="{{ $produto->nome }}" onerror="this.remove()">
                                 @endif
 
                                 @if ($produto->desconto_ativo)
