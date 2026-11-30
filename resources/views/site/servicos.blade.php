@@ -11,6 +11,75 @@
 
     @include('components.navbar')
 
+    @php
+        /*
+         * Cards do carrossel: as imagens vêm de public/images/.
+         * Para trocar uma foto, texto ou preço, edite só esta lista.
+         * 'preco' => null mostra "Consulte no agendamento".
+         */
+        $tomsCards = ['vinho', 'rose', 'areia'];
+
+        $lista = [
+            [
+                'nome'  => 'Corte de cabelo',
+                'desc'  => 'Corte personalizado para o seu tipo de cabelo e formato de rosto.',
+                'itens' => ['Feminino', 'Masculino', 'Infantil'],
+                'preco' => null,
+                'foto'  => 'mulher-cortando-o-cabelo-no-salao-de-beleza_23-2149167396.jpg',
+            ],
+            [
+                'nome'  => 'Manicure e pedicure',
+                'desc'  => 'Mãos e pés cuidados no mesmo horário, com esmaltação.',
+                'itens' => ['Manicure', 'Pedicure', 'Esmaltação'],
+                'preco' => null,
+                'foto'  => 'manicure.png',
+            ],
+            [
+                'nome'  => 'Depilação',
+                'desc'  => 'Pele lisa por mais tempo, com cera de qualidade e cuidado.',
+                'itens' => ['Pernas', 'Axilas', 'Virilha'],
+                'preco' => null,
+                'foto'  => 'depilacao.png',
+            ],
+            [
+                'nome'  => 'Limpeza de pele',
+                'desc'  => 'Remove impurezas e deixa a pele renovada, macia e com viço.',
+                'itens' => ['Profunda', 'Hidratação', 'Peeling'],
+                'preco' => null,
+                'foto'  => 'limpeza_de_pele.webp',
+            ],
+            [
+                'nome'  => 'Química no cabelo',
+                'desc'  => 'Coloração, mechas e progressiva com acabamento impecável.',
+                'itens' => ['Coloração', 'Mechas', 'Progressiva'],
+                'preco' => null,
+                'foto'  => 'quimico_cabelo.png',
+            ],
+            [
+                'nome'  => 'Massagem',
+                'desc'  => 'Relaxe, alivie a tensão e cuide do corpo e da mente.',
+                'itens' => ['Relaxante', 'Modeladora', 'Costas'],
+                'preco' => null,
+                'foto'  => 'massagem.png',
+            ],
+        ];
+
+        $categorias = [];
+
+        foreach ($lista as $i => $c) {
+            $categorias[] = [
+                'nome'  => $c['nome'],
+                'icone' => 'bi-stars',
+                'tom'   => $tomsCards[$i % 3],
+                'desc'  => $c['desc'],
+                'itens' => $c['itens'],
+                'mais'  => 0,
+                'preco' => $c['preco'] !== null ? 'R$ '.number_format((float) $c['preco'], 2, ',', '.') : null,
+                'foto'  => file_exists(public_path('images/'.$c['foto'])) ? $c['foto'] : null,
+            ];
+        }
+    @endphp
+
     <main class="sv-pagina">
 
         {{-- ================= BANNER (igual ao da página de produtos) ================= --}}
@@ -35,6 +104,83 @@
 
             </div>
         </section>
+
+        {{-- ================= CARROSSEL ================= --}}
+        <section class="sv-carrossel-secao" aria-labelledby="sv-titulo-categorias">
+            <div class="sv-miolo">
+
+                <header class="sv-secao-topo">
+                    <div>
+                        <span class="sv-sobretitulo">O que oferecemos</span>
+                        <h2 id="sv-titulo-categorias">Escolha uma categoria</h2>
+                    </div>
+                </header>
+
+            </div>
+
+            <div class="sv-carrossel" id="sv-carrossel">
+                @if(count($categorias))
+                <button type="button" class="sv-seta" id="sv-anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <div class="sv-palco" id="sv-trilho" tabindex="0" aria-roledescription="carrossel" aria-label="Categorias de serviços (arraste ou use as setas)">
+                    <div class="sv-faixa" id="sv-faixa">
+
+                    @foreach($categorias as $i => $c)
+                        <article class="sv-card sv-tom-{{ $c['tom'] }}" data-indice="{{ $i }}">
+
+                            <div class="sv-card-midia">
+                                @if($c['foto'])
+                                    <img src="{{ asset('images/'.$c['foto']) }}" alt="{{ $c['nome'] }}" draggable="false">
+                                @else
+                                    <div class="sv-card-icone"><i class="bi {{ $c['icone'] }}"></i></div>
+                                @endif
+                            </div>
+
+                            <span class="sv-card-numero">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+
+                            <div class="sv-card-info">
+                                <h3>{{ $c['nome'] }}</h3>
+                                @if($c['desc'])<p>{{ $c['desc'] }}</p>@endif
+
+                                @if(count($c['itens']))
+                                    <ul class="sv-chips">
+                                        @foreach($c['itens'] as $item)
+                                            <li>{{ $item }}</li>
+                                        @endforeach
+                                        @if($c['mais'] > 0)<li>+{{ $c['mais'] }}</li>@endif
+                                    </ul>
+                                @endif
+
+                                <div class="sv-card-rodape">
+                                    <div class="sv-card-preco">
+                                        @if($c['preco'])
+                                            <small>A partir de</small>
+                                            <strong>{{ $c['preco'] }}</strong>
+                                        @else
+                                            <small>Valores</small>
+                                            <strong class="sv-sem-preco">Consulte no agendamento</strong>
+                                        @endif
+                                    </div>
+
+                                    <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir">
+                                        Agendar <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </article>
+                    @endforeach
+
+                    </div>
+                </div>
+                <button type="button" class="sv-seta" id="sv-proximo" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+
+                <div class="sv-controles">
+                    <div class="sv-pontos" id="sv-pontos" role="tablist" aria-label="Posição no carrossel"></div>
+                </div>
+                @endif
+            </div>
+        </section>
+
 
         {{-- ================= COMO AGENDAR ================= --}}
         <section class="sv-passos-secao">

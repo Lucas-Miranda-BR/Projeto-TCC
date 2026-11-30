@@ -59,23 +59,29 @@ html, body {
     }
 }
 
-/* ESQUERDA: Container da Foto (Mantém a resolução original sem borrar) */
+/* ESQUERDA: Container da Foto (a imagem preenche todo o espaço rosa, centralizada) */
 .produto-col-esquerda {
     flex: 1;
+    position: relative;          /* a imagem é posicionada dentro dele */
+    min-height: 380px;           /* altura mínima quando empilha no mobile */
     background-color: #faf5f7;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 0;                  /* sem folga: a borda rosa some */
     box-sizing: border-box;
+    overflow: hidden;            /* o zoom do hover não vaza do card */
     border-right: 1px solid #f8bbd0;
 }
 
 .foto-produto-full {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-width: 450px;
-    height: 420px;
-    object-fit: contain; /* Preserva a alta nitidez da foto original */
+    height: 100%;
+    max-width: none;
+    object-fit: cover;           /* cobre todo o espaço, qualquer proporção */
+    object-position: center;     /* mantém o centro da foto */
     display: block;
     transition: transform 0.3s ease;
 }

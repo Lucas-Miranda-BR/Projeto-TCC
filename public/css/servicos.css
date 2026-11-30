@@ -3,7 +3,7 @@
    Mesmas cores e fontes da página de produtos (tokens --sd-*)
    ========================================================= */
 
-.sv-pagina {
+   .sv-pagina {
     --sd-fundo: #faf5ee;
     --sd-fundo-2: #f1e6d8;
     --sd-vinho: #9d1228;
