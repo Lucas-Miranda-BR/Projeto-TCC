@@ -33,8 +33,8 @@ html, body,
 /* ---------- 2. navbar igual à do site ---------- */
 .admin-navbar {
     position: sticky; top: 0; z-index: 900;
-    width: 100%; height: 72px; min-height: 72px; padding: 0 40px;
-    display: flex; align-items: center; justify-content: flex-end; gap: 32px;
+    width: 100%; height: 66px; min-height: 66px; padding: 0 32px;
+    display: flex; align-items: center; justify-content: flex-end; gap: 28px;
     background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     border-bottom: 1px solid #eadfe1; box-shadow: none;
 }
@@ -154,10 +154,6 @@ body .admin-main [class$="-topo"] > p {
 /* =========================================================
    7. PROCEDIMENTOS – alinhamento e tamanhos
    ========================================================= */
-body .procedimentos-content .procedimentos-topo { align-items: stretch; }
-body .procedimentos-content .novo-procedimento { display: flex; flex-direction: column; height: 100%; }
-body .procedimentos-content .procedimento-cadastros-laterais { display: flex; flex-direction: column; gap: 20px; height: 100%; }
-body .procedimentos-content .cadastro-lateral-card { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 body .procedimentos-content .form-group label { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
 body .procedimentos-content .form-group input,
 body .procedimentos-content .form-group select,
@@ -292,54 +288,6 @@ body .admin-main .form-group:has(> input[type="checkbox"]) { grid-column: 1 / -1
 .adm-voltar .ico-svg { width: 14px; height: 14px; }
 
 /* =========================================================
-   12. PROCEDIMENTOS – blindagem do alinhamento
-   ========================================================= */
-body .procedimentos-content .procedimentos-topo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: stretch; }
-body .procedimentos-content .procedimentos-topo > * { align-self: stretch; min-width: 0; }
-body .procedimentos-content .procedimentos-topo > * > .novo-procedimento { height: 100%; }
-body .procedimentos-content .novo-procedimento > form { flex: 1; display: flex; flex-direction: column; }
-body .procedimentos-content .novo-procedimento > form > :last-child { margin-top: auto; }
-@media (max-width: 1000px) { body .procedimentos-content .procedimentos-topo { grid-template-columns: 1fr; } }
-
-/* título responsivo (único para todas as páginas) */
-@media (max-width: 700px) { body .admin-main h1 { font-size: 26px; } }
-
-.adm-campo select { height: 44px; padding-top: 0; padding-bottom: 0; line-height: 1.2; }
-.adm-card > h2:not(:has(+ .adm-card-sub)) { margin-bottom: 18px; }
-@media (min-width: 901px) {
-    body .clientes-table th:nth-child(1), body .clientes-table td:nth-child(1) { width: 23%; }
-    body .clientes-table th:nth-child(2), body .clientes-table td:nth-child(2) { width: 24%; }
-    body .clientes-table th:nth-child(3), body .clientes-table td:nth-child(3) { width: 12%; }
-    body .clientes-table th:nth-child(5), body .clientes-table td:nth-child(5) { width: 16%; }
-}
-
-/* =========================================================
-   13. PROCEDIMENTOS – sem lacuna entre os cards (reforço)
-   Os dois lados do topo sempre têm a mesma altura, qualquer que
-   seja a estrutura ou regra antiga da página.
-   ========================================================= */
-body .procedimentos-content .procedimentos-topo {
-    display: grid !important; align-items: stretch !important; grid-auto-rows: 1fr;
-}
-body .procedimentos-content .procedimentos-topo > * {
-    align-self: stretch !important; height: auto !important; min-height: 0 !important; margin-bottom: 0 !important;
-}
-body .procedimentos-content .novo-procedimento {
-    align-self: stretch !important; height: 100% !important; min-height: 100% !important;
-    display: flex !important; flex-direction: column !important;
-}
-body .procedimentos-content .novo-procedimento > form { flex: 1 1 auto; display: flex; flex-direction: column; }
-body .procedimentos-content .novo-procedimento > form > :last-child { margin-top: auto; }
-body .procedimentos-content .novo-procedimento > form > :last-child:is(button, .btn-salvar-procedimento, .form-actions, .form-acoes) { align-self: flex-end; }
-body .procedimentos-content .procedimento-cadastros-laterais {
-    display: flex !important; flex-direction: column; gap: 20px; height: 100% !important; align-self: stretch !important;
-}
-body .procedimentos-content .procedimento-cadastros-laterais > .cadastro-lateral-card { flex: 1 1 auto; margin: 0 !important; }
-@media (max-width: 1000px) {
-    body .procedimentos-content .procedimentos-topo { grid-template-columns: 1fr !important; grid-auto-rows: auto; }
-}
-
-/* =========================================================
    14. ESTRUTURA COMUM DAS PÁGINAS
    (antes repetida em cada CSS de página)
    ========================================================= */
@@ -395,22 +343,10 @@ body .admin-main .btn-excluir { background: transparent; color: #7a6f70; border:
 body .admin-main .btn-excluir:hover { background: #fdecee; color: var(--adm-vinho); border-color: #e1b7bd; }
 
 /* =========================================================
-   15. PROCEDIMENTOS – formulário sem vazio e lista de tamanho fixo
+   15. PROCEDIMENTOS – lista de tamanho fixo
    ========================================================= */
-/* o campo Descrição cresce para ocupar a altura do card (sem espaço em branco) */
-body .procedimentos-content .novo-procedimento > form { gap: 18px; }
-body .procedimentos-content .novo-procedimento .form-row,
-body .procedimentos-content .novo-procedimento .form-row-descricao { margin: 0 !important; }
-body .procedimentos-content .novo-procedimento .form-row:has(textarea),
-body .procedimentos-content .novo-procedimento .form-row-descricao:has(textarea) { flex: 1 1 auto; align-items: stretch; }
-body .procedimentos-content .novo-procedimento .form-group:has(textarea) { display: flex; flex-direction: column; }
-body .procedimentos-content .novo-procedimento .form-group textarea { flex: 1 1 auto; min-height: 120px; resize: none; }
-body .procedimentos-content .novo-procedimento .form-row:has(textarea) > .form-group:not(:has(textarea)),
-body .procedimentos-content .novo-procedimento .form-row-descricao > .form-group:not(:has(textarea)) { align-self: flex-start; }
-body .procedimentos-content .novo-procedimento > form > :last-child { margin-top: 0; }
-
 /* lista: caixa e linhas com tamanho fixo (5 linhas), fontes harmônicas */
-body .procedimentos-content .table-responsive { height: 372px; overflow: hidden; }
+body .procedimentos-content .table-responsive { height: 368px; overflow: hidden; border: 0; margin: 0; }
 body .procedimentos-content .procedimentos-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 body .procedimentos-content .procedimentos-table th {
     height: 48px; padding: 0 16px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
@@ -421,10 +357,13 @@ body .procedimentos-content .procedimentos-table td {
     height: 64px; padding: 0 16px; font-size: 13px; line-height: 1.3; vertical-align: middle;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #4a3f42;
 }
-body .procedimentos-content .procedimentos-table th:nth-child(1) { width: 132px; }
+body .procedimentos-content .procedimentos-table th:nth-child(1) { width: 124px; }
 body .procedimentos-content .procedimentos-table th:nth-child(2) { width: 22%; }
-body .procedimentos-content .procedimentos-table th:nth-child(4) { width: 132px; }
-body .procedimentos-content .procedimentos-table th:nth-child(5) { width: 206px; }
+body .procedimentos-content .procedimentos-table th:nth-child(4) { width: 124px; }
+body .procedimentos-content .procedimentos-table th:nth-child(5) { width: 224px; }
+body .procedimentos-content .procedimentos-table td:last-child { overflow: visible; text-overflow: clip; }
+body .procedimentos-content .procedimentos-table tbody tr:last-child td { border-bottom: 0; }
+body .procedimentos-content .procedimentos-pagination-footer { border-top: 1px solid #efe3e5; }
 body .procedimentos-content .procedimentos-table .tipo-badge {
     display: inline-block; max-width: 100%; padding: 4px 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     vertical-align: middle; font-size: 11.5px; font-weight: 500;
@@ -448,3 +387,425 @@ body .procedimentos-content .procedimentos-pagination-footer { height: 64px; box
 body .procedimentos-content .procedimentos-pagination-info { font-size: 13px; }
 body .procedimentos-content .procedimentos-pagination-btn,
 body .procedimentos-content .procedimentos-pagination-numeros button { height: 34px; min-width: 34px; font-size: 13px; }
+
+/* coluna Ações: nunca corta nem mostra "..." – os botões têm largura própria */
+body .procedimentos-content .procedimentos-table th:nth-child(5) { width: 240px; }
+body .procedimentos-content .procedimentos-table td:last-child { overflow: visible; text-overflow: clip; padding-right: 16px; }
+body .procedimentos-content .procedimentos-table td:last-child .acoes { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+body .procedimentos-content .procedimentos-table td:last-child .acoes form { margin: 0; flex: none; }
+body .procedimentos-content .procedimentos-table td:last-child .btn-editar,
+body .procedimentos-content .procedimentos-table td:last-child .btn-excluir { flex: none; padding: 0 11px; white-space: nowrap; }
+body .procedimentos-content .procedimentos-table th:nth-child(1) { width: 124px; }
+body .procedimentos-content .procedimentos-table th:nth-child(4) { width: 124px; }
+
+
+/* =========================================================
+   DROPDOWN (select) ESTILIZADO — todas as páginas do admin
+   O <select> original continua no form (escondido); o visual é
+   montado por js/admin/admin-select.js
+   ========================================================= */
+
+.select-custom {
+    position: relative;
+
+    width: 100%;
+}
+
+/* select de verdade: continua no form, mas invisível */
+.select-custom .select-custom__native {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* ---------- botão fechado ---------- */
+.select-custom .select-custom__trigger {
+    width: 100%;
+    min-height: 43px;
+
+    padding: 0 12px 0 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    background: #ffffff;
+
+    border: 1px solid #ddd4d4;
+    border-radius: 8px;
+
+    color: #453d3d;
+
+    cursor: pointer;
+    outline: none;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 400;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.select-custom .select-custom__trigger:hover {
+    border-color: #cdbbbe;
+}
+
+.select-custom .select-custom__trigger:focus-visible,
+.select-custom.is-open .select-custom__trigger {
+    border-color: #a90f2d;
+
+    box-shadow: 0 0 0 3px rgba(169, 15, 45, 0.07);
+}
+
+.select-custom .select-custom__trigger:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}
+
+.select-custom__valor {
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select-custom.is-placeholder .select-custom__valor {
+    color: #a39a9a;
+}
+
+/* setinha */
+.select-custom__seta {
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a90f2d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") center / contain no-repeat;
+
+    transition: transform 0.2s ease;
+}
+
+.select-custom.is-open .select-custom__seta {
+    transform: rotate(180deg);
+}
+
+
+/* ---------- lista de opções ---------- */
+.select-custom .select-custom__menu {
+    position: absolute;
+    z-index: 80;
+
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+
+    max-height: 232px;
+
+    margin: 0;
+    padding: 6px;
+
+    overflow-y: auto;
+
+    list-style: none;
+
+    background: #ffffff;
+
+    border: 1px solid #e7dddd;
+    border-radius: 12px;
+
+    box-shadow: 0 14px 34px rgba(50, 30, 30, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+
+    transition:
+        opacity 0.16s ease,
+        transform 0.16s ease,
+        visibility 0.16s;
+}
+
+.select-custom.is-open .select-custom__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* abre para cima quando falta espaço embaixo */
+.select-custom.is-drop-up .select-custom__menu {
+    top: auto;
+    bottom: calc(100% + 6px);
+
+    transform: translateY(4px);
+}
+
+.select-custom.is-drop-up.is-open .select-custom__menu {
+    transform: translateY(0);
+}
+
+.select-custom .select-custom__option {
+    margin: 0;
+    padding: 9px 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    border-radius: 8px;
+
+    color: #514747;
+
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.select-custom__option span {
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select-custom .select-custom__option.is-vazio {
+    color: #9a9090;
+}
+
+.select-custom .select-custom__option.is-ativo {
+    background: #fff4f5;
+
+    color: #a90f2d;
+}
+
+.select-custom .select-custom__option.is-selecionado {
+    background: #fbeaed;
+
+    color: #a90f2d;
+
+    font-weight: 500;
+}
+
+/* ✓ na opção escolhida */
+.select-custom .select-custom__option.is-selecionado::after {
+    content: '';
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a90f2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* barra de rolagem fina */
+.select-custom .select-custom__menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.select-custom .select-custom__menu::-webkit-scrollbar-thumb {
+    background: #e4d6d8;
+
+    border-radius: 999px;
+}
+
+
+/* =========================================================
+   16. PROCEDIMENTOS – layout do topo (sem esticar nada)
+   Novo procedimento em largura total; Novo tipo e Nova cor lado a lado
+   ========================================================= */
+body .procedimentos-content .procedimentos-topo { display: flex !important; flex-direction: column; gap: 22px; margin-bottom: 26px; }
+body .procedimentos-content .procedimentos-topo > * { width: 100%; min-width: 0; align-self: auto; height: auto; }
+body .procedimentos-content .novo-procedimento { height: auto; }
+body .procedimentos-content .novo-procedimento .form-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 18px; margin-bottom: 16px; align-items: start;
+}
+body .procedimentos-content .novo-procedimento .form-row-descricao { grid-template-columns: minmax(0, 1fr) 240px; }
+body .procedimentos-content .novo-procedimento .form-group textarea { height: 96px; min-height: 96px; resize: vertical; }
+body .procedimentos-content .novo-procedimento > form { display: flex; flex-direction: column; }
+body .procedimentos-content .novo-procedimento > form > :last-child { align-self: flex-end; margin-top: 4px; }
+body .procedimentos-content .procedimento-cadastros-laterais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+body .procedimentos-content .cadastro-lateral-card { height: auto; margin: 0; }
+@media (max-width: 900px) {
+    body .procedimentos-content .procedimento-cadastros-laterais { grid-template-columns: 1fr; }
+    body .procedimentos-content .novo-procedimento .form-row,
+    body .procedimentos-content .novo-procedimento .form-row-descricao { grid-template-columns: 1fr; }
+}
+
+/* ícones SVG dentro de botões/ações: alinhados ao texto */
+.admin-main :is(button, a) > .ico-svg { vertical-align: -2px; }
+.admin-main .btn-excluir-notificacao, .admin-main .btn-acao-editar, .admin-main .btn-acao-excluir,
+.admin-main .btn-editar-produto, .admin-main .btn-excluir-produto,
+.admin-main .btn-excluir-categoria, .admin-main .btn-excluir-marca { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* =========================================================
+   17. JANELA DE ERRO (components/admin/erro-modal)
+   ========================================================= */
+.adm-modal-fundo {
+    position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(43, 20, 26, .42); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    animation: adm-fade .18s ease;
+}
+.adm-modal-fundo.fechando { opacity: 0; transition: opacity .15s ease; }
+.adm-modal {
+    width: 100%; max-width: 420px; padding: 32px 30px 28px; text-align: center; background: #fff; border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(80, 20, 30, .28); animation: adm-subir .22s ease;
+}
+.adm-modal-icone {
+    width: 56px; height: 56px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: #fdecee; color: var(--adm-vinho);
+}
+.adm-modal-icone svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.adm-modal h2 { margin: 0 0 10px; font-size: 18px; font-weight: 600; color: var(--adm-texto); }
+.adm-modal-texto { margin-bottom: 22px; font-size: 14px; line-height: 1.55; color: var(--adm-suave); }
+.adm-modal-texto p + p { margin-top: 6px; }
+.adm-modal .adm-btn { min-width: 140px; }
+@keyframes adm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes adm-subir { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.clientes-paginacao .pg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.clientes-paginacao .pg-btn .ico-svg { width: 14px; height: 14px; }
+body .admin-main .select-custom .select-custom__trigger, body .admin-main .select-custom .select-custom__option { font-size: 14px; }
+.adm-modal .adm-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(157, 18, 40, .25); }
+
+/* Novo tipo / Nova cor: mesma altura e botões alinhados na base */
+body .procedimentos-content .cadastro-lateral-card { display: flex; flex-direction: column; }
+body .procedimentos-content .cadastro-lateral-card > form { flex: 1 1 auto; display: flex; flex-direction: column; }
+body .procedimentos-content .cadastro-lateral-card > form .form-group { margin-bottom: 14px; }
+/* linha da caixinha ocupa a mesma altura do campo "Estoque" */
+body .procedimentos-content .cadastro-lateral-card .form-group:has(> input[type="checkbox"]) { min-height: 66px; margin-bottom: 14px; align-items: center; }
+
+/* =========================================================
+   18. ARRASTAR E SOLTAR IMAGEM (js/admin/drop-imagem.js)
+   Janela "Arraste aqui" estilo WhatsApp Web + campo de foto
+   ========================================================= */
+.drop-janela {
+    position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 28px;
+    background: rgba(43, 20, 26, .5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none; transition: opacity .15s ease;
+}
+.drop-janela.ativa { opacity: 1; }
+.drop-caixa {
+    width: 100%; max-width: 520px; padding: 54px 30px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+    background: #fff; border: 2.5px dashed var(--adm-vinho); border-radius: 24px; box-shadow: 0 24px 60px rgba(80, 20, 30, .3);
+    transform: scale(.97); transition: transform .15s ease;
+}
+.drop-janela.ativa .drop-caixa { transform: scale(1); }
+.drop-icone { width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fdecee; color: var(--adm-vinho); }
+.drop-icone svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.drop-titulo { font-size: 22px; font-weight: 600; color: var(--adm-texto); }
+.drop-texto { font-size: 14px; color: var(--adm-suave); }
+.drop-janela.erro .drop-caixa { border-color: #c4203f; }
+.drop-janela.erro .drop-titulo { color: #9d1228; }
+
+/* campo de foto do procedimento (mesmo estilo do de produtos) */
+body .procedimentos-content .form-group input[type="file"] {
+    height: auto; min-height: 44px; padding: 7px 10px; color: #706868; background: #fff; cursor: pointer;
+}
+body .procedimentos-content .form-group input[type="file"]::file-selector-button {
+    margin-right: 12px; padding: 7px 14px; background: #f6eded; border: 0; border-radius: 7px; color: #514747; cursor: pointer; font-size: 12px; font-weight: 500;
+}
+body .procedimentos-content .form-group input[type="file"]::file-selector-button:hover { background: #efdede; }
+body .procedimentos-content .form-ajuda { display: block; margin-top: 6px; color: #8b7d7d; font-size: 12px; }
+body .procedimentos-content .preview-imagem { max-width: 120px; margin-top: 10px; border-radius: 8px; border: 1px solid #e3d3d5; object-fit: cover; }
+body .procedimentos-content .novo-procedimento .form-row-imagem { grid-template-columns: 1fr; }
+
+
+/* =========================================================
+   19. BOTÕES PEQUENOS (padrão do painel) + campo de imagem
+   Altura única de 36px, texto 13px. Botões que já eram menores
+   (editar/excluir, paginação, notificar, lista lateral) ficam como estavam.
+   ========================================================= */
+:root { --adm-btn-h: 36px; --adm-btn-px: 18px; --adm-btn-fs: 13px; }
+
+body .admin-main :is(
+    .adm-btn, .adm-btn-claro, .dash-btn, .agenda-button,
+    .btn-procedimentos, .btn-novo-desconto, .btn-voltar-descontos,
+    .btn-desconto-cancelar, .btn-desconto-principal,
+    .btn-profile-cancel, .btn-profile-save,
+    .btn-nova-notificacao, .btn-gerenciar-templates,
+    .btn-salvar, .btn-voltar-tipos, .btn-salvar-produto,
+    .btn-produto-cancelar, .btn-produto-principal,
+    .btn-modal-voltar, .btn-enviar-notificacao,
+    .btn-cadastro-auxiliar, .btn-gerenciar-auxiliar
+) {
+    height: var(--adm-btn-h); min-height: var(--adm-btn-h);
+    padding-top: 0; padding-bottom: 0; padding-left: var(--adm-btn-px); padding-right: var(--adm-btn-px);
+    font-size: var(--adm-btn-fs) !important; line-height: 1;
+}
+body .admin-main .agendamentos-acoes .btn-procedimentos { height: var(--adm-btn-h); }
+body .admin-main form button[type="submit"]:not([class*="btn-editar"]):not([class*="btn-excluir"]):not(.btn-cadastro-auxiliar):not([class*="pg-"]) {
+    height: var(--adm-btn-h); min-width: 0; font-size: var(--adm-btn-fs);
+}
+.adm-modal .adm-btn { min-width: 120px; }
+
+/* paginação: mesma altura dos demais botões */
+body .admin-main :is(.pagination-btn, .procedimentos-pagination-btn, .clientes-paginacao .pg-btn) { height: var(--adm-btn-h); min-height: var(--adm-btn-h); }
+
+/* Novo tipo / Nova cor: Adicionar + Gerenciar lado a lado, alinhados na base do card */
+body .procedimentos-content .cadastro-lateral-botoes {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 4px;
+}
+body .procedimentos-content .cadastro-lateral-botoes > :is(button, a) {
+    width: 100%; margin: 0; padding: 0 8px; gap: 6px; border-radius: 8px; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center;
+    overflow: hidden; text-overflow: ellipsis;
+}
+body .procedimentos-content .cadastro-lateral-botoes i { font-size: 13px; }
+
+/* campo de imagem nas telas de edição */
+.adm-ajuda { font-size: 12px; color: var(--adm-suave); line-height: 1.5; }
+.adm-preview { max-width: 140px; max-height: 140px; margin-top: 4px; border-radius: 10px; border: 1px solid var(--adm-borda); object-fit: cover; }
+.adm-campo input[type="file"] { padding: 8px 10px; font-size: 13px; }
+.adm-campo input[type="file"]::file-selector-button {
+    height: 28px; margin-right: 12px; padding: 0 14px; border: 1px solid #e3c8cd; border-radius: 999px;
+    background: #fff; color: var(--adm-vinho); font-size: 12px; font-weight: 500; cursor: pointer;
+}
+
+
+/* =========================================================
+   20. ESCALA COMPACTA DO PAINEL
+   Telas de desktop pedem elementos menores que o celular. Navbar só um pouco menor;
+   o resto (dashboard, cards, espaçamentos) diminui de forma proporcional.
+   ========================================================= */
+.admin-navbar .client-profile { height: 40px; }
+.admin-navbar .client-avatar-initials { width: 30px; height: 30px; font-size: 11px; }
+.admin-navbar .client-icon-btn { width: 34px; height: 34px; font-size: 17px; }
+.admin-navbar .client-brand-image { height: 42px; }
+
+body .admin-main h1 { font-size: 28px; }
+.adm-pagina { padding: 24px 32px 48px; }
+.adm-card { padding: 24px 26px 26px; }
+
+@media (min-width: 901px) {
+    .admin-sidebar { width: 236px; min-width: 236px; }
+    .admin-main { margin-left: 236px; }
+    /* o dashboard é a página mais "alta": reduz o conjunto todo */
+    .dash-page { zoom: .9; }
+}
+/* telas grandes: volta a crescer devagar, para não ficar minúsculo */
+@media (min-width: 1920px) { .dash-page { zoom: 1; } .admin-main > main { zoom: 1.1; } }
+@media (min-width: 2560px) { .admin-main > main { zoom: 1.35; } }
+@media (min-width: 3200px) { .admin-main > main { zoom: 1.8; } }

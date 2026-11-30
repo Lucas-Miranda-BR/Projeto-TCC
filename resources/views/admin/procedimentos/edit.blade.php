@@ -122,14 +122,24 @@
                 Tipo
             </label>
 
-            <select name="tipo_id" id="tipo_id" required>
-                <option value="" selected disabled>Selecione o tipo</option>
-                    <option value="{{ $tipo->tipo_id }}" 
-                        data-colorivel="{{ $tipo->colorivel ? '1' : '0' }}" 
-                        {{ old('tipo_id', $procedimento->tipo_id) == $tipo->tipo_id ? 'selected' : '' }}>
-                        {{ $tipo->nome }}
-                    </option>
-            </select>
+            @php
+                        $listaTipos = $tipos ?? (isset($tipo) ? collect([$tipo]) : collect());
+                        $tipoAtual = old('tipo_id', $procedimento->tipo_id);
+                    @endphp
+
+                    <select name="tipo_id" id="tipo_id" required>
+                        <option value="" disabled {{ $tipoAtual ? '' : 'selected' }}>Selecione o tipo</option>
+
+                        @foreach($listaTipos as $t)
+                            <option
+                                value="{{ $t->tipo_id }}"
+                                data-colorivel="{{ ($t->colorivel ?? $t->is_colorivel ?? false) ? '1' : '0' }}"
+                                {{ $tipoAtual == $t->tipo_id ? 'selected' : '' }}
+                            >
+                                {{ $t->nome }}
+                            </option>
+                        @endforeach
+                    </select>
 
         </div>
 

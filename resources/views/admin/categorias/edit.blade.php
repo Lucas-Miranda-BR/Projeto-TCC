@@ -23,22 +23,10 @@
                 <h1>Editar categoria</h1>
                 <p>Altere o nome desta categoria.</p>
             </div>
-
-            @if (session('error'))
-                <div class="adm-alerta adm-alerta-erro">{{ session('error') }}</div>
-            @endif
-
             @if (session('success'))
                 <div class="adm-alerta adm-alerta-ok">{{ session('success') }}</div>
             @endif
-
-            @if($errors->any())
-                <div class="adm-alerta adm-alerta-erro">
-                    @foreach($errors->all() as $erro)
-                        <p>{{ $erro }}</p>
-                    @endforeach
-                </div>
-            @endif
+            @include('components.admin.erro-modal')
 
             <section class="adm-card">
 

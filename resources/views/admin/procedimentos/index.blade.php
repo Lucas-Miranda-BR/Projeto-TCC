@@ -17,6 +17,11 @@
     href="{{ asset('css/admin/procedimentos.css') }}"
 >
 
+<link
+    rel="stylesheet"
+    href="{{ asset('css/admin/admin-base.css') }}"
+>
+
 @endpush
 
 
@@ -141,6 +146,7 @@
                     <form
                         action="{{ route('admin.procedimentos.store') }}"
                         method="POST"
+                        enctype="multipart/form-data"
                     >
 
                         @csrf
@@ -172,18 +178,26 @@
 
 
                                     @foreach($tipos as $tipo)
-                                        @php
-                                            $permiteCor = !empty($tipo->is_colorivel) || !empty($tipo->is_colorivel);
-                                        @endphp
 
                                         <option
                                             value="{{ $tipo->tipo_id }}"
-                                            data-colorivel="{{ $permiteCor ? '1' : '0' }}"
-                                            {{ old('tipo_id') == $tipo->tipo_id ? 'selected' : '' }}
+                                            data-colorivel="{{
+                                                !empty($tipo->is_colorivel)
+                                                    ? '1'
+                                                    : '0'
+                                            }}"
+                                            {{
+                                                old('tipo_id') == $tipo->tipo_id
+                                                    ? 'selected'
+                                                    : ''
+                                            }}
                                         >
+
                                             {{ $tipo->nome }}
+
                                         </option>
-                                @endforeach
+
+                                    @endforeach
 
                                 </select>
 
@@ -318,6 +332,45 @@
                         </div>
 
 
+                        <div class="form-row form-row-imagem">
+
+                            <div class="form-group">
+
+                                <label for="imagem">
+                                    <i class="bi bi-image"></i>
+                                    Imagem do procedimento
+                                </label>
+
+                                <input
+                                    type="file"
+                                    name="imagem"
+                                    id="imagem"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    onchange="previewImagem(event, 'preview-procedimento')"
+                                >
+
+                                <small class="form-ajuda">
+                                    Opcional. JPG, PNG ou WEBP. Você também pode arrastar a imagem para esta página.
+                                </small>
+
+                                <img
+                                    id="preview-procedimento"
+                                    class="preview-imagem"
+                                    src="#"
+                                    alt="Pré-visualização da imagem"
+                                    style="display: none;"
+                                >
+
+                                @error('imagem')
+                                    <small class="form-error">
+                                        {{ $message }}
+                                    </small>
+                                @enderror
+
+                            </div>
+
+                        </div>
+
                         <div class="procedimento-form-footer">
 
                             <button
@@ -394,14 +447,19 @@
 
                             </div>
 
+
                             <div class="form-group">
-                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                    <input type="checkbox" name="colorivel" value="1">
+                                <input type="hidden" name="colorivel" value="0">
+                                <input
+                                    type="checkbox"
+                                    name="colorivel"
+                                    id="tipo_colorivel"
+                                    value="1"
+                                >
+                                <label for="tipo_colorivel">
                                     Permite selecionar cor
                                 </label>
                             </div>
-
-
                             <button
                                 type="submit"
                                 class="btn-cadastro-auxiliar"
@@ -831,6 +889,10 @@
 
 <script
     src="{{ asset('js/admin/procedimento.js') }}"
+></script>
+
+<script
+    src="{{ asset('js/admin/drop-imagem.js') }}"
 ></script>
 
 @endpush

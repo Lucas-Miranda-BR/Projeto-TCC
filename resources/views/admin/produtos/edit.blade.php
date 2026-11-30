@@ -26,13 +26,7 @@
                 <p>Atualize as informações do produto.</p>
             </div>
 
-            @if($errors->any())
-                <div class="produto-alert produto-alert-error">
-                    @foreach($errors->all() as $erro)
-                        <p>{{ $erro }}</p>
-                    @endforeach
-                </div>
-            @endif
+            @include('components.admin.erro-modal')
 
             <section class="produto-edit-card">
 
@@ -114,5 +108,6 @@
 </div>
 
 <script src="{{ asset('js/admin/produtos.js') }}"></script>
+<script src="{{ asset('js/admin/drop-imagem.js') }}"></script>
 
 @endsection

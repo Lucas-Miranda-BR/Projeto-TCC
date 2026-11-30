@@ -90,8 +90,7 @@
 
                 <form
                     action="{{ route('admin.tipos.store') }}"
-                    method="POST"
-                >
+                    method="POST" class="form-linha">
 
                     @csrf
 

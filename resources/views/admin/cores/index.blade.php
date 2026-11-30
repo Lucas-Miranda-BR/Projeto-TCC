@@ -58,7 +58,7 @@
 
                 <h2>Nova cor</h2>
 
-                <form action="{{ route('admin.cores.store') }}" method="POST">
+                <form action="{{ route('admin.cores.store') }}" method="POST" class="form-linha">
                     @csrf
 
                     <div class="form-group">

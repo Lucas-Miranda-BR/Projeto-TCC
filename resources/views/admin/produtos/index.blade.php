@@ -43,24 +43,7 @@
                     {{ session('success') }}
                 </div>
             @endif
-
-            @if(session('error'))
-                <div class="produto-alert produto-alert-error">
-                    <i class="bi bi-exclamation-circle"></i>
-                    {{ session('error') }}
-                </div>
-            @endif
-
-            @if($errors->any())
-                <div class="produto-alert produto-alert-error">
-                    <i class="bi bi-exclamation-circle"></i>
-                    <div>
-                        @foreach($errors->all() as $erro)
-                            <p>{{ $erro }}</p>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
+            @include('components.admin.erro-modal')
 
             <section class="estoque-resumo">
                 <div class="estoque-card estoque-bastante">
@@ -248,14 +231,14 @@
                                         <td>
                                             <div class="acoes-produto">
                                                 <a href="{{ route('admin.produtos.edit', $produto->item_id) }}" class="btn-editar-produto" title="Editar produto">
-                                                    <i class="bi bi-pencil-square"></i>
+                                                    <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                                                 </a>
 
                                                 <form action="{{ route('admin.produtos.destroy', $produto->item_id) }}" method="POST">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn-excluir-produto" title="Excluir produto" onclick="return confirm('Deseja excluir este produto?')">
-                                                        <i class="bi bi-trash"></i>
+                                                        <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
                                                     </button>
                                                 </form>
                                             </div>
@@ -319,7 +302,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn-excluir-categoria" title="Excluir categoria" onclick="return confirm('Deseja excluir essa categoria?')">
-                                                <i class="bi bi-trash"></i>
+                                                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
                                             </button>
                                         </form>
                                     </div>
@@ -362,7 +345,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn-excluir-marca" title="Excluir marca" onclick="return confirm('Deseja excluir essa marca?')">
-                                                <i class="bi bi-trash"></i>
+                                                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
                                             </button>
                                         </form>
                                     </div>
@@ -381,5 +364,6 @@
 </div>
 
 <script src="{{ asset('js/admin/produtos.js') }}"></script>
+<script src="{{ asset('js/admin/drop-imagem.js') }}"></script>
 
 @endsection

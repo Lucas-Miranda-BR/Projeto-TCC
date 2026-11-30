@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const b = document.createElement('button');
             b.type = 'button';
-            b.textContent = texto;
+            b.innerHTML = texto;
             b.className = 'pg-btn' + (extra ? ' ' + extra : '');
             b.disabled = !!desativado;
             b.addEventListener('click', function () {
@@ -435,13 +435,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         }
 
-        botao('Anterior', paginaAtual - 1, 'pg-nav', paginaAtual === 1);
+        botao('<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Anterior', paginaAtual - 1, 'pg-nav', paginaAtual === 1);
 
         for (let i = 1; i <= totalPaginas; i++) {
             botao(String(i), i, i === paginaAtual ? 'ativo' : '', false);
         }
 
-        botao('Próxima', paginaAtual + 1, 'pg-nav', paginaAtual === totalPaginas);
+        botao('Próxima <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>', paginaAtual + 1, 'pg-nav', paginaAtual === totalPaginas);
 
     }
 

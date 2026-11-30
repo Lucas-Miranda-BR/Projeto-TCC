@@ -1,0 +1,128 @@
+/* =====================================================================
+   SITE PÚBLICO — BASE COMPARTILHADA (tamanhos + responsividade)
+   Carregado no layouts/app.blade.php, depois do CSS de cada página e antes
+   do acessibilidade.css. Aqui ficam só as regras que valem para o site todo:
+
+   1. Proteções (sem rolagem lateral, imagens fluidas)
+   2. Navbar menor + menu hambúrguer (telas pequenas)
+   3. Elementos de página um pouco menores no desktop
+   4. Escala para telas grandes (monitor largo, 4K, TV)
+   5. Telas muito pequenas (smartwatch / celular antigo)
+   ===================================================================== */
+
+/* ---------- 1. proteções ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; }
+img, svg, video, iframe { max-width: 100%; }
+iframe { border: 0; }
+
+/* ---------- 2. navbar ---------- */
+.client-navbar { height: 62px; padding: 0 32px; gap: 26px; }
+.client-brand-image { height: 40px; }
+.client-top-menu { gap: 26px; }
+.client-top-menu a { font-size: 12.5px; }
+.client-user-area { padding-left: 22px; }
+.client-profile { height: 40px; padding: 4px 14px 4px 4px; }
+.client-avatar-initials { width: 30px; height: 30px; font-size: 11px; }
+.client-profile-info strong { font-size: 12.5px; }
+.client-profile-info small { font-size: 9.5px; }
+.client-icon-btn { width: 34px; height: 34px; font-size: 17px; }
+.client-login { height: 36px; padding: 0 22px; font-size: 11.5px; }
+
+/* botão hambúrguer (só aparece em telas pequenas; funciona sem JavaScript) */
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.nav-burger {
+    display: none; width: 38px; height: 38px; flex-shrink: 0; cursor: pointer;
+    align-items: center; justify-content: center; border-radius: 50%;
+    color: var(--texto); transition: background .25s ease;
+}
+.nav-burger:hover { background: #f8ecee; }
+.nav-burger span, .nav-burger span::before, .nav-burger span::after {
+    display: block; width: 18px; height: 1.5px; border-radius: 2px; background: currentColor;
+    transition: transform .25s ease, opacity .2s ease;
+}
+.nav-burger span { position: relative; }
+.nav-burger span::before, .nav-burger span::after { content: ""; position: absolute; left: 0; }
+.nav-burger span::before { top: -6px; }
+.nav-burger span::after { top: 6px; }
+.nav-toggle:checked + .nav-burger span { background: transparent; }
+.nav-toggle:checked + .nav-burger span::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle:checked + .nav-burger span::after { transform: translateY(-6px) rotate(-45deg); }
+.nav-toggle:focus-visible + .nav-burger { outline: 2px solid var(--vinho); outline-offset: 2px; }
+
+@media (max-width: 1150px) {
+    .client-navbar { padding: 0 22px; gap: 18px; }
+    .client-top-menu { gap: 18px; }
+    .client-top-menu a { font-size: 12px; }
+}
+@media (max-width: 950px) {
+    .client-top-menu { gap: 14px; }
+}
+@media (max-width: 850px) {
+    .client-navbar { padding: 0 18px; }
+    .nav-burger { display: inline-flex; order: 3; }
+    .client-user-area { order: 2; }
+
+    .client-top-menu {
+        position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 6px 18px 14px; background: rgba(255, 255, 255, .98);
+        border-bottom: 1px solid var(--borda); box-shadow: 0 14px 28px rgba(70, 25, 35, .08);
+    }
+    .nav-toggle:checked ~ .client-top-menu { display: flex; }
+    .client-top-menu a { padding: 13px 4px; font-size: 14px; border-bottom: 1px solid #f3eaec; }
+    .client-top-menu a:last-child { border-bottom: 0; }
+    .client-top-menu a::after { display: none; }
+}
+@media (max-width: 600px) {
+    .client-navbar { height: 58px; padding: 0 14px; }
+    .client-brand-image { height: 36px; }
+}
+
+/* ---------- 3. página: um pouco menor no desktop ---------- */
+.sd-pagina { font-size: 15px; }
+.sd-topo { padding: clamp(28px, 4vw, 52px) 0 clamp(18px, 2.4vw, 28px); }
+.sd-topo h1 { font-size: clamp(2.1rem, 3.8vw, 3.2rem); }
+.sd-topo p { font-size: 1rem; margin-top: 10px; }
+.sd-btn { min-height: 42px; padding: 0 22px; font-size: .9rem; }
+.sd-pagina input[type="text"], .sd-pagina input[type="number"],
+.sd-pagina input[type="search"], .sd-pagina input[type="email"], .sd-pagina textarea { min-height: 44px; font-size: .95rem; }
+.sd-miolo { width: min(100% - 40px, 1040px); }
+
+.footer { margin-top: 0; }
+.footer-container { padding: 28px 24px; gap: 20px 40px; text-align: left; }
+.footer h3 { font-size: 1rem; margin-bottom: 6px; }
+.footer p { font-size: .88rem; line-height: 1.6; }
+
+/* ---------- 4. telas grandes (monitor largo, 4K, TV) ----------
+   Em vez de deixar o site "pequeno no meio da tela", o conteúdo todo cresce
+   proporcionalmente (zoom do navegador). Em celulares nada disso se aplica. */
+@media (min-width: 1700px) { body { zoom: 1.12; } }
+@media (min-width: 1920px) { body { zoom: 1.25; } }
+@media (min-width: 2560px) { body { zoom: 1.6; } }
+@media (min-width: 3200px) { body { zoom: 2; } }
+@media (min-width: 3840px) { body { zoom: 2.5; } }
+@media (min-width: 5000px) { body { zoom: 3.4; } }
+
+/* ---------- 5. telas muito pequenas ---------- */
+@media (max-width: 420px) {
+    .sd-miolo { width: calc(100% - 28px); }
+    .footer-container { justify-content: flex-start; padding: 24px 16px; }
+}
+@media (max-width: 360px) {
+    html { font-size: 14px; }
+    .client-navbar { height: 54px; padding: 0 10px; gap: 8px; }
+    .client-brand-image { height: 30px; }
+    .client-profile-info { display: none; }
+    .client-profile { padding: 3px; height: 34px; }
+    .client-avatar-initials { width: 28px; height: 28px; }
+    .client-login { padding: 0 12px; font-size: 10.5px; height: 32px; }
+    .client-icon-btn { width: 30px; height: 30px; font-size: 15px; }
+    .nav-burger { width: 32px; height: 32px; }
+}
+@media (max-width: 260px) {
+    html { font-size: 12px; }
+    .client-navbar { height: 48px; padding: 0 6px; }
+    .client-brand-image { height: 24px; }
+    .client-user-area > .client-icon-btn { display: none; }
+}

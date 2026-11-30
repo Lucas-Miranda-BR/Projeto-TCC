@@ -12,6 +12,9 @@
         >
     </a>
 
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
+    <label for="nav-toggle" class="nav-burger" aria-label="Abrir menu"><span></span></label>
+
     <nav class="client-top-menu">
 
         <a href="{{ route('home') }}">Início</a>
@@ -87,7 +90,7 @@
 
                 <span class="client-profile-info">
                     <strong>{{ auth()->user()->nome }}</strong>
-                    <small>{{ auth()->user()->is_admin ? 'Administrador' : ' ' }}</small>
+                    <small>{{ auth()->user()->is_admin ? 'Administrador' : 'Cliente' }}</small>
                 </span>
             </a>
 

@@ -163,3 +163,4 @@
 </aside>
 {{-- JS comum do painel (preço compacto, tooltips) --}}
 <script src="{{ asset('js/admin/admin-base.js') }}" defer></script>
+<script src="{{ asset('js/admin/admin-select.js') }}" defer></script>

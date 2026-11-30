@@ -354,3 +354,10 @@
     .ag-contador { position: static; align-self: flex-start; }
     .ag-resumo { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* botão "Gerenciar Procedimentos": mesma largura de um card do resumo, alinhado à direita (com "Concluídos") */
+.agendamentos-acoes { flex: none; width: calc((100% - 48px) / 4); }
+.agendamentos-acoes .btn-procedimentos { width: 100%; min-height: 44px; box-sizing: border-box; justify-content: center; font-size: 13px; white-space: nowrap; }
+@media (max-width: 1100px) { .agendamentos-acoes { width: calc((100% - 16px) / 2); } }
+@media (max-width: 700px) { .agendamentos-acoes { width: 100%; } }

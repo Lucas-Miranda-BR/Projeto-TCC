@@ -3,7 +3,7 @@
 @push('css')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     {{-- baixa a foto da hero o quanto antes --}}
     <link rel="preload" as="image" href="{{ asset('images/12cf2d08-6d57-4785-9777-65d46319b2a1.jpg') }}" fetchpriority="high">
     <link rel="stylesheet" href="{{ asset('css/sobre.css') }}">
@@ -18,6 +18,7 @@
         <div class="about-hero-inner">
 
             <div class="about-hero-text">
+                <span class="about-eyebrow">Sobre mim</span>
                 <h1 class="about-name">
                     Sandra<br><span class="last">Nerys</span>
                 </h1>
@@ -61,9 +62,39 @@
         </div>
     </section>
 
-    {{-- Segura a animação da introdução até a foto estar carregada (veja js/sobre.js).
-         Precisa ficar logo depois da seção acima, sem defer/async. --}}
-    <script src="{{ asset('js/sobre.js') }}"></script>
+    {{-- Segura a animação da introdução até a foto estar carregada, para texto e foto
+         entrarem juntos mesmo com internet lenta. Sem JS, a animação roda normalmente. --}}
+    <script>
+        (function () {
+            var hero = document.querySelector('.about-hero');
+            var photo = document.querySelector('.about-photo');
+            if (!hero || !photo) return;
+
+            var started = false;
+
+            function start() {
+                if (started) return;
+                started = true;
+
+                requestAnimationFrame(function () {
+                    hero.classList.remove('is-waiting');
+                });
+            }
+
+            hero.classList.add('is-waiting');
+
+            if (photo.decode) {
+                photo.decode().then(start, start);
+            } else if (photo.complete) {
+                start();
+            } else {
+                photo.onload = photo.onerror = start;
+            }
+
+            // internet muito lenta: não deixa o texto esperando para sempre
+            setTimeout(start, 2500);
+        })();
+    </script>
 
     {{-- CITAÇÃO --}}
     <section class="quote-section">
@@ -77,6 +108,7 @@
 
     {{-- TRAJETÓRIA --}}
     <section class="trajetoria-section section-wrap">
+        <span class="section-eyebrow">Minha história</span>
         <h2 class="section-title">Trajetória</h2>
 
         <div class="timeline">
@@ -127,6 +159,7 @@
     {{-- CERTIFICAÇÕES --}}
     <section class="certifications">
         <div class="section-wrap">
+            <span class="section-eyebrow">Formação</span>
             <h2 class="section-title">Certificados e especializações</h2>
 
             <div class="cert-grid">
@@ -135,6 +168,53 @@
                         <img src="{{ asset('images/certificado-' . $i . '.jpg') }}" alt="Certificado de especialização {{ $i }}" loading="lazy">
                     </div>
                 @endfor
+            </div>
+        </div>
+    </section>
+
+    {{-- LOCALIZAÇÃO --}}
+    <section class="local-section">
+        <div class="section-wrap">
+            <span class="section-eyebrow">Onde estamos</span>
+            <h2 class="section-title">Localização</h2>
+
+            <div class="local-grid">
+
+                <div class="local-info">
+                    <div class="local-item">
+                        <span class="local-icone">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </span>
+                        <div>
+                            <strong>Endereço</strong>
+                            <p>R. Pref. Alberto dos Santos, 198<br>Vila Dr. Laurindo, Tatuí - SP<br>CEP 18271-460</p>
+                        </div>
+                    </div>
+
+                    <div class="local-item">
+                        <span class="local-icone">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        </span>
+                        <div>
+                            <strong>Horário</strong>
+                            <p>Segunda a sexta<br>08h às 18h</p>
+                        </div>
+                    </div>
+
+                    <a class="btn-cta btn-cta-cheio"
+                       href="https://www.google.com/maps/search/?api=1&query=R.+Pref.+Alberto+dos+Santos,+198+-+Vila+Dr.+Laurindo,+Tatu%C3%AD+-+SP,+18271-460"
+                       target="_blank" rel="noopener">
+                        Como chegar
+                    </a>
+                </div>
+
+                <div class="local-mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3663.1164811224558!2d-47.83658962582757!3d-23.347794178947233!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c5ded0159e3961%3A0xc9ada914dac6036f!2sR.%20Pref.%20Alberto%20dos%20Santos%2C%20198%20-%20Vila%20Dr.%20Laurindo%2C%20Tatu%C3%AD%20-%20SP%2C%2018271-460!5e0!3m2!1spt-BR!2sbr!4v1796014660362!5m2!1spt-BR!2sbr"
+                            title="Mapa: Salão Sempre Diva, Tatuí - SP"
+                            allowfullscreen="" loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+
             </div>
         </div>
     </section>

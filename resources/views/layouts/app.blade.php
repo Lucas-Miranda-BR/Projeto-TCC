@@ -42,6 +42,11 @@
 
     <link
         rel="stylesheet"
+        href="{{ asset('css/publico-base.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
         href="{{ asset('css/acessibilidade.css') }}"
     >
     @stack('styles')

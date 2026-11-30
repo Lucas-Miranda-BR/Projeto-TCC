@@ -42,7 +42,8 @@
 .tipos-content .form-group > input:first-of-type { grid-column: 1; grid-row: 2; }
 .tipos-content .form-group > input:nth-of-type(2){ grid-column: 2; grid-row: 2; }
 .tipos-content .form-group > label:nth-of-type(2){ grid-column: 2; grid-row: 1; }
-.tipos-content .form-group > select              { grid-column: 2; grid-row: 2; }
+.tipos-content .form-group > select,
+.tipos-content .form-group > .select-custom { grid-column: 2; grid-row: 2; }
 
 .tipos-content input[type="text"],
 .tipos-content input[type="number"] {
@@ -169,6 +170,22 @@
 @media (max-width: 760px) {.tipos-content .form-group { grid-template-columns: 1fr; }
     .tipos-content .form-group > label,
     .tipos-content .form-group > input,
-    .tipos-content .form-group > select { grid-column: 1 !important; grid-row: auto !important; }
+    .tipos-content .form-group > select,
+    .tipos-content .form-group > .select-custom { grid-column: 1 !important; grid-row: auto !important; }
     .tipos-content .form-group > label:nth-of-type(2) { margin-top: 10px; }
 }
+
+
+/* formulário em linha: campos + botão lado a lado */
+.form-linha { display: flex; align-items: flex-end; gap: 18px; }
+.form-linha .form-group { flex: 1; min-width: 0; }
+.form-linha .btn-salvar { flex: none; margin-top: 0; height: 44px; padding: 0 24px; white-space: nowrap; }
+.form-linha .form-group { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .form-linha { flex-direction: column; align-items: stretch; } .form-linha .btn-salvar { width: 100%; } }
+
+/* cabeçalho com botão Voltar na linha do título, à direita */
+.tipos-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
+.tipos-header .breadcrumb-admin { grid-column: 1; grid-row: 1; }
+.tipos-header h1 { grid-column: 1; grid-row: 2; }
+.tipos-header p { grid-column: 1; grid-row: 3; }
+.tipos-header .adm-voltar { grid-column: 2; grid-row: 2; margin: 0; justify-self: end; }
