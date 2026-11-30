@@ -11,75 +11,6 @@
 
     @include('components.navbar')
 
-    @php
-        /*
-         * Cards do carrossel: as imagens vêm de public/images/.
-         * Para trocar uma foto, texto ou preço, edite só esta lista.
-         * 'preco' => null mostra "Consulte no agendamento".
-         */
-        $tomsCards = ['vinho', 'rose', 'areia'];
-
-        $lista = [
-            [
-                'nome'  => 'Corte de cabelo',
-                'desc'  => 'Corte personalizado para o seu tipo de cabelo e formato de rosto.',
-                'itens' => ['Feminino', 'Masculino', 'Infantil'],
-                'preco' => null,
-                'foto'  => 'mulher-cortando-o-cabelo-no-salao-de-beleza_23-2149167396.jpg',
-            ],
-            [
-                'nome'  => 'Manicure e pedicure',
-                'desc'  => 'Mãos e pés cuidados no mesmo horário, com esmaltação.',
-                'itens' => ['Manicure', 'Pedicure', 'Esmaltação'],
-                'preco' => null,
-                'foto'  => 'manicure.png',
-            ],
-            [
-                'nome'  => 'Depilação',
-                'desc'  => 'Pele lisa por mais tempo, com cera de qualidade e cuidado.',
-                'itens' => ['Pernas', 'Axilas', 'Virilha'],
-                'preco' => null,
-                'foto'  => 'depilacao.png',
-            ],
-            [
-                'nome'  => 'Limpeza de pele',
-                'desc'  => 'Remove impurezas e deixa a pele renovada, macia e com viço.',
-                'itens' => ['Profunda', 'Hidratação', 'Peeling'],
-                'preco' => null,
-                'foto'  => 'limpeza_de_pele.webp',
-            ],
-            [
-                'nome'  => 'Química no cabelo',
-                'desc'  => 'Coloração, mechas e progressiva com acabamento impecável.',
-                'itens' => ['Coloração', 'Mechas', 'Progressiva'],
-                'preco' => null,
-                'foto'  => 'quimico_cabelo.png',
-            ],
-            [
-                'nome'  => 'Massagem',
-                'desc'  => 'Relaxe, alivie a tensão e cuide do corpo e da mente.',
-                'itens' => ['Relaxante', 'Modeladora', 'Costas'],
-                'preco' => null,
-                'foto'  => 'massagem.png',
-            ],
-        ];
-
-        $categorias = [];
-
-        foreach ($lista as $i => $c) {
-            $categorias[] = [
-                'nome'  => $c['nome'],
-                'icone' => 'bi-stars',
-                'tom'   => $tomsCards[$i % 3],
-                'desc'  => $c['desc'],
-                'itens' => $c['itens'],
-                'mais'  => 0,
-                'preco' => $c['preco'] !== null ? 'R$ '.number_format((float) $c['preco'], 2, ',', '.') : null,
-                'foto'  => file_exists(public_path('images/'.$c['foto'])) ? $c['foto'] : null,
-            ];
-        }
-    @endphp
-
     <main class="sv-pagina">
 
         {{-- ================= BANNER (igual ao da página de produtos) ================= --}}
@@ -99,7 +30,7 @@
                 </div>
 
                 <div class="sv-banner-foto">
-                    <img src="{{ asset('images/servicos-banner.png') }}" alt="Cliente de costas mostrando o cabelo feito no salão">
+                    <img src="{{ asset('image/servicos-banner.png') }}" alt="Cliente de costas mostrando o cabelo feito no salão">
                 </div>
 
             </div>
@@ -119,56 +50,159 @@
             </div>
 
             <div class="sv-carrossel" id="sv-carrossel">
-                @if(count($categorias))
                 <button type="button" class="sv-seta" id="sv-anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
                 <div class="sv-palco" id="sv-trilho" tabindex="0" aria-roledescription="carrossel" aria-label="Categorias de serviços (arraste ou use as setas)">
                     <div class="sv-faixa" id="sv-faixa">
 
-                    @foreach($categorias as $i => $c)
-                        <article class="sv-card sv-tom-{{ $c['tom'] }}" data-indice="{{ $i }}">
-
+                        <article class="sv-card sv-tom-vinho" data-indice="0">
                             <div class="sv-card-midia">
-                                @if($c['foto'])
-                                    <img src="{{ asset('images/'.$c['foto']) }}" alt="{{ $c['nome'] }}" draggable="false">
-                                @else
-                                    <div class="sv-card-icone"><i class="bi {{ $c['icone'] }}"></i></div>
-                                @endif
+                                <img src="{{ asset('image/mulher-cortando-o-cabelo-no-salao-de-beleza_23-2149167396.jpg') }}" alt="Corte de cabelo" draggable="false">
                             </div>
-
-                            <span class="sv-card-numero">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-
+                            <span class="sv-card-numero">01</span>
                             <div class="sv-card-info">
-                                <h3>{{ $c['nome'] }}</h3>
-                                @if($c['desc'])<p>{{ $c['desc'] }}</p>@endif
-
-                                @if(count($c['itens']))
-                                    <ul class="sv-chips">
-                                        @foreach($c['itens'] as $item)
-                                            <li>{{ $item }}</li>
-                                        @endforeach
-                                        @if($c['mais'] > 0)<li>+{{ $c['mais'] }}</li>@endif
-                                    </ul>
-                                @endif
-
+                                <h3>Corte de cabelo</h3>
+                                <p>Corte personalizado para o seu tipo de cabelo e formato de rosto.</p>
+                                <ul class="sv-chips">
+                                    <li>Feminino</li>
+                                    <li>Masculino</li>
+                                    <li>Infantil</li>
+                                </ul>
                                 <div class="sv-card-rodape">
                                     <div class="sv-card-preco">
-                                        @if($c['preco'])
-                                            <small>A partir de</small>
-                                            <strong>{{ $c['preco'] }}</strong>
-                                        @else
-                                            <small>Valores</small>
-                                            <strong class="sv-sem-preco">Consulte no agendamento</strong>
-                                        @endif
+                                        <small>Valores</small>
+                                        <strong class="sv-sem-preco">Consulte no agendamento</strong>
                                     </div>
-
                                     <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir">
                                         Agendar <i class="bi bi-arrow-right"></i>
                                     </a>
                                 </div>
                             </div>
-
                         </article>
-                    @endforeach
+
+                        <article class="sv-card sv-tom-rose" data-indice="1">
+                            <div class="sv-card-midia">
+                                <img src="{{ asset('image/manicure.png') }}" alt="Manicure e pedicure" draggable="false">
+                            </div>
+                            <span class="sv-card-numero">02</span>
+                            <div class="sv-card-info">
+                                <h3>Manicure e pedicure</h3>
+                                <p>Mãos e pés cuidados no mesmo horário, com esmaltação.</p>
+                                <ul class="sv-chips">
+                                    <li>Manicure</li>
+                                    <li>Pedicure</li>
+                                    <li>Esmaltação</li>
+                                </ul>
+                                <div class="sv-card-rodape">
+                                    <div class="sv-card-preco">
+                                        <small>Valores</small>
+                                        <strong class="sv-sem-preco">Consulte no agendamento</strong>
+                                    </div>
+                                    <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir">
+                                        Agendar <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="sv-card sv-tom-areia" data-indice="2">
+                            <div class="sv-card-midia">
+                                <img src="{{ asset('image/depilacao.png') }}" alt="Depilação" draggable="false">
+                            </div>
+                            <span class="sv-card-numero">03</span>
+                            <div class="sv-card-info">
+                                <h3>Depilação</h3>
+                                <p>Pele lisa por mais tempo, com cera de qualidade e cuidado.</p>
+                                <ul class="sv-chips">
+                                    <li>Pernas</li>
+                                    <li>Axilas</li>
+                                    <li>Virilha</li>
+                                </ul>
+                                <div class="sv-card-rodape">
+                                    <div class="sv-card-preco">
+                                        <small>Valores</small>
+                                        <strong class="sv-sem-preco">Consulte no agendamento</strong>
+                                    </div>
+                                    <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir">
+                                        Agendar <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="sv-card sv-tom-vinho" data-indice="3">
+                            <div class="sv-card-midia">
+                                <img src="{{ asset('image/limpeza_de_pele.webp') }}" alt="Limpeza de pele" draggable="false">
+                            </div>
+                            <span class="sv-card-numero">04</span>
+                            <div class="sv-card-info">
+                                <h3>Limpeza de pele</h3>
+                                <p>Remove impurezas e deixa a pele renovada, macia e com viço.</p>
+                                <ul class="sv-chips">
+                                    <li>Profunda</li>
+                                    <li>Hidratação</li>
+                                    <li>Peeling</li>
+                                </ul>
+                                <div class="sv-card-rodape">
+                                    <div class="sv-card-preco">
+                                        <small>Valores</small>
+                                        <strong class="sv-sem-preco">Consulte no agendamento</strong>
+                                    </div>
+                                    <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir">
+                                        Agendar <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="sv-card sv-tom-rose" data-indice="4">
+                            <div class="sv-card-midia">
+                                <img src="{{ asset('image/quimico_cabelo.png') }}" alt="Química no cabelo" draggable="false">
+                            </div>
+                            <span class="sv-card-numero">05</span>
+                            <div class="sv-card-info">
+                                <h3>Química no cabelo</h3>
+                                <p>Coloração, mechas e progressiva com acabamento impecável.</p>
+                                <ul class="sv-chips">
+                                    <li>Coloração</li>
+                                    <li>Mechas</li>
+                                    <li>Progressiva</li>
+                                </ul>
+                                <div class="sv-card-rodape">
+                                    <div class="sv-card-preco">
+                                        <small>Valores</small>
+                                        <strong class="sv-sem-preco">Consulte no agendamento</strong>
+                                    </div>
+                                    <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir">
+                                        Agendar <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="sv-card sv-tom-areia" data-indice="5">
+                            <div class="sv-card-midia">
+                                <img src="{{ asset('image/massagem.png') }}" alt="Massagem" draggable="false">
+                            </div>
+                            <span class="sv-card-numero">06</span>
+                            <div class="sv-card-info">
+                                <h3>Massagem</h3>
+                                <p>Relaxe, alivie a tensão e cuide do corpo e da mente.</p>
+                                <ul class="sv-chips">
+                                    <li>Relaxante</li>
+                                    <li>Modeladora</li>
+                                    <li>Costas</li>
+                                </ul>
+                                <div class="sv-card-rodape">
+                                    <div class="sv-card-preco">
+                                        <small>Valores</small>
+                                        <strong class="sv-sem-preco">Consulte no agendamento</strong>
+                                    </div>
+                                    <a href="{{ route('agendamento.agendar') }}" class="sv-card-ir">
+                                        Agendar <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
 
                     </div>
                 </div>
@@ -177,7 +211,6 @@
                 <div class="sv-controles">
                     <div class="sv-pontos" id="sv-pontos" role="tablist" aria-label="Posição no carrossel"></div>
                 </div>
-                @endif
             </div>
         </section>
 
