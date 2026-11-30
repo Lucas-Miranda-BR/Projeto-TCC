@@ -24,16 +24,18 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          server-dir: htdocs/
+          server-dir: htdocs/core/
           timeout: 600000
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
             public/**
-            core/.env
-            core/.env.example
-            core/README.md
+            .env
+            .env.example
+            README.md
+            index.php
+            .htaccess
 
       - name: Aguardar o servidor encerrar a conexão FTP (Evitar bloqueio)
         run: sleep 15
