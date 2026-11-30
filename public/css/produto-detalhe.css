@@ -59,11 +59,14 @@ html, body {
     }
 }
 
-/* ESQUERDA: Container da Foto (a imagem preenche todo o espaço rosa, centralizada) */
+/* ESQUERDA: Container da Foto
+   A imagem preenche todo o espaço rosa, centralizada, em qualquer tamanho de tela.
+   - Celular: quadrado | Tablet: 4/3 (com altura máxima) | Desktop: acompanha a altura do card */
 .produto-col-esquerda {
-    flex: 1;
     position: relative;          /* a imagem é posicionada dentro dele */
-    min-height: 380px;           /* altura mínima quando empilha no mobile */
+    flex: 0 0 auto;              /* empilhado (celular/tablet): altura vem do aspect-ratio */
+    width: 100%;
+    aspect-ratio: 1 / 1;
     background-color: #faf5f7;
     display: flex;
     align-items: center;
@@ -71,7 +74,7 @@ html, body {
     padding: 0;                  /* sem folga: a borda rosa some */
     box-sizing: border-box;
     overflow: hidden;            /* o zoom do hover não vaza do card */
-    border-right: 1px solid #f8bbd0;
+    border-bottom: 1px solid #f8bbd0;
 }
 
 .foto-produto-full {
@@ -88,6 +91,27 @@ html, body {
 
 .foto-produto-full:hover {
     transform: scale(1.03);
+}
+
+/* Tablet (empilhado, tela larga): evita a foto gigante */
+@media (min-width: 576px) {
+    .produto-col-esquerda {
+        aspect-ratio: 4 / 3;
+        max-height: 480px;
+    }
+}
+
+/* Desktop (lado a lado): a coluna acompanha a altura do card */
+@media (min-width: 992px) {
+    .produto-col-esquerda {
+        flex: 1;
+        width: auto;
+        aspect-ratio: auto;
+        max-height: none;
+        min-height: 520px;
+        border-bottom: 0;
+        border-right: 1px solid #f8bbd0;
+    }
 }
 
 .sem-foto {
