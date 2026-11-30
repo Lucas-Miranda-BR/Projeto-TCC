@@ -56,7 +56,7 @@
 
                         <article class="sv-card sv-tom-vinho" data-indice="0">
                             <div class="sv-card-midia">
-                                <img src="{{ asset('image/mulher-cortando-o-cabelo-no-salao-de-beleza_23-2149167396.jpg') }}" alt="Corte de cabelo" draggable="false">
+                                <img src="{{ asset('image/corte.jpg') }}" alt="Corte de cabelo" draggable="false">
                             </div>
                             <span class="sv-card-numero">01</span>
                             <div class="sv-card-info">
