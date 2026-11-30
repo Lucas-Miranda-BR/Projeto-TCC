@@ -30,7 +30,7 @@
                 </div>
 
                 <div class="sv-banner-foto">
-                    <img src="{{ asset('image/servicos-banner.png') }}" alt="Cliente de costas mostrando o cabelo feito no salão">
+                    <img src="{{ asset('images/servicos-banner.png') }}" alt="Cliente de costas mostrando o cabelo feito no salão">
                 </div>
 
             </div>
@@ -56,7 +56,7 @@
 
                         <article class="sv-card sv-tom-vinho" data-indice="0">
                             <div class="sv-card-midia">
-                                <img src="{{ asset('image/corte.jpg') }}" alt="Corte de cabelo" draggable="false">
+                                <img src="{{ asset('images/corte.jpg') }}" alt="Corte de cabelo" draggable="false">
                             </div>
                             <span class="sv-card-numero">01</span>
                             <div class="sv-card-info">
@@ -81,7 +81,7 @@
 
                         <article class="sv-card sv-tom-rose" data-indice="1">
                             <div class="sv-card-midia">
-                                <img src="{{ asset('image/manicure.png') }}" alt="Manicure e pedicure" draggable="false">
+                                <img src="{{ asset('images/manicure.png') }}" alt="Manicure e pedicure" draggable="false">
                             </div>
                             <span class="sv-card-numero">02</span>
                             <div class="sv-card-info">
@@ -106,7 +106,7 @@
 
                         <article class="sv-card sv-tom-areia" data-indice="2">
                             <div class="sv-card-midia">
-                                <img src="{{ asset('image/depilacao.png') }}" alt="Depilação" draggable="false">
+                                <img src="{{ asset('images/depilacao.png') }}" alt="Depilação" draggable="false">
                             </div>
                             <span class="sv-card-numero">03</span>
                             <div class="sv-card-info">
@@ -131,7 +131,7 @@
 
                         <article class="sv-card sv-tom-vinho" data-indice="3">
                             <div class="sv-card-midia">
-                                <img src="{{ asset('image/limpeza_de_pele.webp') }}" alt="Limpeza de pele" draggable="false">
+                                <img src="{{ asset('images/limpeza_de_pele.webp') }}" alt="Limpeza de pele" draggable="false">
                             </div>
                             <span class="sv-card-numero">04</span>
                             <div class="sv-card-info">
@@ -156,7 +156,7 @@
 
                         <article class="sv-card sv-tom-rose" data-indice="4">
                             <div class="sv-card-midia">
-                                <img src="{{ asset('image/quimico_cabelo.png') }}" alt="Química no cabelo" draggable="false">
+                                <img src="{{ asset('images/quimico_cabelo.png') }}" alt="Química no cabelo" draggable="false">
                             </div>
                             <span class="sv-card-numero">05</span>
                             <div class="sv-card-info">
@@ -181,7 +181,7 @@
 
                         <article class="sv-card sv-tom-areia" data-indice="5">
                             <div class="sv-card-midia">
-                                <img src="{{ asset('image/massagem.png') }}" alt="Massagem" draggable="false">
+                                <img src="{{ asset('images/massagem.png') }}" alt="Massagem" draggable="false">
                             </div>
                             <span class="sv-card-numero">06</span>
                             <div class="sv-card-info">
