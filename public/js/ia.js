@@ -172,15 +172,23 @@ opcoes.forEach(function (opcao) {
 });
 
 /* --------------------------------------------------------
-   Seleção do visual / cor
+   Seleção opcional do visual / cor
+   (clicar na opção já selecionada desmarca e deixa em branco)
    -------------------------------------------------------- */
 if (listaCores) {
     listaCores.querySelectorAll('.option-color').forEach(function (cor) {
         cor.addEventListener('click', function () {
+            var jaSelecionada = cor.classList.contains('selected');
+
             listaCores.querySelectorAll('.option-color').forEach(function (c) {
                 c.classList.remove('selected');
                 c.setAttribute('aria-selected', 'false');
             });
+
+            if (jaSelecionada) {
+                if (selectCor) selectCor.value = '';
+                return;
+            }
 
             cor.classList.add('selected');
             cor.setAttribute('aria-selected', 'true');
@@ -203,15 +211,11 @@ if (formIa) {
             return;
         }
 
-        if (grupoCor && grupoCor.style.display !== 'none') {
-            var corSelecionada = listaCores
-                ? listaCores.querySelector('.option-color.selected')
-                : null;
-
-            if (!corSelecionada) {
-                alert('Por favor, selecione um visual antes de simular.');
-                return;
-            }
+        if (grupoCor && grupoCor.style.display !== 'none' && listaCores && selectCor) {
+            var corSelecionada = listaCores.querySelector('.option-color.selected');
+            selectCor.value = corSelecionada ? (corSelecionada.dataset.value || '') : '';
+        } else if (selectCor) {
+            selectCor.value = '';
         }
 
         var formData = new FormData(formIa);

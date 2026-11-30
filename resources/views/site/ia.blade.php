@@ -184,17 +184,6 @@
 
                         <div class="option-list" id="listaCores" role="listbox" aria-label="Selecione o visual">
 
-                            <button
-                                type="button"
-                                class="option-row option-color"
-                                role="option"
-                                aria-selected="false"
-                                data-value=""
-                            >
-                                <span class="option-name">Não altere</span>
-                                <i class="bi bi-chevron-right"></i>
-                            </button>
-
                             @foreach ($cores as $cor)
                                 <button
                                     type="button"
@@ -202,6 +191,7 @@
                                     role="option"
                                     aria-selected="false"
                                     data-value="{{ $cor->cor_id }}"
+                                    title="Opcional: clique novamente para desmarcar"
                                 >
                                     <span class="option-name">{{ $cor->nome }}</span>
                                     <i class="bi bi-chevron-right"></i>
