@@ -1,8 +1,12 @@
 @php
-    $quantidadeCarrinho = array_sum(session('carrinho', []));
+    $quantidadeCarrinho = $quantidadeCarrinho ?? array_sum(session('carrinho', []));
 @endphp
 
-<header class="client-navbar">
+{{--
+    Navbar unificada: mantém os estilos globais (.client-*) e adapta
+    automaticamente os links e ações para visitante, cliente ou administrador.
+--}}
+<header class="client-navbar admin-navbar">
 
     <a href="{{ route('home') }}" class="client-brand">
         <img
@@ -49,21 +53,21 @@
             </span>
         </a>
 
-                <a href="{{ route('agendamento.agendar') }}">Agendamentos</a>
+        <a href="{{ route('agendamento.agendar') }}">Agendamentos</a>
 
-                <a href="{{ route('cliente.notificacoes') }}">
-                    Notificações
+        <a href="{{ route('cliente.notificacoes') }}">
+            Notificações
 
-                    <span class="nav-icon">
-                        <i class="bi bi-bell"></i>
+            <span class="nav-icon">
+                <i class="bi bi-bell"></i>
 
-                        @if(($quantidadeNotificacoes ?? 0) > 0)
-                            <span class="nav-badge">
-                                {{ $quantidadeNotificacoes > 9 ? '9+' : $quantidadeNotificacoes }}
-                            </span>
-                        @endif
+                @if(($quantidadeNotificacoes ?? 0) > 0)
+                    <span class="nav-badge">
+                        {{ $quantidadeNotificacoes > 9 ? '9+' : $quantidadeNotificacoes }}
                     </span>
-                </a>
+                @endif
+            </span>
+        </a>
 
     </nav>
 
@@ -76,11 +80,11 @@
                 class="client-profile"
             >
                 <span class="client-avatar-initials">
-                    {{ auth()->user()->iniciais }}
+                    {{ auth()->user()->iniciais ?? 'SN' }}
                 </span>
 
                 <span class="client-profile-info">
-                    <strong>{{ auth()->user()->nome }}</strong>
+                    <strong>{{ auth()->user()->nome ?? 'Sandra Nerys' }}</strong>
                     <small>{{ auth()->user()->is_admin ? 'Administrador' : 'Cliente' }}</small>
                 </span>
             </a>

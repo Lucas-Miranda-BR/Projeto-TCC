@@ -1,8 +1,20 @@
+@php
+    $quantidadeCarrinho = $quantidadeCarrinho ?? array_sum(session('carrinho', []));
+@endphp
+
 {{--
-    Navbar do admin: mesmo tamanho e estilo da navbar do público
-    (classes client-* vêm do global.css, o mesmo arquivo usado pelo site).
+    Navbar unificada: mantém os estilos globais (.client-*) e adapta
+    automaticamente os links e ações para visitante, cliente ou administrador.
 --}}
-<header class="admin-navbar">
+<header class="client-navbar admin-navbar">
+
+    <a href="{{ route('home') }}" class="client-brand">
+        <img
+            src="{{ asset('images/logo.png') }}"
+            alt="Salão Sempre Diva"
+            class="client-brand-image"
+        >
+    </a>
 
     <nav class="client-top-menu">
 
@@ -40,40 +52,58 @@
                 </svg>
             </span>
         </a>
-    </nav>
 
-    <a href="{{ route('agendamento.agendar') }}">Agendamentos</a>
+        <a href="{{ route('agendamento.agendar') }}">Agendamentos</a>
 
-                <a href="{{ route('cliente.notificacoes') }}">
-                    Notificações
+        <a href="{{ route('cliente.notificacoes') }}">
+            Notificações
 
-                    <span class="nav-icon">
-                        <i class="bi bi-bell"></i>
+            <span class="nav-icon">
+                <i class="bi bi-bell"></i>
 
-                        @if(($quantidadeNotificacoes ?? 0) > 0)
-                            <span class="nav-badge">
-                                {{ $quantidadeNotificacoes > 9 ? '9+' : $quantidadeNotificacoes }}
-                            </span>
-                        @endif
+                @if(($quantidadeNotificacoes ?? 0) > 0)
+                    <span class="nav-badge">
+                        {{ $quantidadeNotificacoes > 9 ? '9+' : $quantidadeNotificacoes }}
                     </span>
-                </a>
+                @endif
+            </span>
+        </a>
+
+    </nav>
 
     <div class="client-user-area">
 
-        <a href="{{ route('admin.dashboard') }}" class="client-profile">
-            <span class="client-avatar-initials">
-                {{ auth()->user()->iniciais ?? 'SN' }}
-            </span>
+        @auth
 
-            <span class="client-profile-info">
-                <strong>{{ auth()->user()->nome ?? 'Sandra Nerys' }}</strong>
-                <small>Administrador</small>
-            </span>
-        </a>
+            <a
+                href="{{ auth()->user()->is_admin ? route('admin.dashboard') : route('cliente.perfil') }}"
+                class="client-profile"
+            >
+                <span class="client-avatar-initials">
+                    {{ auth()->user()->iniciais ?? 'SN' }}
+                </span>
 
-        <a href="{{ route('cliente.logout') }}" class="client-icon-btn" title="Sair">
-            <i class="bi bi-box-arrow-right"></i>
-        </a>
+                <span class="client-profile-info">
+                    <strong>{{ auth()->user()->nome ?? 'Sandra Nerys' }}</strong>
+                    <small>{{ auth()->user()->is_admin ? 'Administrador' : 'Cliente' }}</small>
+                </span>
+            </a>
+
+            @if(!auth()->user()->is_admin)
+                <a href="{{ route('cliente.perfil.editar') }}" class="client-icon-btn" title="Editar perfil">
+                    <i class="bi bi-gear"></i>
+                </a>
+            @endif
+
+            <a href="{{ route('cliente.logout') }}" class="client-icon-btn" title="Sair">
+                <i class="bi bi-box-arrow-right"></i>
+            </a>
+
+        @else
+
+            <a href="{{ route('cliente.login') }}" class="client-login">Entrar</a>
+
+        @endauth
 
     </div>
 
