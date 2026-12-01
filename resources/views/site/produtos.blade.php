@@ -119,7 +119,7 @@
                 <label for="marca">Marca</label>
                 <select name="marca" id="marca" class="filtro-select">
                     <option value="">Todas</option>
-                    @foreach ($marcas as$marca)
+                    @foreach ($marcas as $marca)
                         <option value="{{ $marca->marca_id }}" {{ request('marca') == $marca->marca_id ? 'selected' : '' }}>
                             {{ $marca->nome }}
                         </option>
@@ -182,24 +182,24 @@
                             </a>
 
                             <p class="produto-descricao">
-                                @if ($produto->categorias){{$produto->categorias->nome }}@endif
-                                @if ($produto->categorias &&$produto->marcas) · @endif
-                                @if ($produto->marcas){{$produto->marcas->nome }}@endif
+                                @if ($produto->categorias){{ $produto->categorias->nome }}@endif
+                                @if ($produto->categorias && $produto->marcas) · @endif
+                                @if ($produto->marcas){{ $produto->marcas->nome }}@endif
                             </p>
 
                             <div class="produto-bottom">
                                 <div class="produto-preco">
                                     <div class="produto-preco-linha">
                                         @if($produto->desconto_ativo)
-                                            <strong>R${{ number_format($produto->preco_final, 2, ',', '.') }}</strong>
+                                            <strong>R$ {{ number_format($produto->preco_final, 2, ',', '.') }}</strong>
                                         @else
-                                            <strong>R${{ number_format($produto->preco, 2, ',', '.') }}</strong>
+                                            <strong>R$ {{ number_format($produto->preco, 2, ',', '.') }}</strong>
                                         @endif
                                         <span class="produto-estoque">{{ $produto->estoque >= 1 ? 'Em estoque' : 'Esgotado' }}</span>
                                     </div>
                                     @if($produto->desconto_ativo)
                                         <div class="produto-preco-extra">
-                                            <small class="produto-preco-antigo">R${{ number_format($produto->preco, 2, ',', '.') }}</small>
+                                            <small class="produto-preco-antigo">R$ {{ number_format($produto->preco, 2, ',', '.') }}</small>
                                             @if($produto->desconto_ativo->quando_terminar)
                                                 <small class="produto-preco-termina">até {{ \Carbon\Carbon::parse($produto->desconto_ativo->quando_terminar)->format('d/m') }}</small>
                                             @endif
@@ -238,7 +238,7 @@
             @if ($produtos->hasPages())
                 <div class="paginacao-container">
                     <div class="paginacao-info">
-                        Página <strong>{{ $produtos->currentPage() }}</strong> de <strong>{{$produtos->lastPage() }}</strong>
+                        Página <strong>{{ $produtos->currentPage() }}</strong> de <strong>{{ $produtos->lastPage() }}</strong>
                     </div>
 
                     <nav class="paginacao">
@@ -249,11 +249,12 @@
                         @endif
 
                         @php
-                            $inicio = max(1, $produtos->currentPage() - 2);$fim = min($produtos->lastPage(),$produtos->currentPage() + 2);
+                            $inicio = max(1, $produtos->currentPage() - 2);
+                            $fim = min($produtos->lastPage(), $produtos->currentPage() + 2);
                         @endphp
 
                         @for ($pagina = $inicio; $pagina <= $fim; $pagina++)
-                            @if ($pagina ==$produtos->currentPage())
+                            @if ($pagina == $produtos->currentPage())
                                 <span class="pagina-numero pagina-ativa">{{ $pagina }}</span>
                             @else
                                 <a href="{{ $produtos->url($pagina) }}" class="pagina-numero">{{ $pagina }}</a>
