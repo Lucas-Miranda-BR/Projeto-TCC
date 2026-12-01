@@ -103,7 +103,7 @@
                 </div>
             </div>
 
-            <div class="filtro-grupo select">
+            <div class="filtro-grupo">
                 <label for="categoria">Categoria</label>
                 <select name="categoria" id="categoria">
                     <option value="">Todas</option>
@@ -115,7 +115,7 @@
                 </select>
             </div>
 
-            <div class="filtro-grupo select">
+            <div class="filtro-grupo">
                 <label for="marca">Marca</label>
                 <select name="marca" id="marca">
                     <option value="">Todas</option>
