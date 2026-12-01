@@ -361,9 +361,13 @@
 .campo-pesquisa i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--sd-vinho); pointer-events: none; }
 .sd-pagina .campo-pesquisa input { min-height: 42px; padding-left: 40px !important; font-size: .94rem; border-radius: 12px !important; background: var(--sd-fundo); }
 
-sd-pagina .filtro-grupo select {
+.filtro-grupo select {
     width: 100%;
     min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 0 38px 0 14px;
     font: 400 .94rem var(--sd-texto);
     color: var(--sd-tinta);
@@ -381,7 +385,7 @@ sd-pagina .filtro-grupo select {
     transition: border-color .2s, box-shadow .2s, background-color .2s;
 }
 
-.sd-pagina .filtro-grupo select:hover {
+.filtro-grupo select:hover {
     border-color: var(--sd-rosa-3);
 }
 
