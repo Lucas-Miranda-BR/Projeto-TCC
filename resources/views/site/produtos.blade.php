@@ -107,7 +107,7 @@
                 <label for="categoria">Categoria</label>
                 <select name="categoria" id="categoria" class="filtro-select">
                     <option value="">Todas</option>
-                    @foreach ($categorias as$categoria)
+                    @foreach ($categorias as $categoria)
                         <option value="{{ $categoria->categoria_id }}" {{ request('categoria') == $categoria->categoria_id ? 'selected' : '' }}>
                             {{ $categoria->nome }}
                         </option>
@@ -154,7 +154,7 @@
 
         @if ($produtos->count() > 0)
             <div class="produtos-grid">
-                @foreach ($produtos as$produto)
+                @foreach ($produtos as $produto)
                     @php
                         $arquivoFoto = !empty($produto->foto)
                             ? preg_replace('#^/?(images/produtos/|produtos/)#', '', trim($produto->foto))
