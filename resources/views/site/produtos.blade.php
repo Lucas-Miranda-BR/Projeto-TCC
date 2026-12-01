@@ -304,4 +304,8 @@
 <script src="{{ asset('js/produtos.js') }}"></script>
 @endpush
 
+@push('scripts')
+<script src="{{ asset('js/dropdown-filtros.js') }}"></script>
+@endpush
+
 @endsection
