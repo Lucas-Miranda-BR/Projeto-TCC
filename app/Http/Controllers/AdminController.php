@@ -112,19 +112,6 @@ class AdminController extends Controller
         );
     }
 
-
-    public function indexCliente()
-    {
-        return view(
-            'cliente.read',
-            [
-                'clientes' =>
-                    ClienteModel::all()
-            ]
-        );
-    }
-
-
     public function viewAgendamentos()
     {
         $agendamentos =

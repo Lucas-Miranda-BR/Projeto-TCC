@@ -331,46 +331,6 @@
 
                         </div>
 
-
-                        <div class="form-row form-row-imagem">
-
-                            <div class="form-group">
-
-                                <label for="imagem">
-                                    <i class="bi bi-image"></i>
-                                    Imagem do procedimento
-                                </label>
-
-                                <input
-                                    type="file"
-                                    name="imagem"
-                                    id="imagem"
-                                    accept="image/jpeg,image/png,image/webp"
-                                    onchange="previewImagem(event, 'preview-procedimento')"
-                                >
-
-                                <small class="form-ajuda">
-                                    Opcional. JPG, PNG ou WEBP. Você também pode arrastar a imagem para esta página.
-                                </small>
-
-                                <img
-                                    id="preview-procedimento"
-                                    class="preview-imagem"
-                                    src="#"
-                                    alt="Pré-visualização da imagem"
-                                    style="display: none;"
-                                >
-
-                                @error('imagem')
-                                    <small class="form-error">
-                                        {{ $message }}
-                                    </small>
-                                @enderror
-
-                            </div>
-
-                        </div>
-
                         <div class="procedimento-form-footer">
 
                             <button
@@ -889,10 +849,6 @@
 
 <script
     src="{{ asset('js/admin/procedimento.js') }}"
-></script>
-
-<script
-    src="{{ asset('js/admin/drop-imagem.js') }}"
 ></script>
 
 @endpush
