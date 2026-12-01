@@ -104,27 +104,37 @@
             </div>
 
             <div class="filtro-grupo">
-                <label for="categoria">Categoria</label>
-                <select name="categoria" id="categoria" class="filtro-select">
-                    <option value="">Todas</option>
-                    @foreach ($categorias as $categoria)
-                        <option value="{{ $categoria->categoria_id }}" {{ request('categoria') == $categoria->categoria_id ? 'selected' : '' }}>
-                            {{ $categoria->nome }}
-                        </option>
-                    @endforeach
-                </select>
+                <span class="filtro-rotulo" id="categoria-label">Categoria</span>
+                <input type="hidden" name="categoria" value="{{ request('categoria') }}">
+                <div class="dropdown-custom" data-dropdown>
+                    <button type="button" class="dropdown-trigger" aria-labelledby="categoria-label" aria-haspopup="listbox" aria-expanded="false">
+                        <span class="dropdown-valor">{{ $categorias->firstWhere('categoria_id', request('categoria'))?->nome ?? 'Todas' }}</span>
+                        <svg class="dropdown-seta" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+                    </button>
+                    <div class="dropdown-opcoes" role="listbox" aria-labelledby="categoria-label">
+                        <button type="button" class="dropdown-opcao {{ !request('categoria') ? 'selecionada' : '' }}" role="option" aria-selected="{{ !request('categoria') ? 'true' : 'false' }}" data-value="">Todas</button>
+                        @foreach ($categorias as $item)
+                            <button type="button" class="dropdown-opcao {{ request('categoria') == $item->categoria_id ? 'selecionada' : '' }}" role="option" aria-selected="{{ request('categoria') == $item->categoria_id ? 'true' : 'false' }}" data-value="{{ $item->categoria_id }}">{{ $item->nome }}</button>
+                        @endforeach
+                    </div>
+                </div>
             </div>
 
             <div class="filtro-grupo">
-                <label for="marca">Marca</label>
-                <select name="marca" id="marca" class="filtro-select">
-                    <option value="">Todas</option>
-                    @foreach ($marcas as $marca)
-                        <option value="{{ $marca->marca_id }}" {{ request('marca') == $marca->marca_id ? 'selected' : '' }}>
-                            {{ $marca->nome }}
-                        </option>
-                    @endforeach
-                </select>
+                <span class="filtro-rotulo" id="marca-label">Marca</span>
+                <input type="hidden" name="marca" value="{{ request('marca') }}">
+                <div class="dropdown-custom" data-dropdown>
+                    <button type="button" class="dropdown-trigger" aria-labelledby="marca-label" aria-haspopup="listbox" aria-expanded="false">
+                        <span class="dropdown-valor">{{ $marcas->firstWhere('marca_id', request('marca'))?->nome ?? 'Todas' }}</span>
+                        <svg class="dropdown-seta" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+                    </button>
+                    <div class="dropdown-opcoes" role="listbox" aria-labelledby="marca-label">
+                        <button type="button" class="dropdown-opcao {{ !request('marca') ? 'selecionada' : '' }}" role="option" aria-selected="{{ !request('marca') ? 'true' : 'false' }}" data-value="">Todas</button>
+                        @foreach ($marcas as $item)
+                            <button type="button" class="dropdown-opcao {{ request('marca') == $item->marca_id ? 'selecionada' : '' }}" role="option" aria-selected="{{ request('marca') == $item->marca_id ? 'true' : 'false' }}" data-value="{{ $item->marca_id }}">{{ $item->nome }}</button>
+                        @endforeach
+                    </div>
+                </div>
             </div>
 
             <button type="submit" class="btn-filtrar">
