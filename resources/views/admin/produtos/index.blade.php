@@ -110,12 +110,12 @@
 
                                     <div class="form-group">
                                         <label for="nome">Nome do produto</label>
-                                        <input type="text" name="nome" id="nome" value="{{ old('nome') }}" placeholder="Ex: Shampoo Hidratante" required>
+                                        <input type="text" name="nome" id="nome" value="{{ old('nome') }}" placeholder="Ex: Shampoo Hidratante" autocomplete="off" required>
                                     </div>
 
                                     <div class="form-group">
                                         <label for="descricao">Descrição</label>
-                                        <textarea name="descricao" id="descricao" rows="3" placeholder="Descrição detalhada do produto">{{ old('descricao') }}</textarea>
+                                        <textarea name="descricao" id="descricao" rows="3" placeholder="Descrição detalhada do produto" autocomplete="off">{{ old('descricao') }}</textarea>
                                     </div>
 
                                     <div class="form-row">
@@ -279,7 +279,7 @@
                                     <form action="{{ route('admin.categorias.store') }}" method="POST">
                                         @csrf
                                         <label for="categoria_nome">Nova categoria</label>
-                                        <input type="text" name="nome" id="categoria_nome" placeholder="Nome da categoria" required>
+                                        <input type="text" name="nome" id="categoria_nome" placeholder="Nome da categoria" autocomplete="off" required>
                                         <button type="submit">Adicionar</button>
                                     </form>
                                 </div>
@@ -322,7 +322,7 @@
                                     <form action="{{ route('admin.marcas.store') }}" method="POST">
                                         @csrf
                                         <label for="marca_nome">Nova marca</label>
-                                        <input type="text" name="nome" id="marca_nome" placeholder="Nome da marca" required>
+                                        <input type="text" name="nome" id="marca_nome" placeholder="Nome da marca" autocomplete="off" required>
                                         <button type="submit">Adicionar</button>
                                     </form>
                                 </div>

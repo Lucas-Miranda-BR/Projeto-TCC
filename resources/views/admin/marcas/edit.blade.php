@@ -39,7 +39,7 @@
 
                     <div class="adm-campo">
                         <label for="nome">Nome</label>
-                        <input type="text" name="nome" id="nome" value="{{ old('nome', $marca->nome) }}" required>
+                        <input type="text" name="nome" id="nome" value="{{ old('nome', $marca->nome) }}" autocomplete="off" required>
                     </div>
 
                     <div class="adm-acoes">

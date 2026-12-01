@@ -65,8 +65,8 @@
                         <label for="nome">Nome da cor</label>
                         <label for="estoque">Estoque inicial</label>
 
-                        <input type="text" name="nome" id="nome" value="{{ old('nome') }}" placeholder="Ex: Rosa" required>
-                        <input type="number" name="estoque" id="estoque" value="{{ old('estoque') }}" placeholder="Ex: 1" required>
+                        <input type="text" name="nome" id="nome" value="{{ old('nome') }}" placeholder="Ex: Rosa" autocomplete="off" required>
+                        <input type="number" name="estoque" id="estoque" value="{{ old('estoque') }}" placeholder="Ex: 1" autocomplete="off" required>
                     </div>
 
                     <button type="submit" class="btn-salvar">Cadastrar cor</button>

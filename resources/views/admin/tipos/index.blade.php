@@ -108,6 +108,7 @@
                             value="{{ old('nome') }}"
                             placeholder="Ex: Corte"
                             required
+                            autocomplete="off"
                         >
 
                         <label for="is_colorivel">

@@ -72,6 +72,7 @@
                     $procedimento->nome
                 ) }}"
                 required
+                autocomplete="off"
             >
 
         </div>
@@ -87,10 +88,12 @@
                 name="descricao"
                 id="descricao"
                 required
+                autocomplete="off"
             >{{ old(
                 'descricao',
                 $procedimento->descricao
-            ) }}</textarea>
+            ) }}
+            </textarea>
 
         </div>
 

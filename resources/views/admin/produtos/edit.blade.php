@@ -45,7 +45,7 @@
 
                     <div class="form-group">
                         <label>Nome</label>
-                        <input type="text" name="nome" value="{{ old('nome', $produto->nome) }}" required>
+                        <input type="text" name="nome" value="{{ old('nome', $produto->nome) }}" autocomplete="off" required>
                     </div>
 
                     <div class="form-group">

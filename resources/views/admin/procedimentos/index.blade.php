@@ -238,6 +238,7 @@
                                     placeholder="Ex: Corte feminino"
                                     maxlength="255"
                                     required
+                                    autocomplete="off"
                                 >
 
 
@@ -273,6 +274,7 @@
                                     id="descricao"
                                     placeholder="Descreva o procedimento e os principais detalhes"
                                     required
+                                    autocomplete="off"
                                 >{{ old('descricao') }}</textarea>
 
 
@@ -403,6 +405,7 @@
                                     id="tipo_nome"
                                     placeholder="Ex: Cabelo"
                                     required
+                                    autocomplete="off"
                                 >
 
                             </div>
@@ -497,6 +500,7 @@
                                     id="cor_nome"
                                     placeholder="Ex: Loiro"
                                     required
+                                    autocomplete="off"
                                 >
 
                             </div>

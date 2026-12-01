@@ -55,12 +55,12 @@
 
                     <div class="adm-campo">
                         <label for="titulo">Título da notificação</label>
-                        <input type="text" name="titulo" id="titulo" value="{{ old('titulo', $template->titulo) }}" required>
+                        <input type="text" name="titulo" id="titulo" autocomplete="off" value="{{ old('titulo', $template->titulo) }}" required>
                     </div>
 
                     <div class="adm-campo">
                         <label for="conteudo">Conteúdo da mensagem</label>
-                        <textarea name="conteudo" id="conteudo" rows="6" required>{{ old('conteudo', $template->conteudo) }}</textarea>
+                        <textarea name="conteudo" id="conteudo" rows="6" autocomplete="off" required>{{ old('conteudo', $template->conteudo) }}</textarea>
                     </div>
 
                     <div class="adm-acoes">

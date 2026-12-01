@@ -58,7 +58,7 @@
 
                     <div class="tipo-campo">
                         <label for="nome">Nome</label>
-                        <input type="text" name="nome" id="nome" value="{{ old('nome', $tipo->nome) }}" required>
+                        <input type="text" name="nome" id="nome" autocomplete="off" value="{{ old('nome', $tipo->nome) }}" required>
                     </div>
 
                     <div class="tipo-campo">

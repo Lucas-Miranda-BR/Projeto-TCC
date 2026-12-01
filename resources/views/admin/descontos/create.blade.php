@@ -162,6 +162,7 @@
                                 value="{{ old('nome') }}"
                                 placeholder="Ex.: Black Friday"
                                 required
+                                autocomplete="off"
                             >
 
                         </div>

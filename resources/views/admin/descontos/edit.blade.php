@@ -268,6 +268,7 @@
                                         $desconto->nome
                                     ) }}"
                                     required
+                                    autocomplete="off"
                                 >
 
                             @endif

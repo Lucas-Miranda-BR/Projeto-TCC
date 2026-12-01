@@ -128,7 +128,7 @@
                             name="nome"
                             value="{{ old('nome') }}"
                             required
-                            autocomplete="given-name"
+                            autocomplete="off"
                         >
 
                     </div>
@@ -146,7 +146,7 @@
                             name="sobrenome"
                             value="{{ old('sobrenome') }}"
                             required
-                            autocomplete="family-name"
+                            autocomplete="off"
                         >
 
                     </div>
@@ -190,7 +190,7 @@
                             name="data_nascimento"
                             value="{{ old('data_nascimento') }}"
                             required
-                            autocomplete="bday"
+                            autocomplete="off"
                         >
 
                     </div>
@@ -211,7 +211,7 @@
                             id="email"
                             name="email"
                             value="{{ old('email') }}"
-                            autocomplete="email"
+                            autocomplete="off"
                             placeholder="Opcional se preencher o telefone"
                         >
 
@@ -233,7 +233,7 @@
                             maxlength="11"
                             minlength="11"
                             inputmode="numeric"
-                            autocomplete="tel"
+                            autocomplete="off"
                             placeholder="Opcional se preencher o e-mail"
                         >
 
@@ -255,7 +255,7 @@
                             id="senha"
                             name="senha"
                             required
-                            autocomplete="new-password"
+                            autocomplete="off"
                         >
 
                     </div>

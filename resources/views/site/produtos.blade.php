@@ -99,7 +99,7 @@
                 <label for="busca">Pesquisar</label>
                 <div class="campo-pesquisa">
                     <i class="bi bi-search"></i>
-                    <input type="text" name="busca" id="busca" value="{{ request('busca') }}" placeholder="Buscar produto...">
+                    <input type="text" name="busca" id="busca" value="{{ request('busca') }}" placeholder="Buscar produto..." autocomplete="off">
                 </div>
             </div>
 

@@ -51,7 +51,7 @@
 
                     <div class="adm-campo">
                         <label for="nome">Nome</label>
-                        <input type="text" name="nome" id="nome" value="{{ old('nome', $cor->nome) }}" required>
+                        <input type="text" name="nome" id="nome" value="{{ old('nome', $cor->nome) }}" autocomplete="off" required>
                     </div>
 
                     <div class="adm-campo">
