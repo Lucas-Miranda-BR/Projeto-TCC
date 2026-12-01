@@ -103,38 +103,28 @@
                 </div>
             </div>
 
-            <div class="filtro-grupo filtro-dropdown">
-                <label id="categoria-label">Categoria</label>
-                <input type="hidden" name="categoria" id="categoria" value="{{ request('categoria') }}">
-                <div class="dropdown-custom" data-dropdown>
-                    <button type="button" class="dropdown-trigger" aria-labelledby="categoria-label" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dropdown-valor">{{ $categorias->firstWhere('categoria_id', request('categoria'))?->nome ?? 'Todas' }}</span>
-                        <i class="bi bi-chevron-down dropdown-seta" aria-hidden="true"></i>
-                    </button>
-                    <div class="dropdown-opcoes" role="listbox" aria-label="Categoria">
-                        <button type="button" class="dropdown-opcao {{ !request('categoria') ? 'selecionada' : '' }}" role="option" aria-selected="{{ !request('categoria') ? 'true' : 'false' }}" data-value="">Todas</button>
-                        @foreach ($categorias as $categoria)
-                            <button type="button" class="dropdown-opcao {{ request('categoria') == $categoria->categoria_id ? 'selecionada' : '' }}" role="option" aria-selected="{{ request('categoria') == $categoria->categoria_id ? 'true' : 'false' }}" data-value="{{ $categoria->categoria_id }}">{{ $categoria->nome }}</button>
-                        @endforeach
-                    </div>
-                </div>
+            <div class="filtro-grupo">
+                <label for="categoria">Categoria</label>
+                <select name="categoria" id="categoria" class="filtro-select">
+                    <option value="">Todas</option>
+                    @foreach ($categorias as$categoria)
+                        <option value="{{ $categoria->categoria_id }}" {{ request('categoria') == $categoria->categoria_id ? 'selected' : '' }}>
+                            {{ $categoria->nome }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
-            <div class="filtro-grupo filtro-dropdown">
-                <label id="marca-label">Marca</label>
-                <input type="hidden" name="marca" id="marca" value="{{ request('marca') }}">
-                <div class="dropdown-custom" data-dropdown>
-                    <button type="button" class="dropdown-trigger" aria-labelledby="marca-label" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dropdown-valor">{{ $marcas->firstWhere('marca_id', request('marca'))?->nome ?? 'Todas' }}</span>
-                        <i class="bi bi-chevron-down dropdown-seta" aria-hidden="true"></i>
-                    </button>
-                    <div class="dropdown-opcoes" role="listbox" aria-label="Marca">
-                        <button type="button" class="dropdown-opcao {{ !request('marca') ? 'selecionada' : '' }}" role="option" aria-selected="{{ !request('marca') ? 'true' : 'false' }}" data-value="">Todas</button>
-                        @foreach ($marcas as $marca)
-                            <button type="button" class="dropdown-opcao {{ request('marca') == $marca->marca_id ? 'selecionada' : '' }}" role="option" aria-selected="{{ request('marca') == $marca->marca_id ? 'true' : 'false' }}" data-value="{{ $marca->marca_id }}">{{ $marca->nome }}</button>
-                        @endforeach
-                    </div>
-                </div>
+            <div class="filtro-grupo">
+                <label for="marca">Marca</label>
+                <select name="marca" id="marca" class="filtro-select">
+                    <option value="">Todas</option>
+                    @foreach ($marcas as$marca)
+                        <option value="{{ $marca->marca_id }}" {{ request('marca') == $marca->marca_id ? 'selected' : '' }}>
+                            {{ $marca->nome }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
             <button type="submit" class="btn-filtrar">
@@ -164,7 +154,7 @@
 
         @if ($produtos->count() > 0)
             <div class="produtos-grid">
-                @foreach ($produtos as $produto)
+                @foreach ($produtos as$produto)
                     @php
                         $arquivoFoto = !empty($produto->foto)
                             ? preg_replace('#^/?(images/produtos/|produtos/)#', '', trim($produto->foto))
@@ -192,24 +182,24 @@
                             </a>
 
                             <p class="produto-descricao">
-                                @if ($produto->categorias){{ $produto->categorias->nome }}@endif
-                                @if ($produto->categorias && $produto->marcas) · @endif
-                                @if ($produto->marcas){{ $produto->marcas->nome }}@endif
+                                @if ($produto->categorias){{$produto->categorias->nome }}@endif
+                                @if ($produto->categorias &&$produto->marcas) · @endif
+                                @if ($produto->marcas){{$produto->marcas->nome }}@endif
                             </p>
 
                             <div class="produto-bottom">
                                 <div class="produto-preco">
                                     <div class="produto-preco-linha">
                                         @if($produto->desconto_ativo)
-                                            <strong>R$ {{ number_format($produto->preco_final, 2, ',', '.') }}</strong>
+                                            <strong>R${{ number_format($produto->preco_final, 2, ',', '.') }}</strong>
                                         @else
-                                            <strong>R$ {{ number_format($produto->preco, 2, ',', '.') }}</strong>
+                                            <strong>R${{ number_format($produto->preco, 2, ',', '.') }}</strong>
                                         @endif
                                         <span class="produto-estoque">{{ $produto->estoque >= 1 ? 'Em estoque' : 'Esgotado' }}</span>
                                     </div>
                                     @if($produto->desconto_ativo)
                                         <div class="produto-preco-extra">
-                                            <small class="produto-preco-antigo">R$ {{ number_format($produto->preco, 2, ',', '.') }}</small>
+                                            <small class="produto-preco-antigo">R${{ number_format($produto->preco, 2, ',', '.') }}</small>
                                             @if($produto->desconto_ativo->quando_terminar)
                                                 <small class="produto-preco-termina">até {{ \Carbon\Carbon::parse($produto->desconto_ativo->quando_terminar)->format('d/m') }}</small>
                                             @endif
@@ -248,7 +238,7 @@
             @if ($produtos->hasPages())
                 <div class="paginacao-container">
                     <div class="paginacao-info">
-                        Página <strong>{{ $produtos->currentPage() }}</strong> de <strong>{{ $produtos->lastPage() }}</strong>
+                        Página <strong>{{ $produtos->currentPage() }}</strong> de <strong>{{$produtos->lastPage() }}</strong>
                     </div>
 
                     <nav class="paginacao">
@@ -259,12 +249,11 @@
                         @endif
 
                         @php
-                            $inicio = max(1, $produtos->currentPage() - 2);
-                            $fim = min($produtos->lastPage(), $produtos->currentPage() + 2);
+                            $inicio = max(1, $produtos->currentPage() - 2);$fim = min($produtos->lastPage(),$produtos->currentPage() + 2);
                         @endphp
 
                         @for ($pagina = $inicio; $pagina <= $fim; $pagina++)
-                            @if ($pagina == $produtos->currentPage())
+                            @if ($pagina ==$produtos->currentPage())
                                 <span class="pagina-numero pagina-ativa">{{ $pagina }}</span>
                             @else
                                 <a href="{{ $produtos->url($pagina) }}" class="pagina-numero">{{ $pagina }}</a>
