@@ -103,38 +103,28 @@
                 </div>
             </div>
 
-            <div class="filtro-grupo filtro-dropdown">
-                <label id="categoria-label">Categoria</label>
-                <input type="hidden" name="categoria" id="categoria" value="{{ request('categoria') }}">
-                <div class="dropdown-custom" data-dropdown>
-                    <button type="button" class="dropdown-trigger" aria-labelledby="categoria-label" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dropdown-valor">{{ $categorias->firstWhere('categoria_id', request('categoria'))?->nome ?? 'Todas' }}</span>
-                        <i class="bi bi-chevron-down dropdown-seta" aria-hidden="true"></i>
-                    </button>
-                    <div class="dropdown-opcoes" role="listbox" aria-label="Categoria">
-                        <button type="button" class="dropdown-opcao {{ !request('categoria') ? 'selecionada' : '' }}" role="option" aria-selected="{{ !request('categoria') ? 'true' : 'false' }}" data-value="">Todas</button>
-                        @foreach ($categorias as $categoria)
-                            <button type="button" class="dropdown-opcao {{ request('categoria') == $categoria->categoria_id ? 'selecionada' : '' }}" role="option" aria-selected="{{ request('categoria') == $categoria->categoria_id ? 'true' : 'false' }}" data-value="{{ $categoria->categoria_id }}">{{ $categoria->nome }}</button>
-                        @endforeach
-                    </div>
-                </div>
+            <div class="filtro-grupo">
+                <label for="categoria">Categoria</label>
+                <select name="categoria" id="categoria">
+                    <option value="">Todas</option>
+                    @foreach ($categorias as $categoria)
+                        <option value="{{ $categoria->categoria_id }}" {{ request('categoria') == $categoria->categoria_id ? 'selected' : '' }}>
+                            {{ $categoria->nome }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
-            <div class="filtro-grupo filtro-dropdown">
-                <label id="marca-label">Marca</label>
-                <input type="hidden" name="marca" id="marca" value="{{ request('marca') }}">
-                <div class="dropdown-custom" data-dropdown>
-                    <button type="button" class="dropdown-trigger" aria-labelledby="marca-label" aria-haspopup="listbox" aria-expanded="false">
-                        <span class="dropdown-valor">{{ $marcas->firstWhere('marca_id', request('marca'))?->nome ?? 'Todas' }}</span>
-                        <i class="bi bi-chevron-down dropdown-seta" aria-hidden="true"></i>
-                    </button>
-                    <div class="dropdown-opcoes" role="listbox" aria-label="Marca">
-                        <button type="button" class="dropdown-opcao {{ !request('marca') ? 'selecionada' : '' }}" role="option" aria-selected="{{ !request('marca') ? 'true' : 'false' }}" data-value="">Todas</button>
-                        @foreach ($marcas as $marca)
-                            <button type="button" class="dropdown-opcao {{ request('marca') == $marca->marca_id ? 'selecionada' : '' }}" role="option" aria-selected="{{ request('marca') == $marca->marca_id ? 'true' : 'false' }}" data-value="{{ $marca->marca_id }}">{{ $marca->nome }}</button>
-                        @endforeach
-                    </div>
-                </div>
+            <div class="filtro-grupo">
+                <label for="marca">Marca</label>
+                <select name="marca" id="marca">
+                    <option value="">Todas</option>
+                    @foreach ($marcas as $marca)
+                        <option value="{{ $marca->marca_id }}" {{ request('marca') == $marca->marca_id ? 'selected' : '' }}>
+                            {{ $marca->nome }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
             <button type="submit" class="btn-filtrar">
