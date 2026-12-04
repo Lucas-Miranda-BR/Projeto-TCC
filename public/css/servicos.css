@@ -321,3 +321,39 @@
     .sv-card, .sv-card-midia img, .sv-tom-circulo, .sv-tom-circulo img, .sv-ponto { transition: none; }
     .sv-banner-texto > *, .sv-banner-foto img { animation: none; }
 }
+/* =========================================================
+   AJUSTES DE RESPONSIVIDADE (somente estilo — carrossel segue fixo)
+   ========================================================= */
+.sv-btn { height: 44px; min-height: 44px; padding: 0 24px; white-space: nowrap; box-sizing: border-box; }
+.sv-banner-acoes .sv-btn { min-width: 168px; }
+.sv-card-info h3 { overflow-wrap: anywhere; }
+.sv-card-icone { padding-bottom: 0; }
+.sv-card-icone::before { margin-bottom: 0; }
+
+@media (max-width: 900px) {
+    .sv-banner-texto { text-align: center; }
+    .sv-banner-texto > p, .sv-banner h1 { margin-inline: auto; }
+    .sv-banner h1 { max-width: 12ch; font-size: clamp(2.6rem, 11vw, 4rem); }
+    .sv-trilha, .sv-banner-acoes { justify-content: center; }
+    .sv-passos { max-width: 560px; margin-inline: auto; }
+}
+@media (max-width: 640px) {
+    .sv-banner-acoes { flex-direction: column; align-items: stretch; max-width: 320px; margin-inline: auto; }
+    .sv-banner-acoes .sv-btn { width: 100%; }
+    .sv-cta-acoes { align-items: stretch; }
+    .sv-paleta { gap: 14px 10px; }
+    .sv-passos li { padding: 22px 18px; }
+}
+@media (max-width: 400px) {
+    .sv-carrossel { width: calc(100% - 8px); column-gap: 4px; }
+    .sv-seta { width: 30px; height: 30px; }
+    .sv-card-info { padding: 12px; }
+    .sv-card-rodape { flex-wrap: wrap; }
+    .sv-card-ir { padding: 7px 12px; }
+}
+@media (max-width: 260px) {
+    .sv-carrossel { grid-template-columns: minmax(0, 1fr); }
+    .sv-seta { display: none; }
+    .sv-tom { width: 64px; }
+    .sv-tom-circulo { width: 56px; height: 56px; }
+}

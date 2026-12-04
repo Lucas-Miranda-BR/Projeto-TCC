@@ -561,60 +561,81 @@ body .admin-main h1 { font-size: 28px; }
 @media (min-width: 2560px) { .admin-main > main { zoom: 1.35; } }
 @media (min-width: 3200px) { .admin-main > main { zoom: 1.8; } }
 
+/* editar produto: card um pouco mais largo e foto ao lado do campo */
+.adm-card-produto { max-width: 760px; }
+.adm-foto { display: flex; align-items: center; gap: 16px; }
+.adm-foto .adm-preview { width: 96px; height: 96px; max-width: none; max-height: none; margin: 0; flex-shrink: 0; }
+.adm-foto-campo { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+@media (max-width: 480px) { .adm-foto { flex-direction: column; align-items: flex-start; } .adm-foto-campo { width: 100%; } }
 
 /* =========================================================
-   ===== NOVO: NAVBAR MOBILE ADMIN (gaveta) =====
+   21. CELULAR / TABLET (até 900px)
+   A navegação vira o dock de baixo (js/navbar-mobile.js); a barra de cima
+   fica só com perfil e sair. Tabelas viram cartões, formulários empilham
+   e nada fica esmagado nem cortado.
    ========================================================= */
+body:has(.admin-layout) { zoom: 1; }
+.admin-main { min-width: 0; }
+.admin-main svg, .admin-main .ico-svg { flex-shrink: 0; }
 
-/* proteção extra para SVGs dentro do admin */
-.admin-main svg,
-.admin-navbar svg {
-    flex-shrink: 0;
-    max-width: 100%;
-    height: auto;
+@media (max-width: 900px) {
+    .admin-sidebar { display: none !important; }
+    .admin-main { margin-left: 0 !important; width: 100% !important; overflow-x: clip; }
+    .admin-navbar { padding: 0 14px; gap: 10px; height: 56px; min-height: 56px; }
+    .admin-navbar .admin-top-menu, .admin-navbar .client-top-menu { display: none !important; }
+    .admin-navbar .client-user-area { margin-left: auto; padding-left: 0; border: 0; gap: 4px; }
+    .admin-navbar .client-profile { padding: 3px; border-color: transparent; background: transparent; }
+    .admin-navbar .client-profile-info { display: none; }
+
+    .adm-pagina, .admin-main > main { padding-left: 16px !important; padding-right: 16px !important; }
+    body .admin-main h1 { font-size: 24px; }
+    .adm-card, .adm-card-largo { max-width: 100%; padding: 20px 18px; }
+    .adm-linha { grid-template-columns: 1fr; }
+    .adm-tabela-wrap { overflow: visible; border: 0; box-shadow: none; }
+    .adm-modal { width: calc(100vw - 32px); }
 }
 
-@media (max-width: 850px) {
-    .admin-navbar {
-        height: 60px;
-        min-height: 60px;
-        padding: 0 14px;
-        gap: 8px;
-        justify-content: space-between;
-        flex-wrap: nowrap;
+@media (max-width: 700px) {
+    /* formulários: tudo em uma coluna, campos na largura toda */
+    .admin-main :is(.form-row, .form-linha, .form-grid, .produto-edit-grid) { display: flex !important; flex-direction: column; gap: 12px; }
+    .admin-main :is(.form-group, .adm-campo) { width: 100%; min-width: 0; }
+    .admin-main :is(.form-group, .adm-campo) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .select-custom) { width: 100%; max-width: 100%; }
+    .admin-main :is(.cadastro-lateral, aside) { width: 100%; }
+    .admin-main [class*="-header"], .admin-main [class*="-cabecalho"] { flex-wrap: wrap; gap: 8px 12px; }
+    .admin-main [class*="badge"], .admin-main [class*="-contador"], .admin-main [class*="-total"] { white-space: nowrap; }
+
+    /* tabelas -> cartões (js/navbar-mobile.js coloca data-label em cada célula) */
+    .admin-main table.tabela-cartao { display: block; width: 100%; min-width: 0 !important; table-layout: auto; border: 0; }
+    .admin-main table.tabela-cartao thead { display: none; }
+    .admin-main table.tabela-cartao tbody { display: block; }
+    .admin-main table.tabela-cartao tr {
+        display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; padding: 12px 14px;
+        background: #fff; border: 1px solid var(--adm-borda); border-radius: 14px; box-shadow: 0 2px 10px rgba(80, 20, 30, .05);
     }
-
-    .admin-navbar .client-brand { flex: 0 1 auto; min-width: 0; }
-    .admin-navbar .client-brand-image { height: 36px; }
-
-    /* hambúrguer visível */
-    .admin-navbar .client-nav-toggle {
-        display: inline-flex;
-        order: 3;
-        width: 40px;
-        height: 40px;
-        flex-shrink: 0;
+    .admin-main table.tabela-cartao td {
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        width: 100% !important; max-width: 100%; padding: 4px 0 !important; border: 0 !important;
+        text-align: right; white-space: normal; overflow: visible; background: transparent !important;
     }
-    .admin-navbar .client-nav-toggle svg { width: 22px; height: 22px; }
-
-    /* menu-admin herda .client-top-menu (já é gaveta pelo global.css)
-       mas garantimos o top da gaveta = 60px (altura do admin-navbar) */
-    .admin-navbar .client-top-menu {
-        top: 60px;
-        position: fixed;
-        left: 0;
-        right: 0;
+    .admin-main table.tabela-cartao td::before {
+        content: attr(data-label); flex: 0 0 auto; max-width: 42%; text-align: left;
+        font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--adm-suave);
     }
+    .admin-main table.tabela-cartao td:not([data-label])::before, .admin-main table.tabela-cartao td[data-label=""]::before { display: none; }
+    .admin-main table.tabela-cartao td:last-child { justify-content: flex-end; padding-top: 8px !important; }
+    .admin-main table.tabela-cartao td > * { max-width: 100%; }
+    .admin-main table.tabela-cartao .col-acoes { width: 100% !important; }
+}
 
-    .admin-navbar .client-user-area {
-        margin-left: auto;
-        order: 2;
-        padding-left: 0;
-        gap: 4px;
-        flex-shrink: 0;
-    }
+@media (max-width: 480px) {
+    .adm-acoes > * { flex: 1 1 100%; }
+    .admin-main .adm-btn, .admin-main .adm-btn-claro { width: 100%; }
+}
 
-    .admin-navbar .client-profile { padding: 4px; height: 38px; }
-    .admin-navbar .client-profile-info { display: none; }
-    .admin-navbar .client-icon-btn { width: 34px; height: 34px; font-size: 16px; }
+@media (max-width: 700px) {
+    .admin-main .form-group, .admin-main .form-linha .form-group, .admin-main [class$="-content"] .form-group { display: flex !important; flex-direction: column; grid-template-columns: 1fr !important; }
+    .admin-main .form-linha { flex-direction: column; align-items: stretch; }
+    .admin-main .table-responsive, .admin-main [class*="table-container"], .admin-main [class*="tabela-wrap"] { overflow: visible !important; }
+    .admin-main .lista-header, .admin-main [class$="-header"] { flex-wrap: wrap; }
+    .admin-main .lista-header span { white-space: nowrap; }
 }

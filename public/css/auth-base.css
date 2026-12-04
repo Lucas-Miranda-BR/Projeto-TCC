@@ -1,0 +1,268 @@
+/* =====================================================
+   LOGIN E CADASTRO — estilo "banner em cima + folha curva"
+   Banner com a identidade do salão no topo e, por cima dele, uma folha
+   branca com o canto superior esquerdo arredondado, onde fica o formulário.
+   Vale para todos os tamanhos: no computador vira um cartão centralizado,
+   no celular ocupa a largura toda. Botões sempre com a mesma altura.
+   (login.css e cadastro.css só definem a largura do cartão e o que é específico.)
+===================================================== */
+
+:root{
+    --au-vinho:#9d1228;
+    --au-vinho-esc:#7d0e21;
+    --au-tinta:#33282a;
+    --au-texto:#5c4f52;
+    --au-suave:#8a7a7e;
+    --au-linha:#e8dcde;
+    --au-campo:#fbf7f4;
+    --au-altura:44px;      /* altura única de campos e botões */
+    --au-curva:44px;       /* curva da folha branca */
+}
+
+body{
+    background:
+        radial-gradient(ellipse 60% 40% at 90% 0%, rgba(246,196,202,.55), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 0% 60%, rgba(251,224,226,.7), transparent 70%),
+        linear-gradient(180deg,#fff8f5 0%,#faf5ee 100%);
+}
+
+/* ---------- cartão ---------- */
+.auth-cartao,
+.login-page,
+.cadastro-page{
+    display:block;
+    width:min(100% - 32px, var(--au-largura, 480px));
+    margin:clamp(16px,3vw,36px) auto;
+    overflow:hidden;
+    border-radius:28px;
+    background:#fff;
+    box-shadow:0 18px 50px rgba(70,25,35,.16);
+}
+
+/* ---------- banner ---------- */
+.left-panel{
+    position:relative;
+    min-height:clamp(190px,26vw,240px);
+    padding-bottom:var(--au-curva);
+    background:#5e0a18 url('/images/salao.png') center / cover no-repeat;
+}
+.left-panel .overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(165deg,rgba(94,10,24,.92) 0%,rgba(157,18,40,.8) 100%);
+}
+.left-content{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    padding:clamp(22px,4vw,34px) 24px 0;
+    text-align:center;
+    color:#fff;
+}
+.logo-login{
+    width:clamp(54px,9vw,68px);
+    height:auto;
+    padding:7px;
+    border-radius:16px;
+    background:#fff;
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+.left-content h1{
+    margin:0;
+    font-family:'Playfair Display','Cormorant Garamond',serif;
+    font-size:clamp(1.15rem,2.4vw,1.45rem);
+    font-weight:600;
+    line-height:1.25;
+}
+.left-content h1 span{display:block;color:#ffd9df;}
+.left-content p{display:none;}
+
+/* ---------- folha branca com curva ---------- */
+.right-panel{
+    position:relative;
+    z-index:3;
+    margin-top:calc(var(--au-curva) * -1);
+    padding:clamp(24px,4vw,34px) clamp(20px,5vw,40px) clamp(24px,4vw,34px);
+    border-radius:var(--au-curva) 0 0 0;
+    background:#fff;
+}
+.login-box,
+.cadastro-box{
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+}
+.login-box h2,
+.cadastro-box h2{
+    margin:0 0 6px;
+    text-align:center;
+    font-family:'Playfair Display','Cormorant Garamond',serif;
+    font-size:clamp(1.5rem,3vw,1.85rem);
+    font-weight:600;
+    color:var(--au-tinta);
+}
+
+/* ---------- campos ---------- */
+.login-box label,
+.cadastro-box label{
+    display:block;
+    margin:0 0 6px;
+    font-size:.78rem;
+    font-weight:500;
+    color:var(--au-texto);
+}
+.login-box input,
+.cadastro-box input{
+    display:block;
+    width:100%;
+    height:var(--au-altura);
+    margin:0;
+    padding:0 14px;
+    border:1.5px solid transparent;
+    border-radius:12px;
+    background:var(--au-campo);
+    box-shadow:0 2px 10px rgba(70,25,35,.06);
+    font:400 .92rem 'Poppins',sans-serif;
+    color:var(--au-tinta);
+    transition:border-color .2s,box-shadow .2s,background-color .2s;
+}
+.login-box input::placeholder,
+.cadastro-box input::placeholder{color:#a58d91;font-size:.84rem;}
+.login-box input:focus,
+.cadastro-box input:focus{
+    outline:none;
+    border-color:var(--au-vinho);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(157,18,40,.12);
+}
+.login-box form > input{margin-bottom:16px;}
+
+/* ---------- botões: mesma altura, mesma largura, mesmo formato ---------- */
+.login-box button[type="submit"],
+.login-box .btn-secondary,
+.btn-criar-conta,
+.btn-cadastro-voltar,
+.btn-cadastro-login,
+.btn-cadastro-logout{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    height:var(--au-altura);
+    min-height:0;
+    margin:0;
+    padding:0 20px;
+    border-radius:999px;
+    font:500 .9rem 'Poppins',sans-serif;
+    letter-spacing:.02em;
+    line-height:1;
+    text-decoration:none;
+    text-align:center;
+    white-space:nowrap;
+    cursor:pointer;
+    box-sizing:border-box;
+    transition:background-color .2s,color .2s,border-color .2s,transform .15s;
+}
+.login-box button[type="submit"],
+.btn-criar-conta{
+    border:1.5px solid var(--au-vinho);
+    background:var(--au-vinho);
+    color:#fff;
+}
+.login-box button[type="submit"]:hover,
+.btn-criar-conta:hover{background:var(--au-vinho-esc);border-color:var(--au-vinho-esc);}
+.login-box button[type="submit"]:active,
+.btn-criar-conta:active{transform:scale(.99);}
+
+.login-box .btn-secondary,
+.btn-cadastro-voltar,
+.btn-cadastro-login,
+.btn-cadastro-logout{
+    border:1.5px solid var(--au-vinho);
+    background:transparent;
+    color:var(--au-vinho);
+}
+.login-box .btn-secondary:hover,
+.btn-cadastro-voltar:hover,
+.btn-cadastro-login:hover,
+.btn-cadastro-logout:hover{background:var(--au-vinho);color:#fff;}
+.login-box button:focus-visible,
+.login-box .btn-secondary:focus-visible,
+.btn-criar-conta:focus-visible,
+.cadastro-acoes a:focus-visible{outline:3px solid rgba(157,18,40,.35);outline-offset:2px;}
+
+/* ---------- avisos ---------- */
+.alert-error,
+.cadastro-errors{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:0 0 16px;
+    padding:11px 14px;
+    border:1px solid #efc4cb;
+    border-radius:12px;
+    background:#fff4f5;
+    color:var(--au-vinho);
+    font-size:.84rem;
+    line-height:1.5;
+}
+.alert-error{margin:16px 0 0;}
+.cadastro-errors p{margin:0;}
+.cadastro-aviso{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:0 0 18px;
+    padding:11px 14px;
+    border:1px solid #ead6a7;
+    border-radius:12px;
+    background:#fff9e8;
+    color:#6f5a25;
+    font-size:.8rem;
+    line-height:1.5;
+}
+.cadastro-aviso > i{flex-shrink:0;margin-top:2px;}
+.cadastro-aviso strong{display:block;margin-bottom:2px;font-size:.82rem;}
+.cadastro-aviso p{margin:0;}
+.cadastro-subtitulo{margin:0 0 18px;text-align:center;font-size:.86rem;color:var(--au-suave);}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:16px 0;
+    font-size:.8rem;
+    color:var(--au-suave);
+}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--au-linha);}
+
+/* ---------- telas pequenas ---------- */
+@media (max-width:560px){
+    .auth-cartao,.login-page,.cadastro-page{
+        width:100%;
+        margin:0;
+        border-radius:0;
+        box-shadow:none;
+    }
+    .left-panel{min-height:200px;}
+    .right-panel{padding-left:18px;padding-right:18px;}
+}
+@media (max-width:360px){
+    :root{--au-curva:34px;--au-altura:42px;}
+    .left-content{padding:18px 14px 0;gap:8px;}
+    .left-content h1{font-size:1.05rem;}
+    .right-panel{padding-left:14px;padding-right:14px;}
+}
+@media (max-width:260px){
+    .logo-login{width:44px;}
+    .left-content h1{font-size:.95rem;}
+}

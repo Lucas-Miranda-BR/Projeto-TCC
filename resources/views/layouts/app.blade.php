@@ -57,6 +57,7 @@
 
     @yield('content')
 
+    <script src="{{ asset('js/navbar-mobile.js') }}" defer></script>
     @stack('scripts')
 
 </body>

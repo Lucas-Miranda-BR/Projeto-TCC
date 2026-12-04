@@ -1,5 +1,13 @@
 /* =====================================================================
-   SITE PÚBLICO — BASE COMPARTILHADA
+   SITE PÚBLICO — BASE COMPARTILHADA (tamanhos + responsividade)
+   Carregado no layouts/app.blade.php, depois do CSS de cada página e antes
+   do acessibilidade.css. Aqui ficam só as regras que valem para o site todo:
+
+   1. Proteções (sem rolagem lateral, imagens fluidas)
+   2. Navbar menor + menu hambúrguer (telas pequenas)
+   3. Elementos de página um pouco menores no desktop
+   4. Escala para telas grandes (monitor largo, 4K, TV)
+   5. Telas muito pequenas (smartwatch / celular antigo)
    ===================================================================== */
 
 /* ---------- 1. proteções ---------- */
@@ -7,7 +15,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { overflow-x: clip; }
 img, svg, video, iframe { max-width: 100%; }
 iframe { border: 0; }
-svg { flex-shrink: 0; height: auto; }
 
 /* ---------- 2. navbar ---------- */
 .client-navbar { height: 62px; padding: 0 32px; gap: 26px; }
@@ -31,19 +38,99 @@ svg { flex-shrink: 0; height: auto; }
     .client-top-menu { gap: 14px; }
 }
 
-/* abaixo de 850px, a gaveta é controlada pelo global.css.
-   Aqui apenas garantimos a ordem dos elementos. */
+/* restos da versão anterior do menu (checkbox + hambúrguer): nunca aparecem */
+.nav-toggle, .nav-burger { display: none !important; }
+
+/* ---------- telas pequenas: barra de cima enxuta (logo + sino + perfil + sair) ----------
+   O menu de páginas passa para o dock de baixo (js/navbar-mobile.js). */
+.nav-sino { display: none; }
 @media (max-width: 850px) {
-    .client-navbar { padding: 0 18px; }
-    .client-nav-toggle { order: 3; }
-    .client-user-area { order: 2; }
+    .client-navbar { padding: 0 14px; gap: 10px; }
+    .client-top-menu { display: none !important; }
+    .client-user-area { margin-left: auto; padding-left: 0; border-left: 0; gap: 4px; }
+    .client-profile { padding: 3px; height: 38px; border-color: transparent; background: transparent; }
+    .client-profile-info { display: none; }
+    .nav-sino { display: inline-flex; }
+    .nav-sino .nav-icon svg { width: 20px; height: 20px; }
 }
 @media (max-width: 600px) {
-    .client-navbar { height: 58px; padding: 0 14px; }
-    .client-brand-image { height: 36px; }
+    .client-navbar { height: 56px; }
+    .client-brand-image { height: 34px; }
+}
+@media (max-width: 400px) {
+    .client-user-area .client-icon-btn[title="Editar perfil"] { display: none; }
 }
 
-/* ---------- 3. página ---------- */
+/* ---------- DOCK (navegação de baixo, só em telas pequenas) ---------- */
+.dock { display: none; }
+body.tem-dock { --dock-h: 78px; }
+@media (max-width: 850px) {
+    .dock[data-ctx="site"] { display: block; }
+    body.tem-dock:not(:has(.admin-layout)) { padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 900px) {
+    .dock[data-ctx="admin"] { display: block; }
+    body.tem-dock:has(.admin-layout) { padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)); }
+}
+.dock {
+    position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 1200;
+    display: none; pointer-events: none;
+}
+.dock-barra {
+    pointer-events: auto; width: max-content; max-width: calc(100vw - 20px); margin: 0 auto;
+    display: flex; align-items: center; padding: 6px;
+    background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid #eadfe1; border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(70, 25, 35, .2);
+}
+.dock-botao {
+    width: 52px; height: 52px; flex: 0 0 52px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--vinho, #9d1228); color: #fff;
+    box-shadow: 0 6px 16px rgba(157, 18, 40, .35); transition: transform .3s ease, background .2s ease;
+}
+.dock-botao:hover { background: var(--vinho-escuro, #7f0e20); }
+.dock-botao svg { width: 24px; height: 24px; transition: transform .3s ease; }
+.dock.aberto .dock-botao svg { transform: rotate(45deg); }
+.dock-botao:focus-visible { outline: 2px solid #33282a; outline-offset: 3px; }
+
+.dock-lado {
+    display: flex; align-items: center; gap: 2px;
+    max-width: 0; opacity: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+    transition: max-width .35s cubic-bezier(.22, 1, .36, 1), opacity .25s ease, padding .35s ease;
+}
+.dock-lado::-webkit-scrollbar { display: none; }
+.dock.aberto .dock-lado { max-width: calc((100vw - 20px - 12px - 52px) / 2); opacity: 1; }
+.dock.aberto .dock-lado.esq { padding-right: 6px; }
+.dock.aberto .dock-lado.dir { padding-left: 6px; }
+
+.dock-item {
+    flex: 0 0 auto; min-width: 62px; padding: 6px 8px 5px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    color: #5c4f52; text-decoration: none; border-radius: 16px; transition: color .2s ease, background .2s ease;
+}
+.dock-item:hover, .dock-item.ativo { color: var(--vinho, #9d1228); }
+.dock-item.ativo { background: #fbeef0; }
+.dock-icone { position: relative; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; }
+.dock-icone svg { width: 22px; height: 22px; flex-shrink: 0; }
+.dock-nome { font-size: 10.5px; font-weight: 500; line-height: 1.1; white-space: nowrap; }
+.dock-badge {
+    position: absolute; top: -5px; right: -9px; min-width: 15px; height: 15px; padding: 0 4px;
+    display: flex; align-items: center; justify-content: center; border-radius: 8px;
+    background: var(--vinho, #9d1228); color: #fff; font-size: 9px; font-weight: 600; line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) { .dock-lado, .dock-botao, .dock-botao svg { transition: none; } }
+@media (max-width: 320px) {
+    .dock-item { min-width: 54px; }
+    .dock-nome { font-size: 9.5px; }
+}
+
+/* ---------- ícones (svg) sempre proporcionais ---------- */
+svg, .bi { flex-shrink: 0; }
+svg:not([width]):not([class]) { max-width: 100%; height: auto; }
+.nav-icon svg { width: 17px; height: 17px; }
+
+/* ---------- 3. página: um pouco menor no desktop ---------- */
 .sd-pagina { font-size: 15px; }
 .sd-topo { padding: clamp(28px, 4vw, 52px) 0 clamp(18px, 2.4vw, 28px); }
 .sd-topo h1 { font-size: clamp(2.1rem, 3.8vw, 3.2rem); }
@@ -58,13 +145,19 @@ svg { flex-shrink: 0; height: auto; }
 .footer h3 { font-size: 1rem; margin-bottom: 6px; }
 .footer p { font-size: .88rem; line-height: 1.6; }
 
-/* ---------- 4. telas grandes ---------- */
-@media (min-width: 1700px) { body { zoom: 1.12; } }
-@media (min-width: 1920px) { body { zoom: 1.25; } }
-@media (min-width: 2560px) { body { zoom: 1.6; } }
-@media (min-width: 3200px) { body { zoom: 2; } }
-@media (min-width: 3840px) { body { zoom: 2.5; } }
-@media (min-width: 5000px) { body { zoom: 3.4; } }
+/* ---------- 4. telas grandes (monitor largo, 4K, TV) ----------
+   Em vez de deixar o site "pequeno no meio da tela", o conteúdo todo cresce
+   proporcionalmente (zoom do navegador). Em celulares nada disso se aplica. */
+@media (min-width: 1700px) { :root { --z: 1.12; } body { zoom: var(--z); } }
+@media (min-width: 1920px) { :root { --z: 1.25; } body { zoom: var(--z); } }
+@media (min-width: 2560px) { :root { --z: 1.6; } body { zoom: var(--z); } }
+@media (min-width: 3200px) { :root { --z: 2; } body { zoom: var(--z); } }
+@media (min-width: 3840px) { :root { --z: 2.5; } body { zoom: var(--z); } }
+@media (min-width: 5000px) { :root { --z: 3.4; } body { zoom: var(--z); } }
+
+/* altura de tela cheia compensando o zoom (vh não acompanha o zoom em alguns navegadores) */
+:root { --z: 1; }
+.inicio-page { min-height: max(640px, calc((100vh - 62px) / var(--z))); }
 
 /* ---------- 5. telas muito pequenas ---------- */
 @media (max-width: 420px) {
@@ -80,12 +173,23 @@ svg { flex-shrink: 0; height: auto; }
     .client-avatar-initials { width: 28px; height: 28px; }
     .client-login { padding: 0 12px; font-size: 10.5px; height: 32px; }
     .client-icon-btn { width: 30px; height: 30px; font-size: 15px; }
-    .client-nav-toggle { width: 34px; height: 34px; }
-    .client-nav-toggle svg { width: 20px; height: 20px; }
+
 }
 @media (max-width: 260px) {
     html { font-size: 12px; }
     .client-navbar { height: 48px; padding: 0 6px; }
     .client-brand-image { height: 24px; }
     .client-user-area > .client-icon-btn { display: none; }
+}
+
+/* ---------- produtos: 3 por linha (2 no celular, 1 em telas minúsculas) ---------- */
+.produtos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .produtos-grid { gap: 12px; } .produto-card { border-radius: 16px; } }
+@media (max-width: 640px) { .produtos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 340px) { .produtos-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* com footer: o espaço do dock fica dentro do próprio footer (sem faixa clara embaixo) */
+@media (max-width: 850px) {
+    body.tem-dock:has(.footer) { padding-bottom: 0 !important; }
+    body.tem-dock .footer { padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)); }
 }
