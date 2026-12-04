@@ -101,7 +101,7 @@
             '<nav class="dock-barra" aria-label="Menu principal">' +
                 lado(itens.slice(0, meio), 'esq') +
                 '<button type="button" class="dock-botao" aria-expanded="false" aria-label="Abrir menu">' +
-                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="h1" d="M4 7h16"/><path class="h2" d="M4 12h16"/><path class="h3" d="M4 17h16"/></svg>' +
                 '</button>' +
                 lado(itens.slice(meio), 'dir') +
             '</nav>';
@@ -125,6 +125,44 @@
         window.addEventListener('pageshow', function () { alternar(false); });
     }
 
+    /* site: botão hambúrguer na barra de cima, abre a lista de páginas logo abaixo dela */
+    function menuNoTopo(barra, itens) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'menu-burger';
+        b.setAttribute('aria-expanded', 'false');
+        b.setAttribute('aria-label', 'Abrir menu');
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="h1" d="M4 7h16"/><path class="h2" d="M4 12h16"/><path class="h3" d="M4 17h16"/></svg>';
+        var painel = document.createElement('nav');
+        painel.className = 'menu-painel';
+        painel.setAttribute('aria-label', 'Menu principal');
+        var h = '';
+        itens.forEach(function (it) {
+            h += '<a class="menu-link' + (mesmaPagina(it.href) ? ' ativo' : '') + '" href="' + it.href + '">' +
+                 '<span class="menu-icone">' + it.icone + '</span>' +
+                 '<span class="menu-nome">' + it.nome.replace(/</g, '&lt;') + '</span>' +
+                 (it.badge ? '<b class="dock-badge menu-badge">' + it.badge + '</b>' : '') + '</a>';
+        });
+        painel.innerHTML = h;
+        var fundo = document.createElement('div');
+        fundo.className = 'menu-fundo';
+        fundo.addEventListener('click', function () { alternar(false); });
+        barra.appendChild(b);
+        document.body.appendChild(fundo);
+        document.body.appendChild(painel);
+        function alternar(abrir) {
+            var aberto = typeof abrir === 'boolean' ? abrir : !barra.classList.contains('menu-aberto');
+            barra.classList.toggle('menu-aberto', aberto);
+            document.body.classList.toggle('menu-aberto', aberto);
+            b.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+            b.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+        }
+        b.addEventListener('click', function () { alternar(); });
+        document.addEventListener('click', function (e) { if (!barra.contains(e.target) && !painel.contains(e.target)) alternar(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') alternar(false); });
+        window.addEventListener('pageshow', function () { alternar(false); });
+    }
+
     /* sino de notificações também na barra de cima (o link original some do menu em telas pequenas) */
     function sinoNoTopo(barra) {
         var area = barra.querySelector('.client-user-area');
@@ -140,7 +178,8 @@
         a.title = 'Notificações';
         a.setAttribute('aria-label', 'Notificações');
         a.innerHTML = '<span class="nav-icon">' + svg('notificacoes') + (b ? '<span class="nav-badge">' + b.textContent.trim() + '</span>' : '') + '</span>';
-        area.insertBefore(a, area.firstChild);
+        var perfil = area.querySelector('.client-profile');
+        if (perfil) area.insertBefore(a, perfil.nextSibling); else area.insertBefore(a, area.firstChild);
     }
 
     /* tabelas do admin: cada célula recebe o título da coluna (usado nos cartões do celular) */
@@ -164,8 +203,11 @@
         var admin = !!document.querySelector('.admin-layout');
         var barra = document.querySelector(admin ? '.admin-navbar' : '.client-navbar');
         var itens = coletar(admin);
-        if (itens.length) criarDock(itens, admin);
-        if (barra && !admin) sinoNoTopo(barra);
+        if (itens.length && admin) criarDock(itens, admin);
+        if (barra && !admin) {
+            sinoNoTopo(barra);
+            if (itens.length) menuNoTopo(barra, itens);
+        }
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

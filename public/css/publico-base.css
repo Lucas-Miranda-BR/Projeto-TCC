@@ -51,6 +51,10 @@ iframe { border: 0; }
     .client-profile { padding: 3px; height: 38px; border-color: transparent; background: transparent; }
     .client-profile-info { display: none; }
     .nav-sino { display: inline-flex; }
+    .client-profile { order: 1; }
+    .nav-sino { order: 2; }
+    .client-user-area > .client-icon-btn:not(.nav-sino) { order: 3; }
+    .client-avatar-initials { width: 34px; height: 34px; font-size: 12px; }
     .nav-sino .nav-icon svg { width: 20px; height: 20px; }
 }
 @media (max-width: 600px) {
@@ -91,7 +95,10 @@ body.tem-dock { --dock-h: 78px; }
 }
 .dock-botao:hover { background: var(--vinho-escuro, #7f0e20); }
 .dock-botao svg { width: 24px; height: 24px; transition: transform .3s ease; }
-.dock.aberto .dock-botao svg { transform: rotate(45deg); }
+.dock-botao path { transform-box: fill-box; transform-origin: center; transition: transform .3s ease, opacity .2s ease; }
+.dock.aberto .dock-botao .h1 { transform: translateY(5px) rotate(45deg); }
+.dock.aberto .dock-botao .h2 { opacity: 0; }
+.dock.aberto .dock-botao .h3 { transform: translateY(-5px) rotate(-45deg); }
 .dock-botao:focus-visible { outline: 2px solid #33282a; outline-offset: 3px; }
 
 .dock-lado {
@@ -193,3 +200,52 @@ svg:not([width]):not([class]) { max-width: 100%; height: auto; }
     body.tem-dock:has(.footer) { padding-bottom: 0 !important; }
     body.tem-dock .footer { padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ---------- site: hambúrguer na barra de cima (telas pequenas) ---------- */
+.menu-burger, .menu-painel, .menu-fundo { display: none; }
+@media (max-width: 850px) {
+    .menu-burger {
+        display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+        order: 9; position: relative; z-index: 1301; width: 40px; height: 40px; padding: 0; margin-left: 4px; border: 0; border-radius: 50%; cursor: pointer;
+        background: var(--vinho, #9d1228); color: #fff; transition: background .2s ease;
+    }
+    .menu-fundo { display: block; }
+    .menu-burger:hover { background: var(--vinho-escuro, #7f0e20); }
+    .menu-burger:focus-visible { outline: 2px solid #33282a; outline-offset: 3px; }
+    .menu-burger svg { width: 22px; height: 22px; }
+    .menu-burger path { transform-box: fill-box; transform-origin: center; transition: transform .3s ease, opacity .2s ease; }
+    .client-navbar.menu-aberto .menu-burger .h1 { transform: translateY(5px) rotate(45deg); }
+    .client-navbar.menu-aberto .menu-burger .h2 { opacity: 0; }
+    .client-navbar.menu-aberto .menu-burger .h3 { transform: translateY(-5px) rotate(-45deg); }
+
+    .menu-painel {
+        position: fixed; left: 0; top: 0; bottom: 0; z-index: 1300;
+        width: min(62vw, 220px); display: flex; flex-direction: column; gap: 2px; padding: 0 12px 20px;
+        overflow-y: auto; background: #fff; border-radius: 0 24px 24px 0;
+        box-shadow: 14px 0 40px rgba(70, 25, 35, .22);
+        visibility: hidden; transform: translateX(-102%); pointer-events: none;
+        transition: transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .3s;
+    }
+    .menu-painel::before {
+        content: "Menu"; display: block; padding: 22px 14px 14px; margin-bottom: 6px;
+        border-bottom: 1px solid #f0e4e6; font-size: 11px; font-weight: 600; letter-spacing: .16em;
+        text-transform: uppercase; color: #8a7a7e;
+    }
+    body.menu-aberto .menu-painel { visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+    .menu-fundo {
+        position: fixed; inset: 0; z-index: 890; background: rgba(40, 10, 18, .38);
+        opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s;
+    }
+    body.menu-aberto .menu-fundo { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .menu-link {
+        display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 14px;
+        border-radius: 14px; color: #33282a; text-decoration: none; font-size: 14.5px; font-weight: 500;
+    }
+    .menu-link:hover { background: #fbf3f4; }
+    .menu-link.ativo { background: #fbeef0; color: var(--vinho, #9d1228); }
+    .menu-icone { display: flex; width: 22px; height: 22px; flex: 0 0 22px; }
+    .menu-icone svg { width: 22px; height: 22px; }
+    .menu-nome { flex: 1; min-width: 0; }
+    .menu-badge { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-painel, .menu-fundo, .menu-burger path { transition: none; } }
