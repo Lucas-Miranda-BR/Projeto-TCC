@@ -249,3 +249,75 @@ svg:not([width]):not([class]) { max-width: 100%; height: auto; }
     .menu-badge { position: static; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-painel, .menu-fundo, .menu-burger path { transition: none; } }
+
+/* =====================================================================
+   BOTÕES DA BARRA DE CIMA — todos do mesmo tamanho e alinhados
+   ===================================================================== */
+.client-user-area { align-items: center; }
+.client-icon-btn, .client-login { box-sizing: border-box; }
+.client-icon-btn { width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.client-login { height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; line-height: 1; }
+@media (max-width: 850px) {
+    :root { --nav-btn: 32px; }
+    .client-user-area { gap: 6px; }
+    .client-navbar .client-user-area .client-icon-btn, .client-navbar .client-user-area .nav-sino, .client-navbar .menu-burger { width: var(--nav-btn); height: var(--nav-btn); flex: 0 0 var(--nav-btn); min-width: 0; min-height: 0; margin: 0; }
+    .client-navbar .client-user-area .client-profile { width: var(--nav-btn); height: var(--nav-btn); min-height: 0; padding: 0; border: 0; justify-content: center; }
+    .client-navbar .client-user-area .client-avatar-initials { width: var(--nav-btn); height: var(--nav-btn); font-size: 11px; }
+    .client-navbar .client-user-area .client-login { height: var(--nav-btn); min-height: 0; padding: 0 16px; font-size: 11px; }
+    .menu-burger svg { width: 18px; height: 18px; }
+    .client-icon-btn { font-size: 16px; }
+    .nav-sino .nav-icon svg { width: 18px; height: 18px; }
+}
+@media (max-width: 360px) {
+    :root { --nav-btn: 28px; }
+    .client-navbar .client-user-area .client-login { padding: 0 12px; font-size: 10px; }
+    .client-user-area { gap: 4px; }
+    .menu-burger svg { width: 16px; height: 16px; }
+}
+
+/* =====================================================================
+   BOTÕES DAS PÁGINAS — mesma altura, texto centralizado, grupos alinhados
+   ===================================================================== */
+.sd-btn, .sv-btn {
+    display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+    height: 42px; min-height: 42px; padding: 0 22px; line-height: 1; text-align: center; white-space: nowrap;
+}
+.sv-banner-acoes .sv-btn { height: 40px; min-height: 40px; }
+@media (max-width: 640px) {
+    .sd-btn, .sv-btn { height: 40px; min-height: 40px; padding: 0 18px; }
+    .sv-banner-acoes .sv-btn { height: 36px; min-height: 36px; padding: 0 14px; }
+}
+
+/* sidebar: feedback ao tocar (celular não tem hover) */
+@media (max-width: 850px) {
+    .menu-link { transition: background-color .15s ease, color .15s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+    .menu-link:active, .menu-link:focus-visible { background: #f6dde1; color: var(--vinho, #9d1228); transform: scale(.98); outline: none; }
+    .menu-link:active .menu-icone, .menu-link:focus-visible .menu-icone { color: var(--vinho, #9d1228); }
+    .menu-link.ativo:active { background: #f1cdd3; }
+}
+
+/* ---------- admin: mesma sidebar do site, em dois grupos (Site / Admin) ---------- */
+@media (max-width: 900px) {
+    body:has(.admin-layout) .client-top-menu { display: none !important; }
+    body:has(.admin-layout) .client-user-area { margin-left: auto; }
+    body:has(.admin-layout) .menu-burger { display: flex; }
+    body:has(.admin-layout) .menu-fundo { display: block; }
+    body:has(.admin-layout) .menu-painel { display: flex; }
+}
+@media (min-width: 851px) and (max-width: 900px) {
+    body:not(:has(.admin-layout)) .menu-burger, body:not(:has(.admin-layout)) .menu-painel, body:not(:has(.admin-layout)) .menu-fundo { display: none !important; }
+}
+.menu-grupo { display: none; }
+@media (max-width: 900px) {
+    .menu-painel.com-grupos::before { display: none; }
+    .menu-painel.com-grupos { padding-top: 6px; gap: 1px; }
+    .menu-painel.com-grupos .menu-grupo {
+        display: block; margin: 10px 8px 4px; padding: 0 0 5px; border-bottom: 1px solid #f0e4e6;
+        font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8a7a7e;
+    }
+    .menu-painel.com-grupos .menu-grupo:first-child { margin-top: 16px; }
+    .menu-painel.com-grupos .menu-link { min-height: 36px; padding: 0 10px; gap: 11px; font-size: 13px; border-radius: 10px; }
+    .menu-painel.com-grupos .menu-icone { width: 18px; height: 18px; flex-basis: 18px; font-size: 16px; align-items: center; justify-content: center; }
+    .menu-painel.com-grupos .menu-icone svg { width: 18px; height: 18px; }
+    .menu-painel.com-grupos .menu-icone i { font-size: 16px; line-height: 1; }
+}

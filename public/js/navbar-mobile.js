@@ -126,7 +126,7 @@
     }
 
     /* site: botão hambúrguer na barra de cima, abre a lista de páginas logo abaixo dela */
-    function menuNoTopo(barra, itens) {
+    function menuNoTopo(barra, grupos) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'menu-burger';
@@ -137,11 +137,15 @@
         painel.className = 'menu-painel';
         painel.setAttribute('aria-label', 'Menu principal');
         var h = '';
-        itens.forEach(function (it) {
-            h += '<a class="menu-link' + (mesmaPagina(it.href) ? ' ativo' : '') + '" href="' + it.href + '">' +
-                 '<span class="menu-icone">' + it.icone + '</span>' +
-                 '<span class="menu-nome">' + it.nome.replace(/</g, '&lt;') + '</span>' +
-                 (it.badge ? '<b class="dock-badge menu-badge">' + it.badge + '</b>' : '') + '</a>';
+        if (grupos.length > 1) painel.classList.add('com-grupos');
+        grupos.forEach(function (g) {
+            if (grupos.length > 1) h += '<p class="menu-grupo">' + g.titulo + '</p>';
+            g.itens.forEach(function (it) {
+                h += '<a class="menu-link' + (mesmaPagina(it.href) ? ' ativo' : '') + '" href="' + it.href + '">' +
+                     '<span class="menu-icone">' + it.icone + '</span>' +
+                     '<span class="menu-nome">' + it.nome.replace(/</g, '&lt;') + '</span>' +
+                     (it.badge ? '<b class="dock-badge menu-badge">' + it.badge + '</b>' : '') + '</a>';
+            });
         });
         painel.innerHTML = h;
         var fundo = document.createElement('div');
@@ -201,13 +205,21 @@
     function iniciar() {
         tabelasEmCartoes();
         var admin = !!document.querySelector('.admin-layout');
-        var barra = document.querySelector(admin ? '.admin-navbar' : '.client-navbar');
-        var itens = coletar(admin);
-        if (itens.length && admin) criarDock(itens, admin);
-        if (barra && !admin) {
-            sinoNoTopo(barra);
-            if (itens.length) menuNoTopo(barra, itens);
+        var barra = document.querySelector(admin ? '.admin-navbar' : '.client-navbar') || document.querySelector('.client-navbar');
+        if (!barra) return;
+        var site = coletar(false);
+        var grupos = [];
+        if (admin) {
+            var painel = coletar(true).filter(function (it) {
+                return !site.some(function (x) { return x.href === it.href; });
+            });
+            if (site.length) grupos.push({ titulo: 'Site', itens: site });
+            if (painel.length) grupos.push({ titulo: 'Admin', itens: painel });
+        } else if (site.length) {
+            grupos.push({ titulo: '', itens: site });
         }
+        sinoNoTopo(barra);
+        if (grupos.length) menuNoTopo(barra, grupos);
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
