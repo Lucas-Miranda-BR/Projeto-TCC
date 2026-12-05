@@ -155,15 +155,16 @@ svg:not([width]):not([class]) { max-width: 100%; height: auto; }
 /* ---------- 4. telas grandes (monitor largo, 4K, TV) ----------
    Em vez de deixar o site "pequeno no meio da tela", o conteúdo todo cresce
    proporcionalmente (zoom do navegador). Em celulares nada disso se aplica. */
+:root { --z: 1; }
 @media (min-width: 1700px) { :root { --z: 1.12; } body { zoom: var(--z); } }
 @media (min-width: 1920px) { :root { --z: 1.25; } body { zoom: var(--z); } }
 @media (min-width: 2560px) { :root { --z: 1.6; } body { zoom: var(--z); } }
 @media (min-width: 3200px) { :root { --z: 2; } body { zoom: var(--z); } }
 @media (min-width: 3840px) { :root { --z: 2.5; } body { zoom: var(--z); } }
 @media (min-width: 5000px) { :root { --z: 3.4; } body { zoom: var(--z); } }
+@media (min-width: 7000px) { :root { --z: 5; } body { zoom: var(--z); } }
 
 /* altura de tela cheia compensando o zoom (vh não acompanha o zoom em alguns navegadores) */
-:root { --z: 1; }
 .inicio-page { min-height: max(640px, calc((100vh - 62px) / var(--z))); }
 
 /* ---------- 5. telas muito pequenas ---------- */
@@ -320,4 +321,18 @@ svg:not([width]):not([class]) { max-width: 100%; height: auto; }
     .menu-painel.com-grupos .menu-icone { width: 18px; height: 18px; flex-basis: 18px; font-size: 16px; align-items: center; justify-content: center; }
     .menu-painel.com-grupos .menu-icone svg { width: 18px; height: 18px; }
     .menu-painel.com-grupos .menu-icone i { font-size: 16px; line-height: 1; }
+}
+
+/* =====================================================================
+   NAVBAR TRANSPARENTE (site e admin): sem fundo no topo, branca ao rolar
+   ===================================================================== */
+html body .client-navbar {
+    background: transparent; border-bottom: 1px solid transparent; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+html body .client-navbar.rolou, html body.menu-aberto .client-navbar {
+    background: rgba(255, 255, 255, .94); border-bottom-color: #f0e4e6;
+    box-shadow: 0 6px 20px rgba(70, 25, 35, .08);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }

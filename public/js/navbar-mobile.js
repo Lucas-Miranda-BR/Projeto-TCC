@@ -218,6 +218,10 @@
         } else if (site.length) {
             grupos.push({ titulo: '', itens: site });
         }
+        /* barra transparente no topo; ganha fundo branco ao rolar a página */
+        function rolagem() { barra.classList.toggle('rolou', (window.pageYOffset || document.documentElement.scrollTop) > 8); }
+        window.addEventListener('scroll', rolagem, { passive: true });
+        rolagem();
         sinoNoTopo(barra);
         if (grupos.length) menuNoTopo(barra, grupos);
     }

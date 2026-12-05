@@ -382,3 +382,6 @@
 .sv-banner-grade { max-width: 900px; }
 .sv-banner-foto { justify-content: flex-end; }
 .sv-banner-foto img { width: min(100%, 340px); }
+@media (max-width: 200px) {
+    .sv-banner-acoes .sv-btn, .sv-btn { white-space: normal; max-width: 100%; height: auto; min-height: 32px; padding: 6px 10px; line-height: 1.2; font-size: .66rem; }
+}
