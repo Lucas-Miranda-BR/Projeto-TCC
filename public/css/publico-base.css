@@ -336,3 +336,36 @@ html body .client-navbar.rolou, html body.menu-aberto .client-navbar {
     box-shadow: 0 6px 20px rgba(70, 25, 35, .08);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
+
+/* =====================================================================
+   PÁGINA INÍCIO — tela inteira, sem rolagem
+   A altura é a da tela menos a barra de cima (já considerando o zoom das telas grandes).
+   ===================================================================== */
+:root { --nav-h: 62px; }
+@media (max-width: 600px) { :root { --nav-h: 56px; } }
+@media (max-width: 360px) { :root { --nav-h: 54px; } }
+@media (max-width: 260px) { :root { --nav-h: 48px; } }
+
+html:has(.inicio-page), body:has(.inicio-page) { height: 100%; overflow: hidden; }
+body:has(.inicio-page) .inicio-page {
+    height: calc(100vh / var(--z) - var(--nav-h)); height: calc(100dvh / var(--z) - var(--nav-h));
+    min-height: 0; overflow: hidden;
+}
+@media (max-width: 900px) {
+    body:has(.inicio-page) .inicio-page { padding: clamp(14px, 3.4vh, 40px) 22px 0; }
+    body:has(.inicio-page) :is(.inicio-title, .inicio-intro, .inicio-stats, .inicio-pill-wrap, .inicio-butterfly) { top: auto; right: auto; bottom: auto; left: auto; }
+    body:has(.inicio-page) .inicio-title { font-size: clamp(24px, min(9vw, 5.4vh), 46px); }
+    body:has(.inicio-page) .inicio-intro { margin-top: clamp(8px, 1.8vh, 20px); }
+    body:has(.inicio-page) .inicio-intro p { font-size: clamp(12px, 1.9vh, 15px); margin-bottom: 0; }
+    body:has(.inicio-page) .inicio-stats { margin-top: clamp(8px, 2vh, 26px); }
+    body:has(.inicio-page) .inicio-pill-wrap { margin-top: clamp(8px, 2vh, 22px); }
+    body:has(.inicio-page) .inicio-butterfly {
+        flex: 1 1 0; min-height: 0; width: 100%; max-width: 520px; margin: 6px auto 0; object-fit: contain;
+    }
+}
+@media (max-width: 900px) and (max-height: 520px) {
+    body:has(.inicio-page) .inicio-stats, body:has(.inicio-page) .inicio-butterfly { display: none; }
+}
+@media (max-width: 900px) and (max-height: 400px) {
+    body:has(.inicio-page) :is(.inicio-intro, .inicio-stats, .inicio-butterfly) { display: none; }
+}

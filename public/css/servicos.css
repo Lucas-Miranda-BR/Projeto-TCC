@@ -385,3 +385,96 @@
 @media (max-width: 200px) {
     .sv-banner-acoes .sv-btn, .sv-btn { white-space: normal; max-width: 100%; height: auto; min-height: 32px; padding: 6px 10px; line-height: 1.2; font-size: .66rem; }
 }
+
+/* =========================================================
+   CELULAR — banner (foto sem encostar nos botões) e carrossel menor
+   Medidas em px para não crescerem com a fonte ampliada do aparelho.
+   ========================================================= */
+@media (max-width: 640px) {
+    .sv-banner-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 38%); gap: 6px; align-items: center; }
+    .sv-banner-texto { min-width: 0; padding-bottom: 0; }
+    .sv-banner h1 { font-size: 30px; line-height: 1.02; max-width: none; }
+    .sv-banner-texto > p { max-width: none; margin-top: 8px; font-size: 12.5px; line-height: 1.45; }
+    .sv-banner-acoes { width: 100%; flex-direction: column; align-items: stretch; gap: 8px; margin: 14px 0 0; }
+    .sv-banner-acoes .sv-btn {
+        width: 100%; min-width: 0; height: 34px; min-height: 34px; padding: 0 8px; box-sizing: border-box;
+        font-size: 11.5px; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sv-banner-foto { min-width: 0; align-self: end; }
+    .sv-banner-foto img { width: 100%; max-width: 190px; margin-left: auto; display: block; }
+
+    .sv-carrossel { width: min(100% - 12px, 340px); column-gap: 4px; margin-top: 18px; }
+    .sv-seta { width: 28px; height: 28px; margin-bottom: 22px; }
+    .sv-seta svg { width: 14px; height: 14px; }
+    .sv-palco { padding: 10px 0 34px; }
+    .sv-card { aspect-ratio: 4 / 4.2; border-radius: 16px; }
+    .sv-card-numero { top: 9px; left: 9px; padding: 3px 8px; font-size: 10px; }
+    .sv-card-info { padding: 12px; }
+    .sv-card-info h3 { font-size: 18px; }
+    .sv-card-info > p { margin-top: 3px; font-size: 11.5px; line-height: 1.4; }
+    .sv-chips { margin-top: 7px; gap: 4px; }
+    .sv-chips li { padding: 2px 7px; font-size: 10px; }
+    .sv-card-rodape { margin-top: 8px; padding-top: 7px; }
+    .sv-card-preco small { font-size: 9px; }
+    .sv-card-preco strong { font-size: 16px; }
+    .sv-card-ir { padding: 6px 11px; font-size: 11px; }
+    .sv-card-icone { font-size: 2.4rem; padding-bottom: 110px; }
+    .sv-card-icone::before { width: 80px; height: 80px; margin-bottom: 110px; }
+}
+@media (max-width: 360px) {
+    .sv-banner h1 { font-size: 25px; }
+    .sv-banner-texto > p { display: block; font-size: 11.5px; }
+    .sv-banner-acoes .sv-btn { font-size: 10.5px; height: 32px; min-height: 32px; }
+    .sv-banner-foto img { max-width: 130px; }
+}
+@media (max-width: 200px) {
+    .sv-banner-grade { grid-template-columns: minmax(0, 1fr); }
+    .sv-banner-foto { display: none; }
+    .sv-banner-acoes .sv-btn { white-space: normal; height: auto; padding: 5px 8px; }
+}
+
+/* celular: foto grande como no computador + carrossel ainda menor */
+@media (max-width: 640px) {
+    .sv-banner-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 48%); gap: 0; align-items: center; }
+    .sv-banner-foto { align-self: center; }
+    .sv-banner-foto img { width: 100%; max-width: none; margin: 0; }
+
+    .sv-carrossel { width: min(100% - 8px, 270px); column-gap: 3px; }
+    .sv-seta { width: 24px; height: 24px; margin-bottom: 18px; }
+    .sv-seta svg { width: 12px; height: 12px; }
+    .sv-palco { padding: 8px 0 28px; }
+    .sv-card { aspect-ratio: 4 / 4.3; border-radius: 14px; }
+    .sv-card-numero { top: 7px; left: 7px; padding: 2px 7px; font-size: 9px; }
+    .sv-card-info { padding: 10px; }
+    .sv-card-info h3 { font-size: 15.5px; }
+    .sv-card-info > p { font-size: 10.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sv-chips { margin-top: 6px; gap: 3px; }
+    .sv-chips li { padding: 1px 6px; font-size: 9px; }
+    .sv-card-rodape { margin-top: 6px; padding-top: 6px; gap: 6px; }
+    .sv-card-preco small { font-size: 8px; }
+    .sv-card-preco strong { font-size: 13px; }
+    .sv-card-preco strong.sv-sem-preco { font-size: 10px; }
+    .sv-card-ir { padding: 5px 9px; font-size: 10px; }
+}
+@media (max-width: 360px) {
+    .sv-banner-foto img { max-width: none; }
+    .sv-carrossel { width: min(100% - 8px, 240px); }
+}
+@media (max-width: 640px) { .sv-banner-grade { gap: 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); } }
+@media (max-width: 280px) { .sv-banner-acoes .sv-btn { white-space: normal; height: auto; min-height: 32px; padding: 5px 6px; line-height: 1.15; } }
+
+/* celular: texto e botões menores, com respiro entre eles e a foto (como no computador) */
+@media (max-width: 640px) {
+    .sv-banner-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 14px; }
+    .sv-banner h1 { font-size: 26px; }
+    .sv-banner-texto > p { margin-top: 6px; font-size: 11px; line-height: 1.45; }
+    .sv-banner-acoes { margin-top: 12px; gap: 7px; }
+    .sv-banner-acoes .sv-btn { width: 100%; max-width: 150px; height: 30px; min-height: 30px; padding: 0 8px; font-size: 10.5px; }
+}
+@media (max-width: 360px) {
+    .sv-banner h1 { font-size: 22px; }
+    .sv-banner-texto > p { font-size: 10px; }
+    .sv-banner-acoes .sv-btn { max-width: 132px; height: 28px; min-height: 28px; font-size: 9.5px; }
+    .sv-banner-grade { gap: 8px; }
+}
+@media (max-width: 280px) { .sv-banner-acoes .sv-btn { max-width: none; height: auto; min-height: 28px; } }

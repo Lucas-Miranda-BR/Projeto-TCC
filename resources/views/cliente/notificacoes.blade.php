@@ -13,6 +13,8 @@
     href="{{ asset('css/notificacoes.css') }}"
 >
 
+<link rel="stylesheet" href="{{ asset('css/paginacao.css') }}">
+
 @endpush
 
 
@@ -347,6 +349,10 @@
 
 
 @include('components.footer')
+
+@push('scripts')
+<script src="{{ asset('js/paginacao-lista.js') }}" defer></script>
+@endpush
 
 
 @endsection

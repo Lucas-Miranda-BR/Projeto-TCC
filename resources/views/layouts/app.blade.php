@@ -12,6 +12,8 @@
 
     <title>Salão Sempre Diva</title>
 
+    <link rel="shortcut icon" href="{{ asset('images/borboleta-sn.png') }}" type="image/x-icon">
+
     <link
         rel="preconnect"
         href="https://fonts.googleapis.com"

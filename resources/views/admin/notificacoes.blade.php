@@ -18,6 +18,7 @@
 >
 
 <link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
+<link rel="stylesheet" href="{{ asset('css/paginacao.css') }}">
 @endpush
 
 
@@ -412,5 +413,6 @@
 
 
 <script src="{{ asset('js/admin/notificacoes.js') }}"></script>
+<script src="{{ asset('js/paginacao-lista.js') }}"></script>
 
 @endsection
