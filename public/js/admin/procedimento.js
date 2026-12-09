@@ -133,8 +133,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    const itensPorPagina =
-        5;
+    /* menos linhas por página no celular */
+    let itensPorPagina =
+        window.innerWidth <= 700 ? 3 : 5;
 
 
     let paginaAtual =
@@ -370,6 +371,16 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     );
 
+
+    window.addEventListener('resize', function () {
+        const novo = window.innerWidth <= 700 ? 3 : 5;
+        if (novo !== itensPorPagina) {
+            itensPorPagina = novo;
+            paginaAtual = 1;
+            criarNumeros();
+            renderizar();
+        }
+    });
 
     renderizar();
 

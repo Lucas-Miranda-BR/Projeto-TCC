@@ -189,7 +189,8 @@
     /* tabelas do admin: cada célula recebe o título da coluna (usado nos cartões do celular) */
     function tabelasEmCartoes() {
         Array.prototype.forEach.call(document.querySelectorAll('.admin-main table'), function (t) {
-            if (t.classList.contains('clientes-table') || t.classList.contains('tabela-cartao') || t.classList.contains('tabela-compacta') || t.classList.contains('dash-tabela') || t.classList.contains('procedimentos-table') || t.classList.contains('adm-tabela')) { t.classList.add('tabela-compacta'); return; }
+            if (t.classList.contains('clientes-table') || t.classList.contains('tabela-cartao') || t.classList.contains('tabela-compacta')) return;
+            if (t.classList.contains('dash-tabela') || t.classList.contains('procedimentos-table') || t.classList.contains('adm-tabela')) { t.classList.add('tabela-compacta'); return; }
             var ths = t.querySelectorAll('thead th');
             if (!ths.length) return;
             var nomes = Array.prototype.map.call(ths, function (th) { return th.textContent.replace(/\s+/g, ' ').trim(); });
