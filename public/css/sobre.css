@@ -263,3 +263,7 @@ a.btn-cta:focus-visible{outline:2px solid #fff;outline-offset:3px;}
   .cert-card,.cert-card img,.btn-cta{transition:none;}
   .cert-card:hover,.cert-card:hover img{transform:none;}
 }
+
+/* foto centralizada no eixo Y em relação ao texto */
+.about-hero-inner{align-items:center;}
+.about-hero-media{align-self:center;align-items:center;}

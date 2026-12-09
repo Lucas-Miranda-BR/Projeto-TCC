@@ -18,6 +18,11 @@
 
         <main class="adm-pagina adm-pagina-larga">
 
+            <a href="{{ route('admin.notificacoes') }}" class="adm-voltar">
+                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                Voltar
+            </a>
+
             <div class="adm-cabecalho">
                 <span class="breadcrumb-admin">Painel > Notificações > <strong>Templates</strong></span>
                 <h1>Templates de notificações</h1>
@@ -41,7 +46,7 @@
             @endif
 
             <div class="adm-tabela-wrap">
-                <table class="adm-tabela">
+                <table class="adm-tabela tabela-compacta">
                     <thead>
                         <tr>
                             <th>Quando ocorrer</th>

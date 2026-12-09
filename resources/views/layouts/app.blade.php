@@ -12,7 +12,7 @@
 
     <title>Salão Sempre Diva</title>
 
-    <link rel="shortcut icon" href="{{ asset('images/borboleta-sn.png') }}" type="image/x-icon">
+    @include('components.favicon')
 
     <link
         rel="preconnect"
@@ -59,8 +59,9 @@
 
     @yield('content')
 
-    <script src="{{ asset('js/navbar-mobile.js') }}" defer></script>
     @stack('scripts')
+
+    <script src="{{ asset('js/navbar-mobile.js') }}" defer></script>
 
 </body>
 

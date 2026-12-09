@@ -188,13 +188,13 @@
                         <div class="produto-info">
 
                             <a href="{{ route('site.produto.detalhe', $produto->item_id) }}" class="produto-titulo-link">
-                                <h3>{{ $produto->nome }}</h3>
+                                <h3 title="{{ $produto->nome }}">{{ $produto->nome }}</h3>
                             </a>
 
                             <p class="produto-descricao">
-                                @if ($produto->categorias){{ $produto->categorias->nome }}@endif
-                                @if ($produto->categorias && $produto->marcas) · @endif
-                                @if ($produto->marcas){{ $produto->marcas->nome }}@endif
+                                @if ($produto->categorias)<span class="pd-cat" title="{{ $produto->categorias->nome }}">{{ $produto->categorias->nome }}</span>@endif
+                                @if ($produto->categorias && $produto->marcas)<span class="pd-sep">·</span>@endif
+                                @if ($produto->marcas)<span class="pd-marca" title="{{ $produto->marcas->nome }}">{{ $produto->marcas->nome }}</span>@endif
                             </p>
 
                             <div class="produto-bottom">

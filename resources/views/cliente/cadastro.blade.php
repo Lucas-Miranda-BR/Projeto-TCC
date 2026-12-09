@@ -106,7 +106,7 @@
             @endif
 
 
-            <form
+            <form id="form-cadastro"
                 action="{{ route('cliente.create') }}"
                 method="POST"
             >
@@ -262,9 +262,14 @@
 
                 </div>
 
+            </form>
+
+
+            <div class="cadastro-acoes">
 
                 <button
                     type="submit"
+                    form="form-cadastro"
                     class="btn-criar-conta"
                 >
 
@@ -274,24 +279,8 @@
 
                 </button>
 
-            </form>
 
-
-            <div class="cadastro-acoes">
-
-                <a
-                    href="{{ route('home') }}"
-                    class="btn-cadastro-voltar"
-                >
-
-                    <i class="bi bi-arrow-left"></i>
-
-                    Voltar
-
-                </a>
-
-
-                @guest
+                                @guest
 
                     <a
                         href="{{ route('cliente.login') }}"
@@ -321,6 +310,18 @@
                     </a>
 
                 @endauth
+
+
+                <a
+                    href="{{ route('home') }}"
+                    class="btn-cadastro-voltar"
+                >
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Voltar
+
+                </a>
 
             </div>
 

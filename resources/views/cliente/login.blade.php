@@ -39,7 +39,7 @@
 
             <h2>Faça seu Login</h2>
 
-            <form method="post" action="{{ route('cliente.auth') }}">
+            <form method="post" action="{{ route('cliente.auth') }}" id="form-login">
 
                 @csrf
 
@@ -63,10 +63,6 @@
                     required
                 >
 
-                <button type="submit">
-                    Entrar
-                </button>
-
             </form>
 
             @if (session('erro'))
@@ -75,13 +71,17 @@
                 </div>
             @endif
 
-            <div class="divider">
-                ou
-            </div>
+            <div class="auth-acoes">
 
-            <a href="{{ route('cliente.cadastro') }}" class="btn-secondary">
-                Criar Conta
-            </a>
+                <button type="submit" form="form-login">
+                    Entrar
+                </button>
+
+                <a href="{{ route('cliente.cadastro') }}" class="btn-secondary">
+                    Criar Conta
+                </a>
+
+            </div>
 
         </div>
 

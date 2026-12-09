@@ -380,8 +380,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Mais recentes primeiro, máximo de 8 linhas
-        const recentes = resumo.pontos.slice(-8).reverse();
+        // Mais recentes primeiro; a paginação (js/paginacao-lista.js) divide em páginas
+        const recentes = resumo.pontos.slice().reverse();
 
         recentes.forEach(function (ponto) {
 

@@ -841,3 +841,12 @@
     }
 
 }
+/* botão "Confirmar Agendamento": texto em uma linha, mesmo tamanho em qualquer tela */
+.confirmar { white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 700px) {
+    html body .confirmar { width: calc(100% - 32px); margin: 0 16px 18px; min-height: 42px; padding: 0 10px; font-size: clamp(10.5px, 3.2vw, 12px); gap: 6px; }
+}
+@media (max-width: 300px) {
+    html body .confirmar { width: calc(100% - 16px); margin: 0 8px 14px; font-size: 9.5px; gap: 4px; padding: 0 4px; }
+    html body .confirmar i { display: none; }
+}

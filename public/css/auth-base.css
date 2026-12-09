@@ -266,3 +266,50 @@ body{
     .logo-login{width:44px;}
     .left-content h1{font-size:.95rem;}
 }
+
+/* ---------- linha única de botões (login e cadastro) ---------- */
+.auth-acoes,
+.cadastro-acoes{
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(0,1fr);
+    gap:10px;
+    margin-top:18px;
+    align-items:center;
+    justify-items:stretch;
+}
+.auth-acoes > *,
+.cadastro-acoes > *{width:100%;min-width:0;}
+.login-box .auth-acoes button[type="submit"],
+.login-box .auth-acoes .btn-secondary,
+.cadastro-acoes .btn-criar-conta,
+.cadastro-acoes .btn-cadastro-voltar,
+.cadastro-acoes .btn-cadastro-login,
+.cadastro-acoes .btn-cadastro-logout{
+    height:40px;
+    padding:0 8px;
+    gap:6px;
+    font-size:.78rem;
+    letter-spacing:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    -webkit-tap-highlight-color:transparent;
+}
+@media (max-width:420px){
+    .auth-acoes,.cadastro-acoes{gap:6px;}
+    .login-box .auth-acoes button[type="submit"],.login-box .auth-acoes .btn-secondary,
+    .cadastro-acoes .btn-criar-conta,.cadastro-acoes .btn-cadastro-voltar,
+    .cadastro-acoes .btn-cadastro-login,.cadastro-acoes .btn-cadastro-logout{
+        height:36px;padding:0 4px;gap:4px;font-size:.66rem;
+    }
+}
+@media (max-width:300px){
+    .cadastro-acoes .bi{display:none;}
+    .login-box .auth-acoes button[type="submit"],.login-box .auth-acoes .btn-secondary,
+    .cadastro-acoes .btn-criar-conta,.cadastro-acoes .btn-cadastro-voltar,
+    .cadastro-acoes .btn-cadastro-login,.cadastro-acoes .btn-cadastro-logout{font-size:.56rem;height:32px;}
+}
+@media (max-width:300px){
+    .cadastro-acoes .btn-criar-conta,.cadastro-acoes .btn-cadastro-voltar,
+    .cadastro-acoes .btn-cadastro-login,.cadastro-acoes .btn-cadastro-logout{white-space:normal;line-height:1.1;height:auto;min-height:32px;padding:3px 2px;}
+}

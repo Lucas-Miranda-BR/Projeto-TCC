@@ -689,3 +689,182 @@ body .admin-main .desconto-acoes form button[type="submit"]:active { background:
 @media (max-width: 700px) {
     body .admin-main table.tabela-cartao td .desconto-acoes form button[type="submit"] { width: 36px; min-width: 36px; height: 36px; flex-basis: 36px; }
 }
+
+/* =====================================================================
+   TELAS PEQUENAS — acabamento (uma linha de cards, tabelas compactas, blocos menores)
+   ===================================================================== */
+@media (max-width: 700px) {
+
+    /* ---- cartões das tabelas: menores, mais itens por tela ---- */
+    body .admin-main table.tabela-cartao tr { padding: 8px 10px; margin-bottom: 8px; border-radius: 12px; gap: 0; }
+    body .admin-main table.tabela-cartao td { padding: 2px 0 !important; font-size: 12px; gap: 10px; }
+    body .admin-main table.tabela-cartao td::before { font-size: 9.5px; letter-spacing: .05em; }
+    body .admin-main table.tabela-cartao td:last-child { margin-top: 4px; padding-top: 6px !important; }
+    body .admin-main table.tabela-cartao td img { max-width: 38px; }
+
+    /* ---- tabela compacta (movimentação, templates): continua tabela, só menor ---- */
+    body .admin-main table.tabela-compacta { display: table; width: 100%; min-width: 0 !important; table-layout: fixed; border-collapse: collapse; }
+    body .admin-main table.tabela-compacta thead { display: table-header-group; }
+    body .admin-main table.tabela-compacta tbody { display: table-row-group; }
+    body .admin-main table.tabela-compacta tr { display: table-row; padding: 0; margin: 0; background: transparent; border: 0; box-shadow: none; }
+    body .admin-main table.tabela-compacta th { padding: 8px 4px; font-size: 9.5px; letter-spacing: .04em; text-align: center; white-space: normal; }
+    body .admin-main table.tabela-compacta td {
+        display: table-cell; width: auto !important; padding: 7px 4px !important; font-size: 11px; line-height: 1.25; text-align: center !important;
+        vertical-align: middle; border-bottom: 1px solid #f3eaec !important; word-break: break-word; overflow-wrap: anywhere;
+    }
+    body .admin-main table.tabela-compacta td::before { display: none !important; }
+    body .admin-main .dash-tabela-scroll { overflow: visible; }
+    body .admin-main .dash-tabela-card { padding: 14px 10px; }
+    body .admin-main .dash-tabela-card .dash-card-cabecalho { gap: 8px; }
+    body .admin-main .dash-tabela td .dash-bolinha { display: none; }
+    body .admin-main .dash-tabela .dash-chip { padding: 2px 6px; font-size: 9px; white-space: nowrap; }
+
+    /* templates: coluna de ações só com o botão, sem estourar */
+    body .admin-main .adm-tabela.tabela-compacta { table-layout: fixed; }
+    body .admin-main .adm-tabela.tabela-compacta th:first-child, body .admin-main .adm-tabela.tabela-compacta td:first-child { width: 36%; }
+    body .admin-main .adm-tabela.tabela-compacta .col-acoes { width: 74px !important; white-space: nowrap; text-align: center !important; }
+    body .admin-main .adm-tabela.tabela-compacta td:last-child { border-top: 0; margin: 0; justify-content: center; }
+    body .admin-main .adm-tabela.tabela-compacta .btn-editar {
+        width: auto; min-width: 0; height: 28px; padding: 0 8px; gap: 4px; font-size: 10.5px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px;
+    }
+    body .admin-main .adm-tabela.tabela-compacta .adm-etiqueta { font-size: 9.5px; padding: 3px 7px; white-space: normal; line-height: 1.2; }
+    body .admin-main .adm-tabela-wrap { border: 1px solid var(--adm-borda); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: none; }
+
+    /* ---- notificações (admin): estatísticas e botões numa linha só ---- */
+    body .admin-main .notificacoes-resumo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    body .admin-main .notificacao-resumo-card {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+        gap: 4px; min-width: 0; padding: 10px 4px; min-height: 0; border-radius: 12px;
+    }
+    body .admin-main .notificacao-resumo-card > i { width: 28px; height: 28px; flex: none; font-size: 13px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
+    body .admin-main .notificacao-resumo-card span { display: block; font-size: 9.5px; line-height: 1.2; }
+    body .admin-main .notificacao-resumo-card strong { font-size: 16px; line-height: 1.1; }
+    body .admin-main .notificacoes-admin-acoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    body .admin-main .notificacoes-admin-acoes > a {
+        width: 100%; min-width: 0; height: 36px; min-height: 36px; padding: 0 6px; gap: 5px; margin: 0;
+        display: inline-flex; align-items: center; justify-content: center; font-size: 11px; white-space: nowrap; border-radius: 10px;
+    }
+    body .admin-main .notificacoes-card { padding: 12px 10px; border-radius: 14px; }
+    body .admin-main .notificacoes-card-header h2 { font-size: 15px; }
+    body .admin-main .notificacoes-card-header p { font-size: 11px; }
+    body .admin-main .notificacao-item { padding: 10px 8px; gap: 8px; }
+    body .admin-main .notificacao-item-icon { width: 30px; height: 30px; flex: 0 0 30px; font-size: 13px; border-radius: 9px; }
+    body .admin-main .notificacao-item h3 { font-size: 12.5px; }
+    body .admin-main .notificacao-item p { font-size: 11px; line-height: 1.4; margin-top: 3px; }
+    body .admin-main .notificacao-cliente { font-size: 10.5px; }
+    body .admin-main .notificacao-item .status { font-size: 9px; padding: 2px 7px; }
+    body .admin-main .notificacao-item-rodape { gap: 6px; margin-top: 6px; font-size: 10.5px; }
+    body .admin-main .btn-excluir-notificacao { height: 28px; min-height: 28px; padding: 0 8px; font-size: 10.5px; }
+
+    /* ---- notificações (cliente) ---- */
+    body .notificacoes-container .notificacao-card { padding: 11px 10px; gap: 9px; grid-template-columns: 34px minmax(0, 1fr); border-radius: 12px; }
+    body .notificacoes-container .notificacao-icone { width: 32px; height: 32px; font-size: 14px; border-radius: 9px; }
+    body .notificacoes-container .notificacao-titulo h3 { font-size: 13.5px; }
+    body .notificacoes-container .notificacao-texto { font-size: 11.5px; line-height: 1.45; }
+    body .notificacoes-container .notificacao-data { font-size: 10px; }
+    body .notificacoes-container .notificacoes-lista { gap: 8px; }
+
+    /* ---- clientes: os dois cartões do resumo na mesma linha ---- */
+    body .admin-main .clientes-resumo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    body .admin-main .cliente-resumo-card {
+        display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; padding: 10px 8px; border-radius: 12px; text-align: left;
+    }
+    body .admin-main .cliente-resumo-icon { width: 30px; height: 30px; flex: 0 0 30px; font-size: 14px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
+    body .admin-main .cliente-resumo-card span { font-size: 10px; line-height: 1.2; }
+    body .admin-main .cliente-resumo-card strong, body .admin-main .cliente-resumo-card strong.texto-resumo { font-size: 14px; line-height: 1.15; }
+    body .admin-main .clientes-card { padding: 12px 10px; border-radius: 14px; }
+
+    /* ---- estoque: as três caixas na mesma linha, mesmo tamanho ---- */
+    body .admin-main .estoque-resumo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    body .admin-main .estoque-card {
+        min-width: 0; min-height: 0; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px; border-radius: 12px;
+    }
+    body .admin-main .estoque-topo { flex-direction: column; align-items: center; gap: 4px; }
+    body .admin-main .estoque-icone { width: 26px; height: 26px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; }
+    body .admin-main .estoque-titulo { font-size: 11px; }
+    body .admin-main .produtos-content .estoque-card strong { font-size: 17px !important; line-height: 1.1; display: flex; flex-direction: column; align-items: center; gap: 0; }
+    body .admin-main .produtos-content .estoque-card strong span { display: block; font-size: 9.5px !important; font-weight: 500; }
+    body .admin-main .estoque-legenda { font-size: 8.5px; line-height: 1.25; }
+    body .admin-main .catalogo-card { padding: 12px 10px; border-radius: 14px; }
+    body .admin-main .catalogo-header h2 { font-size: 15px; }
+    body .admin-main .catalogo-header p { font-size: 11px; }
+    body .admin-main .tabela-produtos td img, body .admin-main .tabela-produtos td > div[style] { width: 36px !important; height: 36px !important; }
+    body .admin-main .tabela-produtos .status-produto { font-size: 10px; padding: 2px 8px; }
+
+    /* ---- procedimentos: caixa "permite selecionar cor" à esquerda; lista organizada ---- */
+    body .admin-main .form-group:has(> input[type="checkbox"]) {
+        display: flex !important; flex-direction: row !important; align-items: center; justify-content: flex-start !important; text-align: left; gap: 10px;
+    }
+    body .admin-main .form-group:has(> input[type="checkbox"]) input[type="checkbox"] { width: 18px !important; height: 18px; flex: 0 0 18px; margin: 0; }
+    body .admin-main .form-group:has(> input[type="checkbox"]) label { margin: 0; text-align: left; }
+    body .admin-main .procedimentos-content .table-responsive { height: auto !important; max-height: none !important; overflow: visible !important; }
+    body .admin-main table.procedimentos-table { display: block; width: 100%; min-width: 0 !important; border: 0; }
+    body .admin-main table.procedimentos-table thead { display: none; }
+    body .admin-main table.procedimentos-table tbody { display: block; }
+    body .admin-main table.procedimentos-table tr.procedimento-linha {
+        height: auto !important; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tipo preco" "nome nome" "desc desc" "acoes acoes";
+        align-items: center; gap: 4px 8px; margin: 0 0 8px; padding: 10px; background: #fff; border: 1px solid var(--adm-borda); border-radius: 12px; box-shadow: 0 2px 8px rgba(80, 20, 30, .04);
+    }
+    body .admin-main table.procedimentos-table tr.procedimento-linha > td { height: auto !important; display: block; width: auto !important; min-width: 0; padding: 0 !important; border: 0 !important; text-align: left !important; background: transparent !important; }
+    body .admin-main table.procedimentos-table td::before { display: none !important; }
+    body .admin-main table.procedimentos-table td:nth-child(1) { grid-area: tipo; }
+    body .admin-main table.procedimentos-table td:nth-child(2) { grid-area: nome; font-size: 13px; }
+    body .admin-main table.procedimentos-table td:nth-child(3) { grid-area: desc; font-size: 11px; line-height: 1.4; color: var(--adm-suave); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    body .admin-main table.procedimentos-table td:nth-child(4) { grid-area: preco; text-align: right !important; font-size: 12px; }
+    body .admin-main table.procedimentos-table td:nth-child(5) { grid-area: acoes; margin-top: 4px; padding-top: 8px !important; border-top: 1px solid var(--adm-borda) !important; }
+    body .admin-main table.procedimentos-table .acoes { display: flex; justify-content: flex-end; gap: 6px; }
+    body .admin-main table.procedimentos-table .acoes form { margin: 0; }
+    body .admin-main table.procedimentos-table .acoes :is(a, button) {
+        width: auto; min-width: 0; height: 30px; min-height: 30px; padding: 0 10px; gap: 5px; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; border-radius: 9px;
+    }
+    body .admin-main .tipo-badge { font-size: 10px; padding: 2px 8px; }
+    body .admin-main .lista-procedimentos { padding: 12px 10px; }
+
+    /* ---- agendamentos: botão abaixo dos 4 cartões; 4 cartões iguais em 2 x 2 ---- */
+    body .admin-main .agendamentos-content { display: flex; flex-direction: column; }
+    body .admin-main .agendamentos-topo { display: contents; }
+    body .admin-main .agendamentos-header { order: 0; margin-bottom: 14px; }
+    body .admin-main .agendamentos-content > .ag-alerta { order: 0; }
+    body .admin-main .ag-resumo { order: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    body .admin-main .agendamentos-acoes { order: 2; width: 100%; margin-bottom: 14px; }
+    body .admin-main .ag-agenda { order: 3; }
+    body .admin-main .ag-resumo-card {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 66px; padding: 8px 6px; border-radius: 12px;
+    }
+    body .admin-main .ag-resumo-card span { margin: 0 0 2px; font-size: 10.5px; line-height: 1.2; }
+    body .admin-main .ag-resumo-card strong { font-size: 20px; line-height: 1.1; }
+    body .admin-main .agendamentos-acoes .btn-procedimentos { width: 100%; min-height: 38px; font-size: 12px; justify-content: center; }
+    body .admin-main .ag-cal-topo { gap: 6px; flex-wrap: nowrap; }
+    body .admin-main #ag-cal-titulo { font-size: clamp(12px, 4.4vw, 18px); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: clip; margin: 0; }
+    body .admin-main .ag-cal-nav { gap: 4px; flex: none; }
+    body .admin-main .ag-cal-btn { height: 30px; padding: 0 8px; font-size: 11px; }
+    body .admin-main .ag-cal-seta { width: 30px; }
+
+    /* ---- descontos: três cartões em uma linha; "Novo desconto" logo abaixo ---- */
+    body .admin-main .descontos-content { display: flex; flex-direction: column; }
+    body .admin-main .descontos-header { display: contents; }
+    body .admin-main .descontos-header > div { order: 0; margin-bottom: 14px; }
+    body .admin-main .descontos-content > .desconto-alert { order: 0; }
+    body .admin-main .descontos-resumo { order: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    body .admin-main .descontos-header > .btn-novo-desconto {
+        order: 2; width: 100%; max-width: none; height: 38px; min-height: 38px; margin: 0 0 14px; padding: 0 12px; font-size: 12px; justify-content: center; align-self: stretch;
+    }
+    body .admin-main .descontos-lista-card { order: 3; }
+    body .admin-main .desconto-resumo-card {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; min-width: 0; padding: 10px 4px; min-height: 0; border-radius: 12px;
+    }
+    body .admin-main .desconto-resumo-icon { width: 28px; height: 28px; flex: none; font-size: 13px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
+    body .admin-main .desconto-resumo-card span { display: block; font-size: 9.5px; line-height: 1.2; }
+    body .admin-main .desconto-resumo-card strong { font-size: 16px; line-height: 1.1; }
+    body .admin-main .descontos-lista-card { padding: 12px 10px; }
+    body .admin-main .descontos-lista-header h2 { font-size: 15px; }
+    body .admin-main .descontos-lista-header p { font-size: 11px; }
+    body .admin-main .descontos-tabela.tabela-cartao tr { text-align: center; }
+    body .admin-main .descontos-paginacao { margin-top: 14px; }
+}
+
+/* botões e links: sem o quadrado azul do toque no celular + retorno visual ao tocar/passar o mouse */
+a, button, summary, label, input[type="submit"], input[type="button"], [role="button"], select {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}

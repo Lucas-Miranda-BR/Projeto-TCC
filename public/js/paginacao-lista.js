@@ -3,21 +3,29 @@
    Funciona junto com a pesquisa do admin: itens escondidos pela busca não contam. */
 (function () {
     var LISTAS = [
-        { lista: '.notificacoes-lista', item: '.notificacao-card', por: 6 },
-        { lista: '.notificacoes-lista', item: '.notificacao-item', por: 8 }
+        { lista: '.notificacoes-lista', item: '.notificacao-card', por: 5 },
+        { lista: '.notificacoes-lista', item: '.notificacao-item', por: 5 },
+        /* tabelas: a barra de páginas vem depois do bloco que envolve a tabela */
+        { lista: '#tabela-movimentacao', item: 'tr', por: function () { return window.innerWidth <= 700 ? 10 : 8; }, depois: '.dash-tabela-scroll', dinamica: true },
+        { lista: '.descontos-tabela tbody', item: 'tr', por: function () { return window.innerWidth <= 700 ? 5 : 8; }, depois: '.descontos-tabela-wrapper', semOutra: '.descontos-paginacao nav' }
     ];
 
     function criar(cfg) {
         var lista = document.querySelector(cfg.lista);
         if (!lista) return;
+        /* se o servidor já paginou a lista, não pagina de novo */
+        if (cfg.semOutra && document.querySelector(cfg.semOutra)) return;
         var itens = [].slice.call(lista.querySelectorAll(cfg.item));
-        if (!itens.length) return;
+        if (!itens.length && !cfg.dinamica) return;
+        var por = function () { return typeof cfg.por === 'function' ? cfg.por() : cfg.por; };
 
         var pagina = 1;
         var nav = document.createElement('nav');
         nav.className = 'paginacao';
         nav.setAttribute('aria-label', 'Paginação');
-        lista.parentNode.insertBefore(nav, lista.nextSibling);
+        var ancora = cfg.depois ? lista.closest(cfg.depois) : null;
+        if (ancora) ancora.parentNode.insertBefore(nav, ancora.nextSibling);
+        else lista.parentNode.insertBefore(nav, lista.nextSibling);
 
         function visiveis() {
             return itens.filter(function (i) { return i.style.display !== 'none'; });
@@ -51,17 +59,20 @@
         }
 
         function desenhar() {
+            if (cfg.dinamica) itens = [].slice.call(lista.querySelectorAll(cfg.item));
+            /* linha "Carregando..." / "Nenhuma movimentação" não entra na paginação */
+            if (cfg.dinamica && itens.length === 1 && itens[0].querySelector('td[colspan]')) { nav.hidden = true; nav.innerHTML = ''; return; }
             var v = visiveis();
-            var total = Math.max(1, Math.ceil(v.length / cfg.por));
+            var total = Math.max(1, Math.ceil(v.length / por()));
             if (pagina > total) pagina = total;
             itens.forEach(function (i) { i.classList.add('pg-oculto'); });
-            v.slice((pagina - 1) * cfg.por, pagina * cfg.por).forEach(function (i) { i.classList.remove('pg-oculto'); });
+            v.slice((pagina - 1) * por(), pagina * por()).forEach(function (i) { i.classList.remove('pg-oculto'); });
 
             nav.innerHTML = '';
             nav.hidden = total <= 1;
             if (total <= 1) return;
 
-            var de = (pagina - 1) * cfg.por + 1, ate = Math.min(pagina * cfg.por, v.length);
+            var de = (pagina - 1) * por() + 1, ate = Math.min(pagina * por(), v.length);
             var info = document.createElement('p');
             info.className = 'pg-info';
             info.textContent = 'Mostrando ' + de + '–' + ate + ' de ' + v.length;
@@ -89,9 +100,18 @@
         /* busca do admin: volta para a página 1 e recalcula */
         document.addEventListener('input', function () { pagina = 1; setTimeout(desenhar, 30); });
         if (window.MutationObserver) {
-            new MutationObserver(function () { desenhar(); })
-                .observe(lista, { attributes: true, attributeFilter: ['style'], subtree: true });
+            var busy = false;
+            new MutationObserver(function () {
+                if (busy) return;
+                busy = true;
+                desenhar();
+                setTimeout(function () { busy = false; }, 0);
+            }).observe(lista, cfg.dinamica
+                ? { childList: true }
+                : { attributes: true, attributeFilter: ['style'], subtree: true });
         }
+        var larg = window.innerWidth;
+        window.addEventListener('resize', function () { if (window.innerWidth !== larg) { larg = window.innerWidth; desenhar(); } });
         desenhar();
     }
 

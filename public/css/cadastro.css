@@ -6,16 +6,6 @@
 .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
 .form-group,.form-group-full{display:flex;flex-direction:column;min-width:0;}
 .form-group-full{grid-column:1 / -1;}
-.cadastro-box .btn-criar-conta{margin-top:6px;}
-.cadastro-acoes{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-    margin-top:14px;
-}
-.cadastro-acoes > *{width:100%;}
-.cadastro-acoes > :only-child{grid-column:1 / -1;}
-
 @media (max-width:560px){
-    .form-row,.cadastro-acoes{grid-template-columns:minmax(0,1fr);}
+    .form-row{grid-template-columns:minmax(0,1fr);}
 }

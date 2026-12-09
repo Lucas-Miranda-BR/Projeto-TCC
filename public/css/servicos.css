@@ -478,3 +478,28 @@
     .sv-banner-grade { gap: 8px; }
 }
 @media (max-width: 280px) { .sv-banner-acoes .sv-btn { max-width: none; height: auto; min-height: 28px; } }
+
+/* ===== botões do banner e do bloco final: texto inteiro, mesmo tamanho, bem centralizados ===== */
+@media (max-width: 640px) {
+    html body .sv-banner-acoes .sv-btn {
+        width: 100%; max-width: none; min-width: 0; height: 32px; min-height: 32px;
+        padding: 0 8px; font-size: clamp(9px, 2.7vw, 11px); letter-spacing: 0;
+        white-space: nowrap; overflow: visible; text-overflow: clip;
+        display: inline-flex; align-items: center; justify-content: center; text-align: center;
+        -webkit-tap-highlight-color: transparent;
+    }
+    html body .sv-cta .sv-cta-acoes {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 10px; width: 100%; max-width: none; margin: 18px auto 0;
+    }
+    html body .sv-cta .sv-cta-acoes .sv-btn {
+        width: min(220px, 100%); max-width: 100%; height: 38px; min-height: 38px; padding: 0 14px;
+        font-size: 12px; white-space: nowrap; margin: 0;
+    }
+    html body .sv-cta h2 { font-size: clamp(1.15rem, 5.6vw, 1.5rem); }
+    html body .sv-cta > p { font-size: .82rem; }
+}
+@media (max-width: 300px) {
+    html body .sv-banner-acoes .sv-btn { white-space: normal; height: auto; min-height: 30px; padding: 4px 6px; line-height: 1.15; }
+    html body .sv-cta .sv-cta-acoes .sv-btn { font-size: 10.5px; white-space: normal; height: auto; min-height: 34px; padding: 5px 8px; line-height: 1.2; }
+}

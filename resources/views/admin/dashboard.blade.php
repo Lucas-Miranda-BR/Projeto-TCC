@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
 <link rel="stylesheet" href="{{ asset('css/admin/admin-base.css') }}">
+<link rel="stylesheet" href="{{ asset('css/paginacao.css') }}">
 @endpush
 
 @section('content')
@@ -225,5 +226,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="{{ asset('js/admin/dashboard.js') }}"></script>
+<script src="{{ asset('js/paginacao-lista.js') }}"></script>
 
 @endsection
